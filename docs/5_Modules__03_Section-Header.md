@@ -32,7 +32,7 @@ Minimal markup — no row or label wrappers. The header lays out its children it
 
 | Part | Class | Notes |
 |---|---|---|
-| Container | `.section-header` | `color/background/neutral/lightest`; padding 20 top · 8 bottom · 16 sides; 8px gap between lines and between title and action |
+| Container | `.section-header` | `color/background/neutral/lightest`; padding 16 top · 8 bottom · 16 sides; 8px gap between lines and between title and action |
 | Title | `h2.section-header__title` | Fills the first line. Holds the link — or, when the header does not link, the icon and label directly |
 | Link | `a.section-header__link` | Icon + label + arrow — **one link** |
 | Leading icon | `.section-header__icon` | Optional — on the icon itself: `.icon` (follows the label colour, also on hover) or `<img>` (keeps its colours). Centred on the first label line; a wrapped label runs on under the text, not under the icon |
@@ -51,7 +51,7 @@ Minimal markup — no row or label wrappers. The header lays out its children it
 | Icon | 20 (<768) · 22 (≥768) | 18 |
 | Icon ↔ label gap | 6 (<768) · 8 (≥768) | 6 |
 | Arrow button | 40, icon 16 | 30, icon 14 |
-| Height (label row) | 52 · 53 · 54 | 50 |
+| Height (label row) | 48 · 49 · 50 | 46 |
 | Sub-items | ✓ | — |
 
 Mweb (SM-XS <768) and Dweb (LG ≥1024) use the same component; the breakpoint only changes the sizes above.
@@ -94,7 +94,7 @@ Sub-channels or topics in one row that scrolls sideways.
 
 | Part | Class | Notes |
 |---|---|---|
-| Container | `.section-header-branded` | lightest; padding 20 top · 8 bottom · 16 sides; 4px gap |
+| Container | `.section-header-branded` | lightest; padding 16 top · 8 bottom · 16 sides; 4px gap |
 | Title | `h2.section-header-branded__title` | Wraps the banner, as `h2 > a` in Section Header: every section header is an `h2`, text name or logo alike (Typography 3-G). Its text is the name, or the logo's `alt` |
 | Banner | `a.section-header-branded__banner` | **The whole banner is the link.** 52px, 8px corners, 4px / 48px padding. A header that leads nowhere (e.g. Don't miss) uses a `<span>` (an `h2` holds no `<div>`): no arrow, no hover. Always `data-theme="light"` — **Theme Pinned**: the artwork does not change with the theme, so the name / logo, arrow and hover surface keep the light look in dark mode. The header around it (background, sub-items, sponsor line) follows the theme |
 | Background | `img.section-header-branded__bg` | The graphic team's artwork as it is — cover, no blur |
@@ -118,7 +118,7 @@ Sub-channels or topics in one row that scrolls sideways.
 Cut-out photos beside the logo, e.g. Femail. Tested in `experiments/202611-exp-section-header-branded/`.
 
 - `<header class="section-header-branded section-header-branded--figures">` — in the banner: figure · logo · figure.
-- Figures are 60px tall, on the banner's bottom edge, rising 8px above it (inside the header's 20px top padding). The banner stops clipping; the artwork clips itself to the 8px corners.
+- Figures are 60px tall, on the banner's bottom edge, rising 8px above it (inside the header's 16px top padding). The banner stops clipping; the artwork clips itself to the 8px corners.
 - At a 300px banner the group runs into the side padding (as in Figma); wider, the figures move out from the logo — gap `(width − 300) / 24`, 64px at most.
 - Limits in CSS: 60px tall, two figures, none under a 240px banner (logo only).
 

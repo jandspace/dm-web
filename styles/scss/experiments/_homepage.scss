@@ -137,14 +137,6 @@
   }
 }
 
-// A section header that opens Beta (LG+, beside Alpha) starts 16 down
-// instead of 20, so its banner lines up with Alpha's first card content
-.homepage .layout-beta > :is(.section-header, .section-header-branded):first-child {
-  @include bp.respond-to(lg) {
-    padding-top: var(--spacing-16);
-  }
-}
-
 // Side Ads stick under the Sticky Navbar (48 + 16). The rails start 29px below
 // the masthead top as in Figma, not at the container top: lifted by the
 // masthead (154) + Navbar L2 (60) minus 29, at LG/XL where Side Ads show —

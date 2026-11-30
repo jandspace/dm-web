@@ -1,7 +1,7 @@
 // ── Section Header ────────────────────────────────────────────────────────────
 // Title row that opens a section on the homepage / channel pages.
 //
-//   .section-header                 lightest surface, 20px top · 8px bottom · 16px sides
+//   .section-header                 lightest surface, 16px top · 8px bottom · 16px sides
 //     h2.section-header__title      icon + text (or the link holding them)
 //       a.section-header__link      when the header links — one link
 //         .section-header__icon     optional leading icon: .icon or <img>
@@ -36,7 +36,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--spacing-8);
-  padding: var(--spacing-20) var(--spacing-16) var(--spacing-8);
+  padding: var(--spacing-16) var(--spacing-16) var(--spacing-8);
   background-color: var(--color-background-neutral-lightest);
   font-family: var(--typography-font-family-sans);
 }
