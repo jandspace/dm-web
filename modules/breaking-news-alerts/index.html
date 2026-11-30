@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Breaking News Alerts</title>
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../tokens/dm_tokens.css" />
+    <link rel="stylesheet" href="../../tokens/dm_typography_web_tokens.css" />
+    <link rel="stylesheet" href="../../styles/css/main.css" />
+    <script src="../../scripts/scaffolding/demo-nav.js" defer></script>
+  </head>
+  <body class="demo-page-body">
+    <h1 class="demo-page-h1">Breaking News Alerts</h1>
+    <p class="demo-page-intro">
+      A toast-like alert that slides out from under the masthead when major news breaks while the reader is on the
+      page. The whole alert is the link; it stays until closed. Doc:
+      <code>docs/5_Modules__10_Breaking-News-Alerts.md</code>.
+    </p>
+
+    <main class="demo-bna">
+      <div class="demo-vp-toolbar demo-vp-toolbar--sticky">
+        <div class="demo-vp-toolbar__row">
+          <span id="demo-vp-switch-label">Viewport</span>
+          <div class="demo-vp-toggle" role="group" aria-labelledby="demo-vp-switch-label" id="demo-vp-switch">
+            <button type="button" data-vp="live" aria-pressed="true">Live</button>
+            <button type="button" data-vp="xl" aria-pressed="false">XL ≥1580</button>
+            <button type="button" data-vp="lg" aria-pressed="false">LG ≥1024</button>
+            <button type="button" data-vp="md" aria-pressed="false">MD ≥768</button>
+            <button type="button" data-vp="xs" aria-pressed="false">SM-XS &lt;768</button>
+          </div>
+          <span class="demo-vp-toolbar__divider"></span>
+          <button class="btn btn-secondary-neutral btn--sm" type="button" id="demo-toggle">Show / hide alert</button>
+          <span class="demo-vp-status" id="demo-vp-status"></span>
+        </div>
+      </div>
+      <p class="demo-page-intro">
+        Scroll inside the preview: the alert moves from under the masthead to under the Sticky Navbar (MD+) or the nav
+        row (SM-XS; scroll up to bring the masthead back).
+      </p>
+      <div class="demo-vp-stage demo-bna__stage" id="demo-vp-stage"></div>
+
+      <h2 class="demo-section-title">LG ≥1024</h2>
+      <div class="demo-vp-stage demo-bna__stage" data-width="1024"></div>
+      <h2 class="demo-section-title">MD ≥768</h2>
+      <div class="demo-vp-stage demo-bna__stage" data-width="768"></div>
+      <h2 class="demo-section-title">SM-XS &lt;768</h2>
+      <div class="demo-vp-stage demo-bna__stage" data-width="390"></div>
+    </main>
+
+    <!-- The live alert: the previews place a copy straight after their masthead -->
+    <template id="demo-alert">
+      <section class="breaking-news-alerts" aria-live="polite" aria-label="Breaking news">
+        <div class="breaking-news-alerts__strip">
+          <div class="toast breaking-news-alerts__toast" data-theme="light">
+            <span class="badge badge--sm"><span class="badge__label">Breaking news</span></span>
+            <a class="h5 breaking-news-alerts__link" href="#"></a>
+            <button class="toast__close btn btn-quaternary-dark btn--icon-only" type="button" aria-label="Dismiss">
+              <span class="icon icon--xmark-light" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </template>
+
+    <script>
+      // Scaffolding only
+      const SAMPLE = {
+        headline: 'Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace',
+        href: '#',
+      };
+      const template = document.getElementById('demo-alert');
+
+      if (new URLSearchParams(location.search).has('frame')) {
+        // ?frame: the alert alone, in place (the LG / MD / SM-XS sections)
+        document.body.classList.add('demo-bna-frame');
+        document.body.replaceChildren(template.content.cloneNode(true));
+        document.querySelector('.breaking-news-alerts__link').textContent = SAMPLE.headline;
+        document.querySelector('.breaking-news-alerts').classList.add('is-visible');
+      } else {
+        // Page preview: the Navigation demo's page frame (masthead, Sticky Navbar,
+        // placeholder page) with the alert and its script added, at each breakpoint
+        const VIEWPORTS = {
+          live: { label: 'Live', get width() { return stage.parentElement.clientWidth; }, height: 700 },
+          xl: { label: 'XL ≥1580', width: 1600, height: 900 },
+          lg: { label: 'LG ≥1024', width: 1024, height: 700 },
+          md: { label: 'MD ≥768', width: 768, height: 900 },
+          xs: { label: 'SM-XS <768', width: 390, height: 800 },
+        };
+        const toggle = document.getElementById('demo-vp-switch');
+        const status = document.getElementById('demo-vp-status');
+        const stage = document.getElementById('demo-vp-stage');
+        const frame = document.createElement('iframe');
+        let vpKey = 'live';
+
+        const fit = () => {
+          const { width, height } = VIEWPORTS[vpKey];
+          const scale = Math.min(1, stage.parentElement.clientWidth / width);
+          frame.width = width;
+          frame.height = height;
+          frame.style.transform = `scale(${scale})`;
+          stage.style.width = `${width * scale}px`;
+          stage.style.height = `${height * scale}px`;
+          status.textContent = vpKey === 'live' ? `Live · ${width}px` : `${width}px preview · ${Math.round(scale * 100)}%`;
+        };
+
+        frame.title = 'Breaking News Alerts in a page';
+        frame.src = '../navigation/index.html?frame&location=channel&channel=News';
+        frame.addEventListener('load', () => {
+          const doc = frame.contentDocument;
+          doc.querySelector('.masthead').after(doc.importNode(template.content, true));
+          const script = doc.createElement('script');
+          script.src = '../../scripts/modules/breaking-news-alerts.js';
+          script.onload = () => setTimeout(() => frame.contentWindow.BreakingNewsAlerts.show(SAMPLE), 600);
+          doc.body.append(script);
+        });
+
+        toggle.addEventListener('click', (event) => {
+          const button = event.target.closest('[data-vp]');
+          if (!button) return;
+          vpKey = button.dataset.vp;
+          toggle.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+          fit();
+          frame.contentWindow.location.reload();
+        });
+        document.getElementById('demo-toggle').addEventListener('click', () => {
+          const alert = frame.contentWindow.BreakingNewsAlerts;
+          if (frame.contentDocument.querySelector('.breaking-news-alerts.is-visible')) alert.hide();
+          else alert.show(SAMPLE);
+        });
+        new ResizeObserver(fit).observe(stage.parentElement);
+        stage.append(frame);
+
+        // LG / MD / SM-XS sections: the alert at that width, scaled to fit
+        document.querySelectorAll('[data-width]').forEach((box) => {
+          const width = Number(box.dataset.width);
+          const alert = document.createElement('iframe');
+          alert.title = `Breaking News Alerts at ${width}px`;
+          alert.src = 'index.html?frame';
+          alert.width = width;
+          const fitAlert = () => {
+            const height = alert.contentDocument.body.scrollHeight;
+            const scale = Math.min(1, box.parentElement.clientWidth / width);
+            alert.height = height;
+            alert.style.transform = `scale(${scale})`;
+            box.style.width = `${width * scale}px`;
+            box.style.height = `${height * scale}px`;
+          };
+          alert.addEventListener('load', async () => {
+            await alert.contentDocument.fonts.ready;
+            new ResizeObserver(fitAlert).observe(box.parentElement);
+          });
+          box.append(alert);
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+// ── Figma ribbon — SCAFFOLDING ONLY ───────────────────────────────────────────
+// Links to the page's Figma frames, under the page intro. Built by
+// scripts/scaffolding/demo-nav.js. Never ships to production.
+// Reference: Figma DM26 Web › Puff Variations (32795:10302)
+
+.demo-figma {
+  --icon-color: var(--color-icon-interaction-primary-default);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-4) var(--spacing-8);
+  max-width: 720px;
+  // 16px under the intro / title (both end with a 48px margin)
+  margin-block: calc(var(--spacing-16) - var(--spacing-48)) var(--spacing-48);
+  padding-block: var(--spacing-8);
+  border-top: 1px solid var(--color-border-translucent-dark-pale);
+  font-family: var(--typography-font-family-sans);
+  font-size: var(--typography-font-size-label-sm);
+  line-height: var(--typography-line-height-normal);
+  color: var(--color-text-neutral-dark);
+
+  strong {
+    font-weight: var(--typography-font-weight-bold);
+    color: var(--color-text-neutral-darker);
+  }
+
+  .icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  // Chevron after the label
+  > .icon {
+    --icon-color: var(--color-icon-neutral-grey-dark);
+
+    opacity: 0.4;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    color: var(--color-text-interaction-primary-default);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

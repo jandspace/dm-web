@@ -26,8 +26,16 @@ $demo-card-gap: 24px;
     padding-inline: var(--spacing-16);
   }
 
+  .demo-figma {
+    margin-inline: var(--spacing-16);
+  }
+
   @include bp.respond-to(md) {
     padding-inline: 40px;
+
+    .demo-figma {
+      margin-inline: 0;
+    }
 
     .demo-page-h1,
     .demo-page-intro,

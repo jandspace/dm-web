@@ -49,6 +49,7 @@
 @use 'modules/masthead-sheet';
 @use 'modules/masthead-sticky';
 @use 'modules/navbar-l2';
+@use 'modules/breaking-news-alerts';
 @use 'modules/footer';
 @use 'modules/advertisement';
 @use 'modules/shorts-signpost';
@@ -58,6 +59,7 @@
 @use 'scaffolding/demo-grid';
 @use 'scaffolding/annotation';
 @use 'scaffolding/demo-nav';
+@use 'scaffolding/demo-figma';
 @use 'scaffolding/demo-theme';
 @use 'scaffolding/foundation-colour-demo';
 @use 'scaffolding/foundation-typography-demo';
@@ -84,6 +86,7 @@
 @use 'scaffolding/article-card-media-demo';
 @use 'scaffolding/section-header-demo';
 @use 'scaffolding/navigation-demo';
+@use 'scaffolding/breaking-news-alerts-demo';
 @use 'scaffolding/footer-demo';
 @use 'scaffolding/advertisement-demo';
 @use 'scaffolding/shorts-signpost-demo';

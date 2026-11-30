@@ -84,42 +84,46 @@
     }
   }
 
-  // Tail — 24 × 12, on the edge facing the trigger
+  // Tail — 24 × 12, the Figma outline, on the edge facing the trigger. Drawn
+  // pointing up, turned per side. 2px taller at its base, which overlaps the
+  // body: edges that only touch can show a gap in some browsers.
   &::before {
     content: '';
     position: absolute;
     width: 24px;
-    height: 12px;
+    height: 14px;
     background-color: inherit;
+    clip-path: path('M0 12C1.62 12 3.12 11.24 4.02 9.96L10.54.67C11.28-.22 12.71-.22 13.46.67L19.98 9.96C20.88 11.24 22.38 12 24 12V14H0Z');
+  }
+
+  &[data-side='top']::before,
+  &[data-side='bottom']::before {
+    left: calc(var(--tail) - 12px);
   }
 
   &[data-side='top']::before {
-    top: 100%;
-    left: calc(var(--tail) - 12px);
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    top: calc(100% - 2px);
+    rotate: 180deg;
   }
 
   &[data-side='bottom']::before {
-    bottom: 100%;
-    left: calc(var(--tail) - 12px);
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    bottom: calc(100% - 2px);
   }
 
+  // Turned a quarter around its centre: 14 wide, 24 tall
   &[data-side='left']::before,
   &[data-side='right']::before {
-    top: calc(var(--tail) - 12px);
-    width: 12px;
-    height: 24px;
+    top: calc(var(--tail) - 7px);
   }
 
   &[data-side='left']::before {
-    left: 100%;
-    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    left: calc(100% - 7px);
+    rotate: 90deg;
   }
 
   &[data-side='right']::before {
-    right: 100%;
-    clip-path: polygon(100% 0, 100% 100%, 0 50%);
+    right: calc(100% - 7px);
+    rotate: -90deg;
   }
 
   // Tail at an end (in-page samples; the script sets --tail in px)

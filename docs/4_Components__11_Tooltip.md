@@ -19,7 +19,7 @@ Figma: Web UI Kit › Tooltip (Popover) (`3341:6789`). Code: `styles/scss/compon
 - Surface `color/background/neutral/lightest`, **4px corners** — the tail can sit near the very end of an edge, which a bigger radius would not allow.
 - **Elevation Lv-4** (Temporary — closes on outside click or by itself). Drawn as a `drop-shadow` so the tail casts it too.
 - **Motion:** in from the trigger's side (8px) with a fade, out the same way — **150ms** (Toast: 16px, 300 / 200ms; a bubble is smaller and shorter-lived). CSS only: `@starting-style` and `display` / `overlay` transitions on the popover. Reduced motion: none.
-- **Tail** 24 × 12, on the edge that faces the trigger. Centred, or as far as **18px from an end** (tail centre) — the 12 Figma "Tale direction" variants. `.popover--no-tail` / `.tooltip--no-tail` for none.
+- **Tail** 24 × 12 (rounded tip, flared base — the Figma outline), on the edge that faces the trigger. Its base overlaps the body by 2px so no browser shows a gap. Centred, or as far as **18px from an end** (tail centre) — the 12 Figma "Tale direction" variants. `.popover--no-tail` / `.tooltip--no-tail` for none.
 
 ## 2. Popover
 

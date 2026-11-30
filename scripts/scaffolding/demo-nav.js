@@ -19,59 +19,64 @@
 //   · Footer — copyright and contact line at the bottom of the page.
 // Styles: styles/scss/scaffolding/_demo-theme.scss
 //
+//   · Figma ribbon — under the page intro (under the title when there is none),
+//     one link per `figma` entry. Styles: styles/scss/scaffolding/_demo-figma.scss
+//
 // Add a page: one entry in NAV below — `path` is relative to the repo root;
-// `pages` are sub-pages in the same folder.
+// `pages` are sub-pages in the same folder; `figma` is { layer name: node id } in
+// the Web UI Kit (`figmaFile`: another file's key). Sub-pages share the ribbon.
 
 (() => {
   const NAV = [
     {
       group: 'Foundation',
       items: [
-        { name: 'Colour', path: 'foundation/colour/' },
-        { name: 'Typography', path: 'foundation/typography/' },
-        { name: 'Layout & Grid', path: 'foundation/layout/' },
-        { name: 'Spacing', path: 'foundation/spacing/' },
+        { name: 'Colour', path: 'foundation/colour/', figma: { 'Colour': '60:2087' } },
+        { name: 'Typography', path: 'foundation/typography/', figma: { 'Typography': '12:3' } },
+        { name: 'Layout & Grid', path: 'foundation/layout/', figma: { 'Layout & Grid': '400:6871' } },
+        { name: 'Spacing', path: 'foundation/spacing/', figma: { 'Spacing': '214:6479' } },
         { name: 'Border Radius', path: 'foundation/border-radius/' },
-        { name: 'Elevation', path: 'foundation/elevation/' },
-        { name: 'Iconography', path: 'foundation/iconography/' },
+        { name: 'Elevation', path: 'foundation/elevation/', figma: { 'Elevation': '63:9380' } },
+        { name: 'Iconography', path: 'foundation/iconography/', figma: { 'DailyMail Icons': '24:2253' }, figmaFile: '171vKuCduz2EW3XrK12IQT' },
       ],
     },
     {
       group: 'Components',
       items: [
-        { name: 'Button', path: 'components/button/', pages: [['Generator', 'button-gen.html']] },
-        { name: 'Carousel', path: 'components/carousel/' },
-        { name: 'Dropdown Menu', path: 'components/dropdown-menu/' },
-        { name: 'Input', path: 'components/input/' },
-        { name: 'Input Group', path: 'components/input-group/' },
-        { name: 'Keyline (Divider)', path: 'components/keyline/' },
-        { name: 'Loading', path: 'components/loading/' },
-        { name: 'Media', path: 'components/media/' },
-        { name: 'Modal', path: 'components/modal/' },
-        { name: 'Pagination', path: 'components/pagination/' },
-        { name: 'Tabs', path: 'components/tabs/' },
-        { name: 'Toast', path: 'components/toast/' },
-        { name: 'Toggle', path: 'components/toggle/' },
-        { name: 'Tooltip & Popover', path: 'components/tooltip/' },
+        { name: 'Button', path: 'components/button/', figma: { 'Button': '12:4' }, pages: [['Generator', 'button-gen.html']] },
+        { name: 'Carousel', path: 'components/carousel/', figma: { 'Carousel': '3927:40511' } },
+        { name: 'Dropdown Menu', path: 'components/dropdown-menu/', figma: { 'Dropdown Menu': '175:5715' } },
+        { name: 'Input', path: 'components/input/', figma: { 'Input': '210:6470' } },
+        { name: 'Input Group', path: 'components/input-group/', figma: { 'Input Group': '5075:1727' } },
+        { name: 'Keyline (Divider)', path: 'components/keyline/', figma: { 'Divider (Keyline)': '92:860' } },
+        { name: 'Loading', path: 'components/loading/', figma: { 'Loading': '214:6737' } },
+        { name: 'Media', path: 'components/media/', figma: { 'Media': '108:3533' } },
+        { name: 'Modal', path: 'components/modal/', figma: { 'Modal': '3358:62' } },
+        { name: 'Pagination', path: 'components/pagination/', figma: { 'Pagination': '214:7642' } },
+        { name: 'Tabs', path: 'components/tabs/', figma: { 'Tabs': '1488:57719' } },
+        { name: 'Toast', path: 'components/toast/', figma: { 'Toast': '3265:1886' } },
+        { name: 'Toggle', path: 'components/toggle/', figma: { 'Toggle': '4277:82211' } },
+        { name: 'Tooltip & Popover', path: 'components/tooltip/', figma: { 'Tooltip (Popover)': '3341:3395' } },
       ],
     },
     {
       group: 'Modules',
       items: [
-        { name: 'Advertisement', path: 'modules/advertisement/' },
-        { name: 'Article Card', path: 'modules/article-card/', pages: [['Viewports', 'viewports.html']] },
-        { name: 'Article Card — Banner Story', path: 'modules/article-card-banner/', pages: [['Viewports', 'viewports.html']] },
-        { name: 'Article Card Media', path: 'modules/article-card-media/' },
-        { name: 'Article Card Metadata', path: 'modules/article-card-metadata/' },
-        { name: 'Article Editorial Badge', path: 'modules/editorial-badge/' },
-        { name: 'Article Headline', path: 'modules/article-headline/' },
-        { name: 'Columnist Profile Photo', path: 'modules/columnist-profile-photo/' },
-        { name: 'Featured Links', path: 'modules/featured-links/' },
-        { name: 'Footer', path: 'modules/footer/' },
-        { name: 'Navigation', path: 'modules/navigation/', pages: [['Anatomy', 'anatomy.html']] },
-        { name: 'Section Header', path: 'modules/section-header/' },
-        { name: 'Shorts Signpost', path: 'modules/shorts-signpost/' },
-        { name: 'Video Player Controls', path: 'modules/video-player-controls/' },
+        { name: 'Advertisement', path: 'modules/advertisement/', figma: { 'Advertisement': '76:3047' } },
+        { name: 'Article Card', path: 'modules/article-card/', figma: { 'Article Card': '5209:5051', 'Image Only Card': '5525:5532' }, pages: [['Viewports', 'viewports.html']] },
+        { name: 'Article Card — Banner Story', path: 'modules/article-card-banner/', figma: { 'Article Card - Banner': '8138:232841' }, pages: [['Viewports', 'viewports.html']] },
+        { name: 'Article Card Media', path: 'modules/article-card-media/', figma: { 'Article Card Media': '5279:14012' } },
+        { name: 'Article Card Metadata', path: 'modules/article-card-metadata/', figma: { 'Article Card Metadata': '108:7232' } },
+        { name: 'Article Editorial Badge', path: 'modules/editorial-badge/', figma: { 'Editorial Badge': '2591:38148' } },
+        { name: 'Article Headline', path: 'modules/article-headline/', figma: { 'Article Card Headline': '2591:38469' } },
+        { name: 'Breaking News Alerts', path: 'modules/breaking-news-alerts/', figma: { 'Breaking News Alerts': '7440:491' } },
+        { name: 'Columnist Profile Photo', path: 'modules/columnist-profile-photo/', figma: { 'Columnist Profile Photo': '5417:3916' } },
+        { name: 'Featured Links', path: 'modules/featured-links/', figma: { 'Featured Links': '6514:79008' } },
+        { name: 'Footer', path: 'modules/footer/', figma: { 'Footer': '117:3418' } },
+        { name: 'Navigation', path: 'modules/navigation/', figma: { 'Navigation': '59:7193' }, pages: [['Anatomy', 'anatomy.html']] },
+        { name: 'Section Header', path: 'modules/section-header/', figma: { 'Section Header': '7648:22288', 'Section Header - Branded': '6416:109910' } },
+        { name: 'Shorts Signpost', path: 'modules/shorts-signpost/', figma: { 'Shorts Signpost': '151:3722' } },
+        { name: 'Video Player Controls', path: 'modules/video-player-controls/', figma: { 'Video Player Controls': '198:5783' } },
       ],
     },
   ];
@@ -194,6 +199,23 @@
     document.body.classList.add('demo-has-nav');
   };
 
+  // ── Figma ribbon ──
+  const buildFigma = () => {
+    const page = NAV.flatMap(({ items }) => items).find(({ path }) => here.startsWith(new URL(path, root).pathname));
+    const anchor = document.querySelector('.demo-page-intro') || document.querySelector('.demo-page-h1');
+    if (!page?.figma || !anchor) return;
+
+    const file = page.figmaFile || 'vB97J7hRY6OcmcnKJOOlHj'; // Web UI Kit
+    const icon = (name) => el('span', { class: `icon icon--${name}`, 'aria-hidden': 'true' });
+    const links = Object.entries(page.figma).flatMap(([label, id], i) => [
+      ...(i ? [','] : []),
+      el('a', { href: `https://www.figma.com/design/${file}/?node-id=${id.replace(':', '-')}`, target: '_blank', rel: 'noopener' }, [label, icon('square-arrow-up-right')]),
+    ]);
+    anchor.after(
+      el('p', { class: 'demo-figma' }, [el('strong', { text: 'Figma link' }), icon('chevron-right'), ...links]),
+    );
+  };
+
   // ── Theme toggle: one round button, each click switches Light ↔ Dark ──
   // Sun / moon glyphs for this button only (not in the icon library)
   const GLYPHS = {
@@ -261,6 +283,7 @@
 
   const start = () => {
     buildNav();
+    buildFigma();
     buildThemeToggle();
     buildFooter();
     const index = document.getElementById('demo-index');

@@ -1,0 +1,124 @@
+// ── Breaking News Alerts ──────────────────────────────────────────────────────
+// A toast-like alert that slides out from under the masthead when major news
+// breaks while the reader is on the page. The whole alert is the link; it stays
+// until closed. The box is the Toast component in its own colour.
+//
+//   section.breaking-news-alerts          straight after header.masthead
+//     .breaking-news-alerts__strip          full width, fading backdrop
+//       .toast.breaking-news-alerts__toast[data-theme="light"]
+//         span.badge.badge--sm > span.badge__label
+//         a.h5.breaking-news-alerts__link
+//         button.toast__close               Button Quaternary Dark, icon only
+//
+// Position: a sticky, zero-height strip after the masthead — no gap in the page.
+// It sits under the masthead while that is in view, then under the Sticky Navbar
+// (MD+) or the Mweb nav row / revealed masthead, always 8px below.
+// The script adds .is-visible (slide down).
+//
+// Reference: Figma Web UI Kit › Breaking News Alerts (7442:509)
+
+@use '../foundation/breakpoints' as bp;
+
+.breaking-news-alerts {
+  position: sticky;
+  top: 44px; // Mweb: the masthead's nav row
+  z-index: 40; // above the page, under the masthead (50) and Sticky Navbar (60)
+  height: 0;
+  transition: top 0.3s ease; // with the Mweb masthead
+
+  // Mweb, scrolling up: the whole masthead is back in view
+  .masthead.is-revealed ~ & {
+    top: 96px;
+  }
+
+  @include bp.respond-to(md) {
+    &,
+    .masthead.is-revealed ~ & {
+      top: 48px; // Sticky Navbar
+    }
+  }
+}
+
+// Only the toast takes clicks; the page beside it stays usable
+.breaking-news-alerts__strip {
+  padding: var(--spacing-8);
+  background-image: linear-gradient(var(--color-effect-translucent-light-deep), var(--color-effect-translucent-light-clear));
+  pointer-events: none;
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition:
+    transform 0.3s ease,
+    visibility 0.3s;
+
+  @include bp.respond-to(md) {
+    padding-inline: var(--spacing-16);
+  }
+
+  .is-visible > & {
+    transform: none;
+    visibility: visible;
+  }
+}
+
+// Main container (720 · 960 · 996 · 1224) less the page's 16px inset
+.breaking-news-alerts__toast {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-8);
+  margin-inline: auto;
+  background-color: var(--color-background-editorial-highlight-base);
+  pointer-events: auto;
+
+  @include bp.respond-to(sm) { max-width: 688px; }
+  @include bp.respond-to(md) { max-width: 928px; }
+  @include bp.respond-to(lg) { max-width: 964px; }
+  @include bp.respond-to(xl) { max-width: 1192px; }
+
+  // Editorial Badge, inverted: on the highlight surface
+  .badge__label {
+    background-color: var(--color-background-neutral-white);
+    color: var(--color-text-editorial-highlight-base);
+  }
+
+  .toast__close {
+    opacity: 0.8;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 1;
+    }
+  }
+}
+
+// Stretched over the toast; the close button comes after it, on top
+.breaking-news-alerts__link {
+  color: var(--color-text-neutral-lightest);
+  text-decoration: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--border-radius-12);
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  // The toast clips overflow: ring drawn inside
+  &:focus-visible {
+    outline: none;
+
+    &::after {
+      box-shadow: inset 0 0 0 2px var(--color-border-neutral-white);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breaking-news-alerts,
+  .breaking-news-alerts__strip {
+    transition: none;
+  }
+}
