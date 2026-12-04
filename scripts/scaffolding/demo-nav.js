@@ -76,7 +76,7 @@
         { name: 'Navigation', path: 'modules/navigation/', figma: { 'Navigation': '59:7193' }, pages: [['Anatomy', 'anatomy.html']] },
         { name: 'Section Header', path: 'modules/section-header/', figma: { 'Section Header': '7648:22288', 'Section Header - Branded': '6416:109910' } },
         { name: 'Shorts Signpost', path: 'modules/shorts-signpost/', figma: { 'Shorts Signpost': '151:3722' } },
-        { name: 'Video Player Controls', path: 'modules/video-player-controls/', figma: { 'Video Player Controls': '198:5783' } },
+        { name: 'Video Player', path: 'modules/video-player/', figma: { 'Video Player': '198:5783' } },
       ],
     },
   ];

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Video Player Controls</title>
+    <title>Video Player</title>
     <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,13 +12,127 @@
     <link rel="stylesheet" href="../../tokens/dm_typography_web_tokens.css" />
     <link rel="stylesheet" href="../../styles/css/main.css" />
     <script src="../../scripts/scaffolding/demo-nav.js" defer></script>
+    <script src="../../scripts/modules/video-player.js" defer></script>
   </head>
   <body class="demo-page-body">
-    <h1 class="demo-page-h1">Video Player Controls</h1>
+    <h1 class="demo-page-h1">Video Player</h1>
     <p class="demo-page-intro">
-      Overlay controls for video. Figma: Web UI Kit › Video Player Controls (198:5783).
-      Click any play / pause button to toggle it.
+      The article video player and its controls. Figma: Web UI Kit › Video Player (198:5783).
+      Two placements: Inline, in the article body, and Hero, straight under the headline.
+      The players below work: play, pause, seek, volume and full screen. Click any play / pause button in the
+      control sets further down to toggle it.
     </p>
+
+    <!-- ════════════════════════════════════════════════════
+         PLAYER
+         figure.video-player[data-theme="light"]  (+ .video-player--hero)
+         Title bar · 16:9 video · control bar. States from the script:
+         ready · playing (hover → pause) · paused
+         Inline: play xxl (80); before the first play the video's first
+         frame fills the field (cover), then the footage shows whole
+         Hero: play xxxl (92), poster covers the whole player until it plays
+         Portrait type (9:16): same player and markup; the video is shown whole on
+         black (object-fit: contain), no modifier
+    ════════════════════════════════════════════════════ -->
+    <div class="demo-grid">
+      <div class="demo-group-header"><span class="demo-group-title">Player</span></div>
+    </div>
+    <div class="demo-vpc-stack demo-vpc-stack--player">
+      <div class="demo-vpc-item demo-vpc-item--inline">
+        <div class="demo-vpc-item__label">Inline Video — Landscape type<small>article body · 632 · play xxl 80 · first frame fills the field until it plays</small></div>
+        <figure class="video-player" data-theme="light">
+          <figcaption class="video-player__title label-md">Video title, Lorem ipsum dolor sit amet, consectetur adipiscing elit</figcaption>
+          <div class="media media--video">
+            <video src="../../assets/images/article-card-video-3.mp4#t=0.1" muted playsinline preload="metadata"></video>
+          </div>
+          <button type="button" class="video-player__surface" aria-label="Play video">
+            <span class="video-play video-play--xxl"><span class="icon icon--media-play" aria-hidden="true"></span></span>
+          </button>
+          <div class="video-player__bar">
+            <input type="range" class="video-player__range video-player__progress" min="0" max="100" step="any" value="0" aria-label="Seek" />
+            <button type="button" class="video-player__button" data-action="play" aria-label="Play video"><span class="icon icon--20 icon--media-play" aria-hidden="true"></span></button>
+            <div class="video-player__sound">
+              <button type="button" class="video-player__button" data-action="mute" aria-label="Unmute"><span class="icon icon--20 icon--speaker-on" aria-hidden="true"></span></button>
+              <input type="range" class="video-player__range video-player__volume" min="0" max="100" value="100" aria-label="Volume" />
+            </div>
+            <span class="video-player__time">0:00 / 0:00</span>
+            <button type="button" class="video-player__button" data-action="share" aria-label="Share video"><span class="icon icon--20 icon--sn-share-ios" aria-hidden="true"></span></button>
+            <button type="button" class="video-player__button" data-action="fullscreen" aria-label="Full screen"><span class="icon icon--20 icon--arrows-expand" aria-hidden="true"></span></button>
+          </div>
+        </figure>
+      </div>
+      <div class="demo-vpc-item demo-vpc-item--inline">
+        <div class="demo-vpc-item__label">Inline Video — Portrait type<small>9:16 footage: first frame fills the field, then pillarboxed on black once it plays</small></div>
+        <figure class="video-player" data-theme="light">
+          <figcaption class="video-player__title label-md">Video title, Lorem ipsum dolor sit amet, consectetur adipiscing elit</figcaption>
+          <div class="media media--video">
+            <video src="../../assets/images/video-sample-vertical.mp4#t=0.1" muted playsinline preload="metadata"></video>
+          </div>
+          <button type="button" class="video-player__surface" aria-label="Play video">
+            <span class="video-play video-play--xxl"><span class="icon icon--media-play" aria-hidden="true"></span></span>
+          </button>
+          <div class="video-player__bar">
+            <input type="range" class="video-player__range video-player__progress" min="0" max="100" step="any" value="0" aria-label="Seek" />
+            <button type="button" class="video-player__button" data-action="play" aria-label="Play video"><span class="icon icon--20 icon--media-play" aria-hidden="true"></span></button>
+            <div class="video-player__sound">
+              <button type="button" class="video-player__button" data-action="mute" aria-label="Unmute"><span class="icon icon--20 icon--speaker-on" aria-hidden="true"></span></button>
+              <input type="range" class="video-player__range video-player__volume" min="0" max="100" value="100" aria-label="Volume" />
+            </div>
+            <span class="video-player__time">0:00 / 0:00</span>
+            <button type="button" class="video-player__button" data-action="share" aria-label="Share video"><span class="icon icon--20 icon--sn-share-ios" aria-hidden="true"></span></button>
+            <button type="button" class="video-player__button" data-action="fullscreen" aria-label="Full screen"><span class="icon icon--20 icon--arrows-expand" aria-hidden="true"></span></button>
+          </div>
+        </figure>
+      </div>
+      <div class="demo-vpc-item">
+        <div class="demo-vpc-item__label">Article Hero — Landscape type<small>under the headline · 996 · play xxxl 92 · poster covers the player until it plays</small></div>
+        <figure class="video-player video-player--hero" data-theme="light">
+          <figcaption class="video-player__title label-md">Video title, Lorem ipsum dolor sit amet, consectetur adipiscing elit</figcaption>
+          <div class="media media--video">
+            <video src="../../assets/images/article-card-video-3.mp4#t=0.1" muted playsinline preload="metadata"></video>
+          </div>
+          <button type="button" class="video-player__surface" aria-label="Play video">
+            <img class="video-player__poster" src="../../assets/images/article-card-carousel-01.jpg" alt="" />
+            <span class="video-play video-play--xxxl"><span class="icon icon--media-play" aria-hidden="true"></span></span>
+          </button>
+          <div class="video-player__bar">
+            <input type="range" class="video-player__range video-player__progress" min="0" max="100" step="any" value="0" aria-label="Seek" />
+            <button type="button" class="video-player__button" data-action="play" aria-label="Play video"><span class="icon icon--20 icon--media-play" aria-hidden="true"></span></button>
+            <div class="video-player__sound">
+              <button type="button" class="video-player__button" data-action="mute" aria-label="Unmute"><span class="icon icon--20 icon--speaker-on" aria-hidden="true"></span></button>
+              <input type="range" class="video-player__range video-player__volume" min="0" max="100" value="100" aria-label="Volume" />
+            </div>
+            <span class="video-player__time">0:00 / 0:00</span>
+            <button type="button" class="video-player__button" data-action="share" aria-label="Share video"><span class="icon icon--20 icon--sn-share-ios" aria-hidden="true"></span></button>
+            <button type="button" class="video-player__button" data-action="fullscreen" aria-label="Full screen"><span class="icon icon--20 icon--arrows-expand" aria-hidden="true"></span></button>
+          </div>
+        </figure>
+      </div>
+      <div class="demo-vpc-item">
+        <div class="demo-vpc-item__label">Article Hero — Portrait type<small>9:16 footage: poster covers the player, then pillarboxed on black once it plays</small></div>
+        <figure class="video-player video-player--hero" data-theme="light">
+          <figcaption class="video-player__title label-md">Video title, Lorem ipsum dolor sit amet, consectetur adipiscing elit</figcaption>
+          <div class="media media--video">
+            <video src="../../assets/images/video-sample-vertical.mp4#t=0.1" muted playsinline preload="metadata"></video>
+          </div>
+          <button type="button" class="video-player__surface" aria-label="Play video">
+            <img class="video-player__poster" src="../../assets/images/article-card-carousel-02.jpg" alt="" />
+            <span class="video-play video-play--xxxl"><span class="icon icon--media-play" aria-hidden="true"></span></span>
+          </button>
+          <div class="video-player__bar">
+            <input type="range" class="video-player__range video-player__progress" min="0" max="100" step="any" value="0" aria-label="Seek" />
+            <button type="button" class="video-player__button" data-action="play" aria-label="Play video"><span class="icon icon--20 icon--media-play" aria-hidden="true"></span></button>
+            <div class="video-player__sound">
+              <button type="button" class="video-player__button" data-action="mute" aria-label="Unmute"><span class="icon icon--20 icon--speaker-on" aria-hidden="true"></span></button>
+              <input type="range" class="video-player__range video-player__volume" min="0" max="100" value="100" aria-label="Volume" />
+            </div>
+            <span class="video-player__time">0:00 / 0:00</span>
+            <button type="button" class="video-player__button" data-action="share" aria-label="Share video"><span class="icon icon--20 icon--sn-share-ios" aria-hidden="true"></span></button>
+            <button type="button" class="video-player__button" data-action="fullscreen" aria-label="Full screen"><span class="icon icon--20 icon--arrows-expand" aria-hidden="true"></span></button>
+          </div>
+        </figure>
+      </div>
+    </div>
 
     <!-- ════════════════════════════════════════════════════
          PLAY AND PAUSE

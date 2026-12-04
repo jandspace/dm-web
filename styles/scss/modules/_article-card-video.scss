@@ -1,5 +1,5 @@
 // ── Article Card — Video ──────────────────────────────────────────────────────
-// Play icon (Video Player Controls › Play) on the media of video articles.
+// Play icon (Video Player › Play) on the media of video articles.
 // Decorative — the whole card is the link — so it is a <span aria-hidden>, and
 // it exists only on video articles (not hidden with CSS).
 //
@@ -20,7 +20,7 @@
 // Reference: Figma Web UI Kit › Article Card (5209:5051)
 
 @use '../foundation/breakpoints' as bp;
-@use 'video-player-controls' as vpc;
+@use 'video-player' as vpc;
 
 .article-card__video {
   position: absolute;

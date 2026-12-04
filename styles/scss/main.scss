@@ -31,7 +31,7 @@
 
 // Modules — editorial / product blocks built from components (Figma "DM Web ::: Modules")
 @use 'modules/editorial-badge';
-@use 'modules/video-player-controls';
+@use 'modules/video-player';
 @use 'modules/article-headline';
 @use 'modules/article-card';
 @use 'modules/article-card-image-only';
@@ -91,7 +91,7 @@
 @use 'scaffolding/advertisement-demo';
 @use 'scaffolding/shorts-signpost-demo';
 @use 'scaffolding/featured-links-demo';
-@use 'scaffolding/video-player-controls-demo';
+@use 'scaffolding/video-player-demo';
 @use 'scaffolding/notes-index';
 @use 'scaffolding/site-switch';
 

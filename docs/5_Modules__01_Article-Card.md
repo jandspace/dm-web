@@ -124,7 +124,7 @@ XL 152 · LG 120 (SM: Left Thumb **144**, Figma 5209:5234) · MD / SM-XS 128px
 ### 3-C. Play Icon (video articles)
 
 - **Video articles only.** Present in the HTML only for video; never shipped and hidden. Decorative (`aria-hidden`) — the whole card is the link.
-- Markup: `.article-card__video` inside `.article-card__media`, holding a Video Player Controls play button (`.video-play`, see `modules/video-player-controls/`).
+- Markup: `.article-card__video` inside `.article-card__media`, holding a Video Player play button (`.video-play`, see `modules/video-player/`).
 - Position: bottom-left, 8px inset (SM thumbs 6px) — MD (Vertical Media) too.
 - Size by card type — set per breakpoint in CSS (`play-size()` mixin), not with a modifier:
 
@@ -254,7 +254,7 @@ The disc behind the columnist photo is **editor-controlled per channel**, from t
 | | Path |
 |---|---|
 | Card | `styles/scss/modules/_article-card.scss`, `_article-card-image-only.scss`, `_article-card-key-updates.scss`, `_article-card-video.scss` |
-| Video controls | `_video-player-controls.scss` — demo `modules/video-player-controls/index.html` |
+| Video controls | `_video-player.scss` — demo `modules/video-player/index.html` |
 | Media | `_article-card-media.scss` (Video player, Carousel) · `scripts/modules/article-card-media.js` · Carousel component `components/_carousel.scss` + `scripts/modules/carousel.js` — demo `modules/article-card-media/index.html` |
 | Headline | `_article-headline.scss` — badge, Quote Headline (columnist photo) · demo `modules/article-headline/index.html` |
 | Metadata | `_article-card-metadata.scss` (comment word rules), `_columnist-comment-announcement.scss` — demo `modules/article-card-metadata/index.html` |

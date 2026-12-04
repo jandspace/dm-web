@@ -1,5 +1,5 @@
-// ── Video Player Controls demo — SCAFFOLDING ONLY ─────────────────────────────
-// Layout for modules/video-player-controls. Never ships to production.
+// ── Video Player demo — SCAFFOLDING ONLY ─────────────────────────────
+// Layout for modules/video-player. Never ships to production.
 
 // label + 7 play sizes (xxxl → xs, Figma order)
 .demo-grid--vpc {
@@ -67,4 +67,14 @@
 .demo-vpc-item--timer .demo-vpc-item__surface {
   width: 120px;
   padding: var(--spacing-16);
+}
+
+// Player — Inline at the article body width (632), Hero at the article
+// column width (996)
+.demo-vpc-stack--player {
+  max-width: 996px;
+}
+
+.demo-vpc-item--inline .video-player {
+  max-width: 632px;
 }

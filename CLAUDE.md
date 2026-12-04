@@ -56,7 +56,7 @@ Hooks in `.claude/settings.json` check rules 1–6, 8 and 11 automatically (rule
 
 **Component or module?** Follows the Figma UI Kit page.
 - Component = listed under Figma "DM Web ::: Components" (Button, Divider, Dropdown Menu, Input, Loading, Modal, Pagination, Tabs, Toast, Toggle, Tooltip…). Carousel is also a component: its Figma page is under Modules, but it has no content of its own and modules are built with it.
-- Module = listed under "DM Web ::: Modules" (Article Card, Article Editorial Badge, Breadcrumbs, Navigation, Video Player Controls…). Module parts (Article Card Metadata, Columnist Profile Photo) live in `modules/` too.
+- Module = listed under "DM Web ::: Modules" (Article Card, Article Editorial Badge, Breadcrumbs, Navigation, Video Player…). Module parts (Article Card Metadata, Columnist Profile Photo) live in `modules/` too.
 - Unsure → check which Figma page the frame sits on.
 
 ---
@@ -73,7 +73,7 @@ Hooks in `.claude/settings.json` check rules 1–6, 8 and 11 automatically (rule
 
 `node_modules/` is committed for now (Sass only, small). Untrack it and add it to `.gitignore` if it grows large.
 
-**Local preview:** `http://localhost:3001/` (also `/components/<name>/`, `/modules/<name>/`). The user starts it with `dmon` and stops it with Ctrl+C or `dmoff`. If it is down while you work, run `dmon` in the Terminal panel (`run_in_terminal`, tab "dm-web server"); if that fails, `python3 -m http.server 3001` from the repo root. Not via `preview_start` (macOS blocks it from `~/Documents`), not via npm (python fails to spawn under npm). No cache headers: tell the user to hard-refresh (Cmd+Shift+R) after a build.
+**Local preview:** `http://localhost:3001/` (also `/components/<name>/`, `/modules/<name>/`). The user starts it with `dmon` and stops it with Ctrl+C or `dmoff`. If it is down while you work, run `dmon` in the Terminal panel (`run_in_terminal`, tab "dm-web server"); if that fails, `python3 tools/dev-server/serve.py` from the repo root. Use that script, not `python3 -m http.server`: the stock server ignores HTTP Range, so videos cannot seek (the player's progress bar snaps back to 0). Not via `preview_start` (macOS blocks it from `~/Documents`), not via npm (python fails to spawn under npm). No cache headers: tell the user to hard-refresh (Cmd+Shift+R) after a build.
 
 ---
 

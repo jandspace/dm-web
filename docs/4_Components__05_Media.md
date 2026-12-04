@@ -53,7 +53,7 @@ Vertical footage such as Shorts uses `.media--shorts` (**9:16**). This ratio is 
 
 - Ratios are not tied to the file type: the same classes hold a photo or a video — except `--shorts`, which is video only.
 - Until the video plays, the `poster` image fills the box (same `object-fit: cover`).
-- Controls come from Video Player Controls (`modules/video-player-controls/`), not from Media.
+- Controls come from Video Player (`modules/video-player/`), not from Media.
 
 ---
 
