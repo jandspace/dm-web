@@ -14,7 +14,7 @@ Code: `styles/scss/modules/_breaking-news-alerts.scss` · `scripts/modules/break
 <section class="breaking-news-alerts" aria-label="Breaking news" aria-live="polite">
   <div class="breaking-news-alerts__strip">
     <div class="toast breaking-news-alerts__toast" data-theme="light">
-      <span class="badge badge--sm"><span class="badge__label">Breaking news</span></span>
+      <span class="badge badge--sm"><span class="badge__label">Breaking <span class="breaking-news-alerts__news">news</span></span></span>
       <a class="h5 breaking-news-alerts__link" href="…">Headline</a>
       <button class="toast__close btn btn-quaternary-dark btn--icon-only" type="button" aria-label="Dismiss">
         <span class="icon icon--xmark-light" aria-hidden="true"></span>
@@ -29,7 +29,7 @@ Code: `styles/scss/modules/_breaking-news-alerts.scss` · `scripts/modules/break
 | Anchor | `section.breaking-news-alerts` | Straight after the masthead, in the same parent as the page content. Sticky, zero height: it leaves no gap in the page. Live region (`polite`) |
 | Strip | `.breaking-news-alerts__strip` | Full width, 8px padding (MD+: 16px at the sides). Backdrop fades from `effect/translucent-light/deep` to clear. Takes no clicks |
 | Toast | `.toast.breaking-news-alerts__toast` | The Toast component (padding, 12px corners, Elevation 4) on `background/editorial-highlight/base`. Badge and headline stacked, 8px apart. Theme Pinning: light |
-| Badge | `.badge.badge--sm` | Editorial Badge SM, inverted: white, `text/editorial-highlight/base` |
+| Badge | `.badge.badge--sm` | Editorial Badge SM, inverted: white, "Breaking" in `text/editorial-highlight/base`, "News" (`span.breaking-news-alerts__news`) in `text/editorial-feature/base` |
 | Headline | `a.h5.breaking-news-alerts__link` | H5 Semibold, `text/neutral/lightest`. Stretched over the whole toast; hover: underline |
 | Close | `.toast__close` | Button Quaternary Dark, icon only (40px), `ico-xmark-light` 16, top right, 80% opacity (hover / focus: 100%) |
 

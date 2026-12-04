@@ -6,7 +6,7 @@
 //   section.breaking-news-alerts          straight after header.masthead
 //     .breaking-news-alerts__strip          full width, fading backdrop
 //       .toast.breaking-news-alerts__toast[data-theme="light"]
-//         span.badge.badge--sm > span.badge__label
+//         span.badge.badge--sm > span.badge__label > span.breaking-news-alerts__news
 //         a.h5.breaking-news-alerts__link
 //         button.toast__close               Button Quaternary Dark, icon only
 //
@@ -88,6 +88,11 @@
       opacity: 1;
     }
   }
+}
+
+// "News" in the badge: editorial feature colour
+.breaking-news-alerts__news {
+  color: var(--color-text-editorial-feature-base);
 }
 
 // Stretched over the toast; the close button comes after it, on top
