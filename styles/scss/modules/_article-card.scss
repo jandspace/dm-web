@@ -22,18 +22,20 @@
 // scaled down to 0.4 and transparent; on hover / focus it zooms to 1 at 4%.
 // MD+ with a pointing device only — touch / mobile gets no hover surface.
 // The block needs position: relative and isolation: isolate (the surface sits
-// at z-index -1, under the content). Also used by Featured Links.
+// at z-index -1, under the content). Also used by Featured Links and Banner Story.
 //   .block { @include article-card.hover-surface; }
 //   .block:hover { @include article-card.hover-surface-on; }
+// On a dark surface pass the light colour and its opacity:
+//   hover-surface(var(--color-background-neutral-white)) · hover-surface-on(0.1)
 
-@mixin hover-surface {
+@mixin hover-surface($color: var(--color-background-neutral-black)) {
   &::before {
     content: '';
     position: absolute;
     inset: var(--spacing-8);
     z-index: -1;
     border-radius: var(--border-radius-8);
-    background-color: var(--color-background-neutral-black);
+    background-color: $color;
     opacity: 0;
     transform: scale(0.4);
     pointer-events: none;
@@ -52,11 +54,11 @@
   }
 }
 
-@mixin hover-surface-on {
+@mixin hover-surface-on($opacity: 0.04) {
   @include bp.respond-to(md) {
     @media (hover: hover) {
       &::before {
-        opacity: 0.04;
+        opacity: $opacity;
         transform: scale(1);
       }
     }

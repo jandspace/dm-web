@@ -19,7 +19,7 @@
       Every story count (rows: 1 · 4 · 7) at every breakpoint (columns). Each cell is <a href="index.html">index.html</a> rendered in a frame at that
       viewport width, cropped to the banner and scaled by the same factor, so sizes compare like the Figma sheet.
       Under each banner: its width in px (the page container) — height is auto (hugs the content).
-      SM ≥640 and XS &lt;640 are separate layouts.
+      SM ≥640 and XS &lt;640 are separate layouts. Theme switches every frame between Black and White.
     </p>
 
     <div class="demo-vp-toolbar demo-vp-toolbar--sticky">
@@ -34,6 +34,12 @@
         <div class="demo-vp-toggle" role="group" aria-labelledby="demo-media-label" id="demo-media">
           <button type="button" data-media="image" aria-pressed="true">Image</button>
           <button type="button" data-media="preview" aria-pressed="false">Preview</button>
+        </div>
+        <span class="demo-vp-toolbar__divider"></span>
+        <span id="demo-theme-label">Theme</span>
+        <div class="demo-vp-toggle" role="group" aria-labelledby="demo-theme-label" id="demo-theme">
+          <button type="button" data-theme-name="black" aria-pressed="true">Black</button>
+          <button type="button" data-theme-name="white" aria-pressed="false">White</button>
         </div>
       </div>
     </div>
@@ -70,7 +76,9 @@
         const cells = [];
         // Media › Image | Preview — every frame swaps the artwork (index.html?media=preview)
         let media = 'image';
-        const mediaQuery = () => (media === 'preview' ? '&media=preview' : '');
+        // Theme › Black | White — every frame (index.html?theme=white)
+        let theme = 'black';
+        const mediaQuery = () => (media === 'preview' ? '&media=preview' : '') + (theme === 'white' ? '&theme=white' : '');
 
         const el = (tag, className, html) => {
           const node = document.createElement(tag);
@@ -155,6 +163,16 @@
           const button = event.target.closest('button[data-media]');
           if (!button) return;
           media = button.dataset.media;
+          event.currentTarget.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+          cells.forEach((entry) => {
+            entry.size.textContent = '…';
+            entry.iframe.src = `index.html?frame${entry.query}${mediaQuery()}`;
+          });
+        });
+        document.getElementById('demo-theme').addEventListener('click', (event) => {
+          const button = event.target.closest('button[data-theme-name]');
+          if (!button) return;
+          theme = button.dataset.themeName;
           event.currentTarget.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
           cells.forEach((entry) => {
             entry.size.textContent = '…';

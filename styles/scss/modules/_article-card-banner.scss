@@ -1,12 +1,12 @@
 // ── Article Card — Banner Story ───────────────────────────────────────────────
-// Full-width top banner: the Lead Story (editorial image, headline and comments
-// on a black panel), optionally followed by Secondary Stories — follow-ups and
-// related stories — on the same black: 1, 4 or 7 stories in all.
+// Full-width top banner: the Lead Story (editorial image, headline and comments),
+// optionally followed by Secondary Stories — follow-ups and related stories:
+// 1, 4 or 7 stories in all. Two themes: Black (default — on a black panel) and
+// White (.article-card-banner--white — straight on the white surface).
 //
 //   .article-card-banner                 white surface, bottom keyline; 16px white inset
-//                                        from MD up (16px below at SM / XS)
-//       .article-card-banner__panel      Lead Story — background/neutral/black; inner
-//                                        keyline when Secondary Stories follow
+//                                        from MD up (16px below at SM / XS — Black only)
+//       .article-card-banner__panel      Lead Story — background/neutral/black (Black)
 //         .article-card-banner__media    <picture> — artwork per breakpoint, or
 //                                        <div role="img"> with two preview videos
 //         .article-card-banner__content
@@ -26,13 +26,14 @@
 // Headline: h3 tag (every card headline is an h3), H2 size at every breakpoint (token: XS/SM 22 · MD 24 · LG+ 28).
 // Secondary Story headline: H6 (14) at every breakpoint.
 //
-// Hover (after Image Only): the whole panel is the link; on hover the image
-// dims (translucent-dark clear → pale) and the text stays white.
+// Hover: the whole panel is the link; on hover only the headline text is
+// underlined (no image dim, no surface).
 //
 // Reference: Figma Web UI Kit › Article Card - Banner (8138:232841)
 
 @use '../foundation/breakpoints' as bp;
 @use '../components/divider';
+@use 'article-card';
 
 // ── Shell ─────────────────────────────────────────────────────────────────────
 
@@ -62,17 +63,6 @@
   flex-direction: column;
   background-color: var(--color-background-neutral-black);
 
-  // Inner keyline — only when Secondary Stories follow
-  &:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    right: var(--spacing-16);
-    bottom: 0;
-    left: var(--spacing-16);
-    height: 1px;
-    background-color: var(--color-border-translucent-light-subtle);
-  }
-
   @include bp.respond-to(sm) {
     flex-direction: row;
   }
@@ -97,15 +87,6 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-  }
-
-  // Hover dim (see Card hover)
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-color: var(--color-effect-translucent-dark-clear);
-    transition: background-color 0.2s;
   }
 
   @include bp.respond-to(sm) {
@@ -140,7 +121,7 @@
 .article-card-banner__content {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-16);
+  gap: var(--spacing-8);
   padding: var(--spacing-8) var(--spacing-16) var(--spacing-16);
 
   // SM: text column beside the image, vertically centred
@@ -153,6 +134,21 @@
 
   @include bp.respond-to(md) {
     flex: none;
+    padding-top: var(--spacing-8);
+  }
+}
+
+// Secondary Stories follow: no inset under the comments — the first story's
+// own 16px top padding is the gap. SM keeps it (text centred beside the image).
+.article-card-banner__panel:not(:last-child) .article-card-banner__content {
+  padding-bottom: 0;
+
+  @include bp.respond-to(sm) {
+    padding-bottom: var(--spacing-16);
+  }
+
+  @include bp.respond-to(md) {
+    padding-bottom: 0;
   }
 }
 
@@ -168,7 +164,12 @@
 
 .article-card-banner__link {
   color: inherit;
-  text-decoration: none;
+  // Underline drawn at rest but transparent, so hover can fade it in
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: var(--spacing-4);
+  transition: text-decoration-color 0.2s;
 
   // Whole panel is the link
   &::after {
@@ -177,13 +178,22 @@
     inset: 0;
   }
 
+  // Hover / keyboard focus: the underline fades in, headline text only. The
+  // stretched ::after is part of the link, so the pointer anywhere in the panel
+  // (but on the comments) shows it.
+  &:hover,
+  &:focus-visible {
+    text-decoration-color: currentColor;
+  }
+
   &:focus-visible {
     outline: none;
   }
 }
 
 // ── Metadata (comments) ───────────────────────────────────────────────────────
-// Article Card Metadata, Comment Only, centred and light on the black panel.
+// Article Card Metadata, Comment Only, centred. Black: light on the panel;
+// White: the Article Card Metadata defaults.
 
 .article-card-banner__metadata {
   justify-content: center;
@@ -191,6 +201,11 @@
   .article-card-metadata__comments {
     z-index: 1; // above the stretched link
     margin-left: 0;
+  }
+}
+
+.article-card-banner:not(.article-card-banner--white) .article-card-banner__metadata {
+  .article-card-metadata__comments {
     color: var(--color-text-neutral-lightest);
 
     &::before {
@@ -208,14 +223,7 @@
   }
 }
 
-// ── Card hover (pointer anywhere in the panel) ───────────────────────────────
-
-.article-card-banner__panel:hover,
-.article-card-banner__panel:has(.article-card-banner__link:focus-visible) {
-  .article-card-banner__media::after {
-    background-color: var(--color-effect-translucent-dark-pale);
-  }
-}
+// ── Keyboard focus ────────────────────────────────────────────────────────────
 
 .article-card-banner__panel:has(.article-card-banner__link:focus-visible) {
   outline: 2px solid var(--color-border-home-blue-base);
@@ -223,10 +231,11 @@
 }
 
 // ── Secondary Stories ─────────────────────────────────────────────────────────
-// Follow-ups / related stories under the Lead Story, on the same black. XS: one
-// column; SM+: three columns. Story: 16px inset, H5 Semibold lightest, 12px
-// from an optional 4:3 thumbnail (XS 102 · SM–LG 96 · XL 120). Keyline (inset
-// 16, translucent-light/subtle) between rows — none on the last row.
+// Follow-ups / related stories under the Lead Story. XS: one column, each story
+// 16px inset. SM+: three columns, 16px in from the panel edge, 16 apart (SM /
+// MD) or 32 (LG / XL); a story pads only top and bottom (16). Headline H6
+// Semibold, 12px from an optional 4:3 thumbnail (XS 102 · SM–LG 96 · XL 120).
+// Keyline (translucent-light/subtle) between rows — none on the last row.
 
 .article-card-banner__related {
   display: grid;
@@ -237,6 +246,12 @@
 
   @include bp.respond-to(sm) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--spacing-16);
+    padding: 0 var(--spacing-16);
+  }
+
+  @include bp.respond-to(lg) {
+    column-gap: var(--spacing-32);
   }
 }
 
@@ -250,23 +265,33 @@
   gap: var(--spacing-12);
   padding: var(--spacing-16);
 
+  // Hover surface (Article Card) — white on the black panel
+  @include article-card.hover-surface(var(--color-background-neutral-white));
+
   @include bp.respond-to(sm) {
     display: flow-root;
+    padding: var(--spacing-16) 0;
+
+    // No side padding: the surface reaches 8px past the text instead
+    &::before {
+      inset: var(--spacing-8) calc(var(--spacing-8) * -1);
+    }
   }
 
   @include bp.respond-to(lg) {
     display: flex;
   }
 
-  // Keyline — XS: under every story but the last; SM+: under the first row only
+  // Keyline — XS: under every story but the last, 16px in (aligned with the
+  // text); SM+: under the first row only, the width of the story
   &:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    right: var(--spacing-16);
-    bottom: 0;
-    left: var(--spacing-16);
-    height: 1px;
+    @include divider.divider;
     background-color: var(--color-border-translucent-light-subtle);
+
+    @include bp.respond-to(sm) {
+      right: 0;
+      left: 0;
+    }
   }
 
   @include bp.respond-to(sm) {
@@ -274,6 +299,10 @@
       content: none;
     }
   }
+}
+
+.article-card-banner__related-item:hover {
+  @include article-card.hover-surface-on(0.1);
 }
 
 .article-card-banner__related-media {
@@ -327,45 +356,64 @@
   }
 }
 
-// Hover (MD+, pointer): a translucent-light/pale surface zooms in behind the
-// story, inset 8px, 8px corners — the Article Card hover on a dark surface
-.article-card-banner__related-item::before {
-  content: '';
-  position: absolute;
-  inset: var(--spacing-8);
-  z-index: -1;
-  border-radius: var(--border-radius-8);
-  background-color: var(--color-effect-translucent-light-pale);
-  opacity: 0;
-  transform: scale(0.4);
-  pointer-events: none;
-
-  @include bp.respond-to(md) {
-    @media (hover: hover) {
-      transition:
-        transform 0.15s,
-        opacity 0.15s;
-    }
-  }
-}
-
-@include bp.respond-to(md) {
-  @media (hover: hover) {
-    .article-card-banner__related-item:hover::before {
-      opacity: 1;
-      transform: none;
-    }
-  }
-}
-
 .article-card-banner__related-item:has(.article-card-banner__related-link:focus-visible) {
   outline: 2px solid var(--color-border-home-blue-base);
   outline-offset: -2px;
+
+  // No side padding from SM: the ring sits just outside the story
+  @include bp.respond-to(sm) {
+    outline-offset: var(--spacing-4);
+  }
+}
+
+// ── White theme ───────────────────────────────────────────────────────────────
+// No black panel: the stories sit straight on the white surface, dark text.
+// No white inset under the last story (the keyline closes it), and from MD the
+// Secondary Stories line up with the artwork (no side padding of their own).
+// The bottom keyline is translucent-dark/moderate, not the Divider's pale: with
+// no panel to frame the top story, design asked for a stronger line.
+
+.article-card-banner--white {
+  padding-bottom: 0;
+
+  &::after {
+    background-color: var(--color-border-translucent-dark-moderate);
+  }
+
+  .article-card-banner__panel,
+  .article-card-banner__related {
+    background: none;
+  }
+
+  .article-card-banner__headline,
+  .article-card-banner__related-headline {
+    color: var(--color-text-neutral-darker);
+  }
+
+  .article-card-banner__related {
+    @include bp.respond-to(md) {
+      padding: 0;
+    }
+  }
+
+  .article-card-banner__related-item {
+    // Hover surface: the Article Card default (black at 4%)
+    &::before {
+      background-color: var(--color-background-neutral-black);
+    }
+
+    &:hover {
+      @include article-card.hover-surface-on;
+    }
+
+    &:not(:last-child)::after {
+      background-color: var(--color-border-translucent-dark-pale);
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .article-card-banner__media::after,
-  .article-card-banner__related-item::before {
+  .article-card-banner__link {
     transition: none;
   }
 }
