@@ -73,6 +73,7 @@
         { name: 'Columnist Profile Photo', path: 'modules/columnist-profile-photo/', figma: { 'Columnist Profile Photo': '5417:3916' } },
         { name: 'Featured Links', path: 'modules/featured-links/', figma: { 'Featured Links': '6514:79008' } },
         { name: 'Footer', path: 'modules/footer/', figma: { 'Footer': '117:3418' } },
+        { name: 'Group Articles', path: 'modules/group-articles/', figma: { 'Article Group': '1085:8144' } },
         { name: 'Navigation', path: 'modules/navigation/', figma: { 'Navigation': '59:7193' }, pages: [['Anatomy', 'anatomy.html']] },
         { name: 'Section Header', path: 'modules/section-header/', figma: { 'Section Header': '7648:22288', 'Section Header - Branded': '6416:109910' } },
         { name: 'Shorts Signpost', path: 'modules/shorts-signpost/', figma: { 'Shorts Signpost': '151:3722' } },

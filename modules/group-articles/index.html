@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Group Articles</title>
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../tokens/dm_tokens.css" />
+    <link rel="stylesheet" href="../../tokens/dm_typography_web_tokens.css" />
+    <link rel="stylesheet" href="../../styles/css/main.css" />
+    <script src="../../scripts/scaffolding/demo-nav.js" defer></script>
+  </head>
+  <body class="demo-page-body demo-page-body--flush">
+    <div class="demo-card-page">
+      <h1 class="demo-page-h1">Group Articles</h1>
+      <p class="demo-page-intro">
+        A boxed run of article cards under a small Section Header. Used in the article body and on homepage / channel fronts.
+        Figma: Web UI Kit › Article Group (9821:147527).
+        Type: 3 Columns (default) or 2 Columns (<code>--2-columns</code>: lead + three cards).
+        Tone: Light (default) or Dark (<code>--dark</code>). Surface colour: neutral by default, or a section's colour (<code>--news</code>, <code>--royals</code>…: Light /subtlest, Dark /base).
+        Shown in the Alpha column (664 at LG). Rules: <code>docs/5_Modules__11_Group-Articles.md</code>.
+      </p>
+    </div>
+
+    <div class="demo-vp-toolbar demo-vp-toolbar--sticky demo-vp-toolbar--page">
+      <div class="demo-vp-toolbar__row">
+        <span id="demo-vp-switch-label">Viewport</span>
+        <div class="demo-vp-toggle" role="group" aria-labelledby="demo-vp-switch-label" id="demo-vp-switch">
+          <button type="button" data-vp="live" aria-pressed="true">Live</button>
+          <button type="button" data-vp="xl" aria-pressed="false">XL ≥1580</button>
+          <button type="button" data-vp="lg" aria-pressed="false">LG ≥1024</button>
+          <button type="button" data-vp="md" aria-pressed="false">MD ≥768</button>
+          <button type="button" data-vp="sm" aria-pressed="false">SM-XS &lt;768</button>
+        </div>
+        <span class="demo-vp-status" id="demo-vp-status"></span>
+      </div>
+    </div>
+
+    <!-- Group Articles in the Alpha column of the page container.
+         Structure:
+           section.group-articles            box (--2-columns · --dark · --{section})
+             header.section-header--sm       Section Header, Secondary (linked or not)
+             article.article-card--md.group-articles__lead   2 Columns only: lead story
+             article.article-card--sm-left   three cards (headline .h5; H6 from MD) -->
+    <main class="container demo-container-start" id="demo-groups">
+      <div class="layout-split">
+        <div class="layout-alpha">
+        <p class="demo-preview-label"><span class="demo-preview-label-name">3 Columns · Light</span> <span class="demo-preview-label-meta"><code>group-articles</code></span></p>
+        <section class="group-articles" aria-label="Article Group #1">
+          <header class="section-header section-header--sm">
+            <h2 class="section-header__title"><span class="icon icon--square-dashed section-header__icon" aria-hidden="true"></span>Article Group #1</h2>
+          </header>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-1-1">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__comments" href="#comments-1-1" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-1-2">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__comments" href="#comments-1-2" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-1-3">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__comments" href="#comments-1-3" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <p class="demo-preview-label"><span class="demo-preview-label-name">2 Columns · Light · News</span> <span class="demo-preview-label-meta"><code>group-articles group-articles--2-columns group-articles--news</code></span></p>
+        <section class="group-articles group-articles--2-columns group-articles--news" aria-label="Article Group #2">
+          <header class="section-header section-header--sm">
+            <h2 class="section-header__title"><a class="section-header__link" href="#group"><span class="icon icon--square-dashed section-header__icon" aria-hidden="true"></span><span class="section-header__text">Article Group #2<span class="section-header__arrow btn btn-quaternary-neutral btn--icon-only" aria-hidden="true"><span class="icon icon--arrow-right-light" aria-hidden="true"></span></span></span></a></h2>
+          </header>
+          <article class="article-card article-card--md group-articles__lead">
+            <div class="article-card__media">
+              <img src="../../assets/images/article-card-placeholder.jpg" alt="" />
+              <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
+            </div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-2-1">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+            <p class="article-card__preview">A second international politician has been notified that President Donald Trump's administration revoked her and her husband's tourist visas. Marina del Pilar Avila, the governor of Mexico's Baja California state, announced on Sunday that she and her husband, Carlos Torres, had been informed of the United States' consular measure.</p>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__comments" href="#comments-2-1" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-2-2">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__comments" href="#comments-2-2" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-2-3">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__comments" href="#comments-2-3" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-2-4">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__comments" href="#comments-2-4" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <p class="demo-preview-label"><span class="demo-preview-label-name">3 Columns · Dark</span> <span class="demo-preview-label-meta"><code>group-articles group-articles--dark</code></span></p>
+        <section class="group-articles group-articles--dark" aria-label="Article Group #1">
+          <header class="section-header section-header--sm">
+            <h2 class="section-header__title"><span class="icon icon--square-dashed section-header__icon" aria-hidden="true"></span>Article Group #1</h2>
+          </header>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-3-1">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__comments" href="#comments-3-1" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-3-2">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__comments" href="#comments-3-2" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-3-3">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__comments" href="#comments-3-3" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <p class="demo-preview-label"><span class="demo-preview-label-name">2 Columns · Dark · Royals</span> <span class="demo-preview-label-meta"><code>group-articles group-articles--2-columns group-articles--dark group-articles--royals</code></span></p>
+        <section class="group-articles group-articles--2-columns group-articles--dark group-articles--royals" aria-label="Article Group #2">
+          <header class="section-header section-header--sm">
+            <h2 class="section-header__title"><a class="section-header__link" href="#group"><span class="icon icon--square-dashed section-header__icon" aria-hidden="true"></span><span class="section-header__text">Article Group #2<span class="section-header__arrow btn btn-quaternary-neutral btn--icon-only" aria-hidden="true"><span class="icon icon--arrow-right-light" aria-hidden="true"></span></span></span></a></h2>
+          </header>
+          <article class="article-card article-card--md group-articles__lead">
+            <div class="article-card__media"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-4-1">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+            <p class="article-card__preview">A second international politician has been notified that President Donald Trump's administration revoked her and her husband's tourist visas. Marina del Pilar Avila, the governor of Mexico's Baja California state, announced on Sunday that she and her husband, Carlos Torres, had been informed of the United States' consular measure.</p>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__comments" href="#comments-4-1" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-4-2">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__comments" href="#comments-4-2" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-4-3">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__comments" href="#comments-4-3" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-4-4">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__comments" href="#comments-4-4" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+        </section>
+        </div>
+        <!-- Beta left empty: it only gives Alpha its LG width -->
+        <aside class="layout-beta" aria-label="Right rail"></aside>
+      </div>
+    </main>
+
+    <!-- Fixed-viewport preview: this page rendered in an iframe at the chosen width -->
+    <div class="demo-vp-stage" id="demo-vp-stage" hidden></div>
+
+    <script>
+      // Scaffolding only — viewport preview.
+      //   ?frame          page without chrome (rendered inside the viewport stage)
+      //   ?vp=xl|lg|md|sm preview at a fixed viewport width
+      (() => {
+        const params = new URLSearchParams(location.search);
+        if (params.has('frame')) {
+          document.body.classList.add('demo-frame');
+          return;
+        }
+
+        const VIEWPORTS = {
+          xl: { label: 'XL ≥1580', width: 1600 },
+          lg: { label: 'LG ≥1024', width: 1024 },
+          md: { label: 'MD ≥768', width: 768 },
+          sm: { label: 'SM-XS <768', width: 390 },
+        };
+
+        const toggle = document.getElementById('demo-vp-switch');
+        const status = document.getElementById('demo-vp-status');
+        const groups = document.getElementById('demo-groups');
+        const stage = document.getElementById('demo-vp-stage');
+        let iframe = null;
+        let width = 0;
+
+        const fit = () => {
+          if (!iframe || !iframe.contentDocument) return;
+          const scale = Math.min(1, (stage.parentElement.clientWidth - 32) / width);
+          const height = iframe.contentDocument.documentElement.scrollHeight;
+          iframe.height = height;
+          iframe.style.transform = `scale(${scale})`;
+          stage.style.width = `${width * scale}px`;
+          stage.style.height = `${height * scale}px`;
+          status.textContent = `${width}px preview · ${Math.round(scale * 100)}%`;
+        };
+
+        const select = (key) => {
+          const vp = VIEWPORTS[key];
+          toggle.querySelectorAll('button').forEach((b) => {
+            b.setAttribute('aria-pressed', String(b.dataset.vp === (vp ? key : 'live')));
+          });
+          const url = new URL(location.href);
+          if (vp) url.searchParams.set('vp', key);
+          else url.searchParams.delete('vp');
+          history.replaceState(null, '', url);
+
+          if (!vp) {
+            stage.hidden = true;
+            stage.replaceChildren();
+            iframe = null;
+            groups.hidden = false;
+            status.textContent = '';
+            return;
+          }
+
+          width = vp.width;
+          groups.hidden = true;
+          stage.hidden = false;
+          status.textContent = 'Loading…';
+          iframe = document.createElement('iframe');
+          iframe.src = 'index.html?frame';
+          iframe.width = width;
+          iframe.title = `Group Articles at ${vp.label}`;
+          iframe.addEventListener('load', async () => {
+            await iframe.contentDocument.fonts.ready;
+            fit();
+            iframe.contentDocument.querySelectorAll('img').forEach((img) => img.addEventListener('load', fit));
+          });
+          stage.replaceChildren(iframe);
+        };
+
+        toggle.addEventListener('click', (event) => {
+          const button = event.target.closest('button[data-vp]');
+          if (button) select(button.dataset.vp);
+        });
+        window.addEventListener('resize', fit);
+        select(params.get('vp') || 'live');
+      })();
+    </script>
+  </body>
+</html>

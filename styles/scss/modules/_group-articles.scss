@@ -1,0 +1,225 @@
+// ── Group Articles ────────────────────────────────────────────────────────────
+// A boxed run of article cards under a small Section Header ("Trending now").
+// Used in the article body and on homepage / channel fronts.
+//
+//   section.group-articles                 box: surface, 1px border, 8px corners, 16px margin
+//     header.section-header.section-header--sm   reused as is (transparent here)
+//     article.article-card.article-card--sm-left …   3 Columns (default): 3 cards
+//
+//   section.group-articles.group-articles--2-columns
+//     header.section-header.section-header--sm
+//     article.article-card.article-card--md.group-articles__lead   lead story
+//     article.article-card.article-card--sm-left …                 3 cards
+//
+// Layout (Figma "Type"):
+//   3 Columns  SM-XS: stacked SM: Left Thumb cards (H5, keylines)
+//              MD+:   three stacked cards in a row (media 358:215, H6, no keylines),
+//                     16px between them (cards overlap by their 16px padding)
+//   2 Columns  SM-XS: lead (MD card, H5) then SM: Left Thumb cards, keylines
+//              MD+:   lead left (with preview text, no keyline), the three cards
+//                     stacked on the right (thumb 120 × 90, H6, keylines between);
+//                     32px between columns
+//
+// Tone (Figma "Tone"):
+//   Light (default)  surface background/neutral/lighter, or a section's /subtlest
+//   Dark (--dark)    surface background/neutral/darker, or a section's /base;
+//                    light text, white hover surface (10%), keylines
+//                    border/translucent-light/pale
+// Section colour: .group-articles--{section} (map in foundation/_sections.scss).
+//
+// Reference: Figma Web UI Kit › Article Group (9821:147527) — symbol set
+// "Articles Group" (1085:8144)
+
+@use '../foundation/breakpoints' as bp;
+@use '../foundation/sections';
+@use 'article-card';
+@use 'video-player' as vpc;
+
+// ── Box ───────────────────────────────────────────────────────────────────────
+
+.group-articles {
+  --group-articles-color: var(--color-background-neutral-lighter);
+
+  margin: var(--spacing-16);
+  border: 1px solid var(--color-border-translucent-dark-pale);
+  border-radius: var(--border-radius-8);
+  background-color: var(--group-articles-color);
+
+  // One surface for the whole box: header and cards show it through
+  .section-header,
+  .article-card {
+    background-color: transparent;
+  }
+
+  @include bp.respond-to(md) {
+    .article-card--sm-left .article-headline {
+      font-size: var(--typography-font-size-h6);
+    }
+  }
+
+  // SM: Left Thumb keeps its thumbnail-left row at every breakpoint here
+  // (the card's own LG+ layout puts the headline across the card)
+  @include bp.respond-to(lg) {
+    .article-card--sm-left {
+      display: flex;
+    }
+
+    .article-card--sm-left .article-card__body {
+      display: flex;
+    }
+  }
+}
+
+// ── 3 Columns (default) — MD+ ─────────────────────────────────────────────────
+// The cards stack (media on top) and share the row equally. Each card overlaps
+// the previous one by 16px, so the text columns sit 16px apart (Figma) while
+// every card keeps its 16px padding, hover surface and link area.
+
+.group-articles:not(.group-articles--2-columns) {
+  @include bp.respond-to(md) {
+    display: flex;
+    flex-wrap: wrap;
+
+    .section-header {
+      flex-basis: 100%;
+    }
+
+    // Side by side: no keylines
+    .article-card::after {
+      display: none;
+    }
+
+    .article-card {
+      flex: 1 1 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--spacing-12);
+      min-width: 0;
+    }
+
+    .article-card + .article-card {
+      margin-left: calc(var(--spacing-16) * -1);
+    }
+
+    .article-card .article-card__body {
+      gap: var(--spacing-12);
+    }
+
+    .article-card .article-card__media {
+      width: auto;
+      aspect-ratio: 358 / 215;
+    }
+
+    .article-card .article-card__video {
+      bottom: var(--spacing-8);
+      left: var(--spacing-8);
+
+      .video-play {
+        @include vpc.play-size(md);
+      }
+    }
+  }
+}
+
+// ── 2 Columns — MD+ ───────────────────────────────────────────────────────────
+// Lead in the left column across three rows; the cards fill the right column.
+
+.group-articles--2-columns {
+  @include bp.respond-to(md) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+
+    .section-header {
+      grid-column: 1 / -1;
+    }
+
+    .article-card--sm-left {
+      gap: var(--spacing-8);
+    }
+
+    .article-card--sm-left .article-card__media {
+      width: 120px;
+    }
+
+    .group-articles__lead .article-card__preview {
+      font-size: var(--typography-font-size-label-xxsm);
+    }
+  }
+}
+
+// Beside the cards from MD: no keyline under the lead (the cards keep theirs,
+// none under the last)
+.group-articles__lead {
+  @include bp.respond-to(md) {
+    grid-row: span 3;
+
+    &::after {
+      display: none;
+    }
+  }
+}
+
+// ── Dark tone ─────────────────────────────────────────────────────────────────
+// Light text on the dark surface. The headline stays light on hover (the white
+// hover surface is the cue, as in the Banner Story's Secondary Stories).
+
+.group-articles--dark {
+  --group-articles-color: var(--color-background-neutral-darker);
+
+  .section-header__title,
+  a.section-header__link:hover,
+  a.section-header__link:focus-visible,
+  .article-card__link {
+    color: var(--color-text-neutral-lightest);
+  }
+
+  a.section-header__link:hover .section-header__arrow,
+  a.section-header__link:focus-visible .section-header__arrow {
+    background-color: var(--color-effect-translucent-light-pale);
+  }
+
+  .article-card__preview {
+    color: var(--color-text-neutral-grey-light);
+  }
+
+  .article-card::before {
+    background-color: var(--color-background-neutral-white);
+  }
+
+  .article-card:has(a:hover, button:hover),
+  .article-card:has(.article-card__link:focus-visible) {
+    @include article-card.hover-surface-on(0.1);
+  }
+
+  .article-card::after {
+    background-color: var(--color-border-translucent-light-pale);
+  }
+
+  .article-card-metadata__comments,
+  .article-card-metadata__comments:hover {
+    color: var(--color-text-neutral-lightest);
+  }
+
+  .article-card-metadata__comments::before {
+    background: var(--color-effect-translucent-light-deep);
+  }
+
+  .article-card-metadata__comments-icon,
+  .article-card-metadata__comments:hover .article-card-metadata__comments-icon {
+    --icon-color: var(--color-icon-neutral-lightest);
+  }
+}
+
+// ── Section colour ────────────────────────────────────────────────────────────
+// Light: the section's /subtlest · Dark: the section's /base
+
+@each $section, $colour in sections.$sections {
+  .group-articles--#{$section} {
+    --group-articles-color: var(--color-background-#{$colour}-subtlest);
+  }
+
+  .group-articles--dark.group-articles--#{$section} {
+    --group-articles-color: var(--color-background-#{$colour}-base);
+  }
+}
