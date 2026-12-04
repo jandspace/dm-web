@@ -82,7 +82,5 @@ Cards drop their own background (one surface for the box) and keep their padding
 
 ## 4. Open points
 
-- **Name:** Figma calls it "Article Group" (page) and "Articles Group" (symbol set); the article mockups use "Article page - Article Group". Code follows the team name, Article Group.
-- **Figma variant names:** the 2 Columns variants are named `Breakpoint3` / `Breakpoint4`; they are MD ≥768 and SM-XS <768.
 - **Gap:** 3 Columns has 16px between cards, 2 Columns 32px (Figma). Confirm the difference is intended.
 - **Dark hover:** Figma has no hover state; the dark tone keeps the headline light and uses the white hover surface (Banner Story pattern).
