@@ -1,0 +1,16 @@
+// ── Article Group demo (modules/article-group/) ────────────────────────────
+// Demo only. Page chrome follows the Article Card demo (_article-card-demo.scss).
+
+@use '../foundation/breakpoints' as bp;
+
+// Each group at the Alpha column width it gets on a page (LG 664 · XL 816);
+// full width below LG
+.demo-article-group > .article-group {
+  @include bp.respond-to(lg) {
+    max-width: 664px;
+  }
+
+  @include bp.respond-to(xl) {
+    max-width: 816px;
+  }
+}

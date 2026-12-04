@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Group Articles</title>
+    <title>Article Group</title>
     <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,13 +15,13 @@
   </head>
   <body class="demo-page-body demo-page-body--flush">
     <div class="demo-card-page">
-      <h1 class="demo-page-h1">Group Articles</h1>
+      <h1 class="demo-page-h1">Article Group</h1>
       <p class="demo-page-intro">
         A boxed run of article cards under a small Section Header. Used in the article body and on homepage / channel fronts.
         Figma: Web UI Kit › Article Group (9821:147527).
         Type: 3 Columns (default) or 2 Columns (<code>--2-columns</code>: lead + three cards).
         Tone: Light (default) or Dark (<code>--dark</code>). Surface colour: neutral by default, or a section's colour (<code>--news</code>, <code>--royals</code>…: Light /subtlest, Dark /base).
-        Shown in the Alpha column (664 at LG). Rules: <code>docs/5_Modules__11_Group-Articles.md</code>.
+        Shown at the Alpha column width (LG 664 · XL 816; full width below LG). Rules: <code>docs/5_Modules__11_Article-Group.md</code>.
       </p>
     </div>
 
@@ -39,17 +39,20 @@
       </div>
     </div>
 
-    <!-- Group Articles in the Alpha column of the page container.
+    <!-- Article Group at the Alpha column width (demo cap).
          Structure:
-           section.group-articles            box (--2-columns · --dark · --{section})
-             header.section-header--sm       Section Header, Secondary (linked or not)
-             article.article-card--md.group-articles__lead   2 Columns only: lead story
-             article.article-card--sm-left   three cards (headline .h5; H6 from MD) -->
-    <main class="container demo-container-start" id="demo-groups">
-      <div class="layout-split">
-        <div class="layout-alpha">
-        <p class="demo-preview-label"><span class="demo-preview-label-name">3 Columns · Light</span> <span class="demo-preview-label-meta"><code>group-articles</code></span></p>
-        <section class="group-articles" aria-label="Article Group #1">
+           section.article-group            16px inset (padding) · --2-columns · --dark · --{section}
+             .article-group__inner          box: surface, border, 8px corners
+               header.section-header--sm     Section Header, Secondary (linked or not)
+               article.article-card--md.article-group__lead   2 Columns only: lead story
+               article.article-card--sm-left three cards (headline .h5; H6 from MD) -->
+    <main class="container demo-container-start demo-article-group" id="demo-groups">
+      <div class="demo-card-section">
+        <div class="demo-card-section__title">3 Columns · Light</div>
+        <p class="demo-card-section__note"><code>.article-group</code> · SM-XS: SM: Left Thumb list, H5 · MD+: three cards in a row, media 358:215, H6</p>
+      </div>
+      <section class="article-group" aria-label="Article Group #1">
+        <div class="article-group__inner">
           <header class="section-header section-header--sm">
             <h2 class="section-header__title"><span class="icon icon--square-dashed section-header__icon" aria-hidden="true"></span>Article Group #1</h2>
           </header>
@@ -80,14 +83,19 @@
               </div>
             </div>
           </article>
-        </section>
+        </div>
+      </section>
 
-        <p class="demo-preview-label"><span class="demo-preview-label-name">2 Columns · Light · News</span> <span class="demo-preview-label-meta"><code>group-articles group-articles--2-columns group-articles--news</code></span></p>
-        <section class="group-articles group-articles--2-columns group-articles--news" aria-label="Article Group #2">
+      <div class="demo-card-section">
+        <div class="demo-card-section__title">2 Columns · Light · News</div>
+        <p class="demo-card-section__note"><code>--2-columns --news</code> · lead (MD card) + three SM: Left Thumb cards · MD+: lead left, cards right (thumb 120 × 90, H6)</p>
+      </div>
+      <section class="article-group article-group--2-columns article-group--news" aria-label="Article Group #2">
+        <div class="article-group__inner">
           <header class="section-header section-header--sm">
             <h2 class="section-header__title"><a class="section-header__link" href="#group"><span class="icon icon--square-dashed section-header__icon" aria-hidden="true"></span><span class="section-header__text">Article Group #2<span class="section-header__arrow btn btn-quaternary-neutral btn--icon-only" aria-hidden="true"><span class="icon icon--arrow-right-light" aria-hidden="true"></span></span></span></a></h2>
           </header>
-          <article class="article-card article-card--md group-articles__lead">
+          <article class="article-card article-card--md article-group__lead">
             <div class="article-card__media">
               <img src="../../assets/images/article-card-placeholder.jpg" alt="" />
               <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
@@ -127,10 +135,15 @@
               </div>
             </div>
           </article>
-        </section>
+        </div>
+      </section>
 
-        <p class="demo-preview-label"><span class="demo-preview-label-name">3 Columns · Dark</span> <span class="demo-preview-label-meta"><code>group-articles group-articles--dark</code></span></p>
-        <section class="group-articles group-articles--dark" aria-label="Article Group #1">
+      <div class="demo-card-section">
+        <div class="demo-card-section__title">3 Columns · Dark</div>
+        <p class="demo-card-section__note"><code>--dark</code> · surface background/neutral/darker · light text, white hover surface</p>
+      </div>
+      <section class="article-group article-group--dark" aria-label="Article Group #1">
+        <div class="article-group__inner">
           <header class="section-header section-header--sm">
             <h2 class="section-header__title"><span class="icon icon--square-dashed section-header__icon" aria-hidden="true"></span>Article Group #1</h2>
           </header>
@@ -161,14 +174,19 @@
               </div>
             </div>
           </article>
-        </section>
+        </div>
+      </section>
 
-        <p class="demo-preview-label"><span class="demo-preview-label-name">2 Columns · Dark · Royals</span> <span class="demo-preview-label-meta"><code>group-articles group-articles--2-columns group-articles--dark group-articles--royals</code></span></p>
-        <section class="group-articles group-articles--2-columns group-articles--dark group-articles--royals" aria-label="Article Group #2">
+      <div class="demo-card-section">
+        <div class="demo-card-section__title">2 Columns · Dark · Royals</div>
+        <p class="demo-card-section__note"><code>--2-columns --dark --royals</code> · Dark takes the section's /base colour</p>
+      </div>
+      <section class="article-group article-group--2-columns article-group--dark article-group--royals" aria-label="Article Group #2">
+        <div class="article-group__inner">
           <header class="section-header section-header--sm">
             <h2 class="section-header__title"><a class="section-header__link" href="#group"><span class="icon icon--square-dashed section-header__icon" aria-hidden="true"></span><span class="section-header__text">Article Group #2<span class="section-header__arrow btn btn-quaternary-neutral btn--icon-only" aria-hidden="true"><span class="icon icon--arrow-right-light" aria-hidden="true"></span></span></span></a></h2>
           </header>
-          <article class="article-card article-card--md group-articles__lead">
+          <article class="article-card article-card--md article-group__lead">
             <div class="article-card__media"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></div>
             <div class="article-card__body">
               <h3 class="h5 article-headline"><a class="article-card__link" href="#article-4-1">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
@@ -205,11 +223,8 @@
               </div>
             </div>
           </article>
-        </section>
         </div>
-        <!-- Beta left empty: it only gives Alpha its LG width -->
-        <aside class="layout-beta" aria-label="Right rail"></aside>
-      </div>
+      </section>
     </main>
 
     <!-- Fixed-viewport preview: this page rendered in an iframe at the chosen width -->
@@ -277,7 +292,7 @@
           iframe = document.createElement('iframe');
           iframe.src = 'index.html?frame';
           iframe.width = width;
-          iframe.title = `Group Articles at ${vp.label}`;
+          iframe.title = `Article Group at ${vp.label}`;
           iframe.addEventListener('load', async () => {
             await iframe.contentDocument.fonts.ready;
             fit();

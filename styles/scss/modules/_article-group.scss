@@ -1,15 +1,18 @@
-// ── Group Articles ────────────────────────────────────────────────────────────
+// ── Article Group ────────────────────────────────────────────────────────────
 // A boxed run of article cards under a small Section Header ("Trending now").
 // Used in the article body and on homepage / channel fronts.
 //
-//   section.group-articles                 box: surface, 1px border, 8px corners, 16px margin
-//     header.section-header.section-header--sm   reused as is (transparent here)
-//     article.article-card.article-card--sm-left …   3 Columns (default): 3 cards
+//   section.article-group               the block's 16px inset (padding) on the lightest
+//                                        page surface — modifiers go here
+//     .article-group__inner             box: surface, 1px border, 8px corners; lays out
+//       header.section-header.section-header--sm   reused as is (transparent here)
+//       article.article-card.article-card--sm-left …   3 Columns (default): 3 cards
 //
-//   section.group-articles.group-articles--2-columns
-//     header.section-header.section-header--sm
-//     article.article-card.article-card--md.group-articles__lead   lead story
-//     article.article-card.article-card--sm-left …                 3 cards
+//   section.article-group.article-group--2-columns
+//     .article-group__inner
+//       header.section-header.section-header--sm
+//       article.article-card.article-card--md.article-group__lead   lead story
+//       article.article-card.article-card--sm-left …                 3 cards
 //
 // Layout (Figma "Type"):
 //   3 Columns  SM-XS: stacked SM: Left Thumb cards (H5, keylines)
@@ -25,7 +28,7 @@
 //   Dark (--dark)    surface background/neutral/darker, or a section's /base;
 //                    light text, white hover surface (10%), keylines
 //                    border/translucent-light/pale
-// Section colour: .group-articles--{section} (map in foundation/_sections.scss).
+// Section colour: .article-group--{section} (map in foundation/_sections.scss).
 //
 // Reference: Figma Web UI Kit › Article Group (9821:147527) — symbol set
 // "Articles Group" (1085:8144)
@@ -35,15 +38,15 @@
 @use 'article-card';
 @use 'video-player' as vpc;
 
-// ── Box ───────────────────────────────────────────────────────────────────────
+// ── Block and box ─────────────────────────────────────────────────────────────
+// The block carries its own 16px inset as padding (Layout & Grid), so it fills
+// its column; the box sits inside it.
 
-.group-articles {
-  --group-articles-color: var(--color-background-neutral-lighter);
+.article-group {
+  --article-group-color: var(--color-background-neutral-lighter);
 
-  margin: var(--spacing-16);
-  border: 1px solid var(--color-border-translucent-dark-pale);
-  border-radius: var(--border-radius-8);
-  background-color: var(--group-articles-color);
+  padding: var(--spacing-16);
+  background-color: var(--color-background-neutral-lightest); // page surface around the box
 
   // One surface for the whole box: header and cards show it through
   .section-header,
@@ -70,12 +73,19 @@
   }
 }
 
+// Box: the surface colour comes from the block's modifiers
+.article-group__inner {
+  border: 1px solid var(--color-border-translucent-dark-pale);
+  border-radius: var(--border-radius-8);
+  background-color: var(--article-group-color);
+}
+
 // ── 3 Columns (default) — MD+ ─────────────────────────────────────────────────
 // The cards stack (media on top) and share the row equally. Each card overlaps
 // the previous one by 16px, so the text columns sit 16px apart (Figma) while
 // every card keeps its 16px padding, hover surface and link area.
 
-.group-articles:not(.group-articles--2-columns) {
+.article-group:not(.article-group--2-columns) .article-group__inner {
   @include bp.respond-to(md) {
     display: flex;
     flex-wrap: wrap;
@@ -124,7 +134,7 @@
 // ── 2 Columns — MD+ ───────────────────────────────────────────────────────────
 // Lead in the left column across three rows; the cards fill the right column.
 
-.group-articles--2-columns {
+.article-group--2-columns .article-group__inner {
   @include bp.respond-to(md) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -142,7 +152,7 @@
       width: 120px;
     }
 
-    .group-articles__lead .article-card__preview {
+    .article-group__lead .article-card__preview {
       font-size: var(--typography-font-size-label-xxsm);
     }
   }
@@ -150,7 +160,7 @@
 
 // Beside the cards from MD: no keyline under the lead (the cards keep theirs,
 // none under the last)
-.group-articles__lead {
+.article-group__lead {
   @include bp.respond-to(md) {
     grid-row: span 3;
 
@@ -164,10 +174,11 @@
 // Light text on the dark surface. The headline stays light on hover (the white
 // hover surface is the cue, as in the Banner Story's Secondary Stories).
 
-.group-articles--dark {
-  --group-articles-color: var(--color-background-neutral-darker);
+.article-group--dark {
+  --article-group-color: var(--color-background-neutral-darker);
 
   .section-header__title,
+  .section-header__arrow,
   a.section-header__link:hover,
   a.section-header__link:focus-visible,
   .article-card__link {
@@ -215,11 +226,11 @@
 // Light: the section's /subtlest · Dark: the section's /base
 
 @each $section, $colour in sections.$sections {
-  .group-articles--#{$section} {
-    --group-articles-color: var(--color-background-#{$colour}-subtlest);
+  .article-group--#{$section} {
+    --article-group-color: var(--color-background-#{$colour}-subtlest);
   }
 
-  .group-articles--dark.group-articles--#{$section} {
-    --group-articles-color: var(--color-background-#{$colour}-base);
+  .article-group--dark.article-group--#{$section} {
+    --article-group-color: var(--color-background-#{$colour}-base);
   }
 }

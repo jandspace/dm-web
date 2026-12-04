@@ -45,7 +45,7 @@
 @use 'modules/channel-puff';
 @use 'modules/section-header';
 @use 'modules/section-header-branded';
-@use 'modules/group-articles';
+@use 'modules/article-group';
 @use 'modules/masthead';
 @use 'modules/masthead-sheet';
 @use 'modules/masthead-sticky';
@@ -86,6 +86,7 @@
 @use 'scaffolding/columnist-profile-photo-demo';
 @use 'scaffolding/article-card-media-demo';
 @use 'scaffolding/section-header-demo';
+@use 'scaffolding/article-group-demo';
 @use 'scaffolding/navigation-demo';
 @use 'scaffolding/breaking-news-alerts-demo';
 @use 'scaffolding/footer-demo';
