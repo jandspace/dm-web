@@ -2,7 +2,7 @@
 
 A boxed run of article cards under a small Section Header ("Trending now", "More on this story"). Used in the article body and on homepage and channel fronts, so it is a module of its own, not an `article-page-` part.
 
-Figma: Web UI Kit › Article Group (`9821:147527`), symbol set "Articles Group" (`1085:8144`).
+Figma: Web UI Kit › Article Group (`9821:147527`), component set `1085:8144`.
 Code: `styles/scss/modules/_article-group.scss` · demo `modules/article-group/`.
 
 ---
