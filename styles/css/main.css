@@ -3462,19 +3462,26 @@ span.input__control:empty::before {
   --input-height: 46px;
   --input-radius: var(--border-radius-full);
   --input-btn-inset: 2px;
+  --input-btn-gap: calc(var(--input-inset) + var(--spacing-4) - var(--input-gap));
+}
+.input-group.input--sm {
+  --input-height: 40px;
+}
+.input-group.input--lg {
+  --input-height: 52px;
 }
 .input-group:has(> .input__control ~ .btn) {
   padding-right: var(--input-btn-inset);
 }
 .input-group > .input__control ~ .btn {
   order: 3;
-  margin-left: var(--spacing-8);
+  margin-left: var(--input-btn-gap);
 }
 .input-group:has(> .btn ~ .input__control) {
   padding-left: var(--input-btn-inset);
 }
 .input-group > .btn:has(~ .input__control) {
-  margin-right: var(--spacing-8);
+  margin-right: var(--input-btn-gap);
 }
 .input-group > .dropdown-menu {
   position: absolute;

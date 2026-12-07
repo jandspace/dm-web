@@ -24,13 +24,13 @@ Figma: Web UI Kit › Input Group (`5075:1727`) — Input group, Variation Demo
 | Element | Class | Description |
 |---|---|---|
 | **Field** *(optional)* | `.input-field` | Label + group + hint, as Input |
-| **Box** | `.input.input-group` | The Input box, always Pill. **46px high** with MD text (text-md) |
+| **Box** | `.input.input-group` | The Input box, always Pill. SM · MD · LG: **40 · 46 · 52** high, with the same-size Input text (`.input--sm` / `.input--lg`, MD by default) |
 | **Leading icon** *(optional)* | `.icon` | As Input, 16 |
 | **Control** | `.input__control` | `<input>` or a native `<select>` (Input › Native Select) |
-| **Button** | `.btn` | MD (40), Pill, any Button style. 3px from the box edge (1px border + 2px), 16px from the text |
+| **Button** | `.btn` | The group's size: SM 34 (`.btn--sm`) · MD 40 · LG 46 (`.btn--lg`), Pill, any Button style. 3px from the box edge (1px border + 2px); text to button 14 · 16 · 20 (the Input inset + 4) |
 | **Menu** *(Button + Input)* | `.dropdown-menu` | Dropdown Menu under the box, left-aligned with it, 4px gap |
 
-**One size, on purpose.** The group is 46 high so an MD button (40) fits inside with 3px around it, but its text stays MD. There is no SM or LG group: LG text makes the field too short for its value in a narrow column (Beta, a card), which is where groups usually sit.
+**Three sizes.** Each group is its Input size + 6, so a Button of that size (34 · 40 · 46) fits inside with 3px around it. Set the size on both: `.input--sm` / `.input--lg` on the group and `.btn--sm` / `.btn--lg` on its button. In a narrow column (Beta, a card) prefer SM or MD: LG text leaves little room for the value.
 
 ---
 
@@ -82,6 +82,12 @@ All from Input — the group adds none of its own.
   <input class="input__control" inputmode="decimal" placeholder="£000.00" aria-label="Amount" />
 </div>
 
+<!-- LG: size on the group and on its button -->
+<form class="input input-group input--lg">
+  <input class="input__control" type="email" placeholder="email.address@website.com" aria-label="Email address" />
+  <button type="submit" class="btn btn-brand btn--lg">Subscribe</button>
+</form>
+
 <!-- Select + Button -->
 <form class="input input-group input--select">
   <select class="input__control" aria-label="Edition">…</select>
@@ -99,9 +105,9 @@ All from Input — the group adds none of its own.
 
 ## 6. Figma notes
 
-- **Size:** one size only (46 box, text-md, MD button). Figma draws only this one; no SM or LG group is planned.
+- **Size:** SM · MD · LG (2026-12-07), every composition and state: Container 40 · 46 · 52, padding 3, gap 4, inner Input / Selectbox and Button at the matching size (SM 34 · MD 40 · LG 46). Earlier there was one size (MD) only.
 - **Shape:** Pill only, as Figma.
-- **Insets:** the button sits 3px from the box edge (Figma Container padding 3 = 1px border + 2px). Text is 12px from the box edge, as an MD Input, and 16px from the button (Figma: 4px gap + the inner Input's own 12px padding).
+- **Insets:** the button sits 3px from the box edge (Figma Container padding 3 = 1px border + 2px). Text sits at the Input inset from the box edge (10 · 12 · 16), as Input, and inset + 4 from the button (14 · 16 · 20; Figma: 4px gap + the inner Input's own padding).
 - **Select + Button:** built with the Native Select. A Dropdown Select (options with icons) can't hold a second button inside its trigger; if one is needed it gets its own pattern.
 - **Button disabled:** Figma Button's `State=disabled` (20%); code had no Disabled state, so Button › Disabled was added to match.
 - **Read-only / Disabled, Button + Input:** the leading Tertiary button was drawn enabled; fixed in Figma (2026-11-11) to `State=disabled`, as the other compositions.

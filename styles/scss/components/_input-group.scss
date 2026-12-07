@@ -2,13 +2,15 @@
 // A field and a Button in one Input box. Everything else — states, Clear,
 // Show / hide, status icon, Native Select — comes from Input (_input.scss).
 //
-//   .input.input-group                 Pill, 46 high, MD text
+//   .input.input-group                 Pill, 46 high, MD text, MD button
+//   + .input--sm · .input--lg          40 / 52 high, SM / LG text — use .btn--sm / .btn--lg
 //     .input__control ~ .btn           Input + Button  (action trigger)
 //     .btn ~ .input__control           Button + Input  (context setter, opens .dropdown-menu)
 //     .input--select > select ~ .btn   Select + Button
 //
-// The button is MD (40) and sits 3px from the box edge (1px border + 2px),
-// 16px from the text. One size only: LG text is too long for narrow columns.
+// The button is the group's size (SM 34 · MD 40 · LG 46) and
+// sits 3px from the box edge (1px border + 2px). Text to button is the Input
+// inset + 4 (14 · 16 · 20), as Figma's Container gap 4 + the inner Input padding.
 //
 // Reference: Figma Web UI Kit › Input Group (5075:1727)
 
@@ -16,6 +18,15 @@
   --input-height: 46px;
   --input-radius: var(--border-radius-full);
   --input-btn-inset: 2px; // + the 1px border = 3
+  --input-btn-gap: calc(var(--input-inset) + var(--spacing-4) - var(--input-gap)); // + the gap = text to button
+
+  &.input--sm {
+    --input-height: 40px;
+  }
+
+  &.input--lg {
+    --input-height: 52px;
+  }
 
   // Input + Button: the button last, after the status icon
   &:has(> .input__control ~ .btn) {
@@ -24,7 +35,7 @@
 
   > .input__control ~ .btn {
     order: 3;
-    margin-left: var(--spacing-8); // + the gap = 16 from the text
+    margin-left: var(--input-btn-gap);
   }
 
   // Button + Input
@@ -33,7 +44,7 @@
   }
 
   > .btn:has(~ .input__control) {
-    margin-right: var(--spacing-8);
+    margin-right: var(--input-btn-gap);
   }
 
   // Button + Input: its Dropdown Menu, under the box, left-aligned

@@ -18,7 +18,7 @@
     <h1 class="demo-page-h1">Input Group</h1>
     <p class="demo-page-intro">
       A field and a Button in one box — the action reads as part of the field. Built from Input (box, states, Clear,
-      Show / hide) and Button. One size: 46 high, MD text, MD button, Pill. Figma: Web UI Kit › Input Group
+      Show / hide) and Button. Three sizes: SM · MD · LG (40 · 46 · 52 high), Pill. Figma: Web UI Kit › Input Group
       (<code>5075:1727</code>). Doc: <code>docs/4_Components__14_Input-Group.md</code>.
     </p>
 
@@ -117,6 +117,87 @@
         </form>
       </div>
 
+      <h2 class="demo-section-title">Sizes</h2>
+      <p class="demo-input-group__note">
+        SM · MD · LG — the box is 40 · 46 · 52 with SM · MD · LG text, and holds a Button of the same size (34 · 40 · 46).
+        Add <code>.input--sm</code> / <code>.input--lg</code> to the group and <code>.btn--sm</code> / <code>.btn--lg</code> to its button.
+      </p>
+      <div class="demo-grid demo-grid--input-group">
+        <div class="demo-col-header"></div>
+        <div class="demo-col-header">Input + Button</div>
+        <div class="demo-col-header">Button + Input</div>
+        <div class="demo-col-header">Select + Button</div>
+
+        <div class="demo-row-label">SM</div>
+        <div class="demo-cell">
+          <div class="input input-group input--sm">
+            <input class="input__control" placeholder="Input text" aria-label="Input + Button, SM" />
+            <button type="button" class="btn btn-brand btn--sm">Button</button>
+          </div>
+        </div>
+        <div class="demo-cell">
+          <div class="input input-group input--sm">
+            <button type="button" class="btn btn-tertiary-neutral btn--sm">Button<span class="icon icon--chevron-down" aria-hidden="true"></span></button>
+            <input class="input__control" placeholder="Input text" aria-label="Button + Input, SM" />
+          </div>
+        </div>
+        <div class="demo-cell">
+          <div class="input input-group input--select input--sm">
+            <select class="input__control" aria-label="Select + Button, SM">
+              <option value="" disabled selected>Select</option>
+              <option>Option selected</option>
+            </select>
+            <button type="button" class="btn btn-brand btn--sm">Button</button>
+          </div>
+        </div>
+
+        <div class="demo-row-label">MD</div>
+        <div class="demo-cell">
+          <div class="input input-group">
+            <input class="input__control" placeholder="Input text" aria-label="Input + Button, MD" />
+            <button type="button" class="btn btn-brand">Button</button>
+          </div>
+        </div>
+        <div class="demo-cell">
+          <div class="input input-group">
+            <button type="button" class="btn btn-tertiary-neutral">Button<span class="icon icon--chevron-down" aria-hidden="true"></span></button>
+            <input class="input__control" placeholder="Input text" aria-label="Button + Input, MD" />
+          </div>
+        </div>
+        <div class="demo-cell">
+          <div class="input input-group input--select">
+            <select class="input__control" aria-label="Select + Button, MD">
+              <option value="" disabled selected>Select</option>
+              <option>Option selected</option>
+            </select>
+            <button type="button" class="btn btn-brand">Button</button>
+          </div>
+        </div>
+
+        <div class="demo-row-label">LG</div>
+        <div class="demo-cell">
+          <div class="input input-group input--lg">
+            <input class="input__control" placeholder="Input text" aria-label="Input + Button, LG" />
+            <button type="button" class="btn btn-brand btn--lg">Button</button>
+          </div>
+        </div>
+        <div class="demo-cell">
+          <div class="input input-group input--lg">
+            <button type="button" class="btn btn-tertiary-neutral btn--lg">Button<span class="icon icon--chevron-down" aria-hidden="true"></span></button>
+            <input class="input__control" placeholder="Input text" aria-label="Button + Input, LG" />
+          </div>
+        </div>
+        <div class="demo-cell">
+          <div class="input input-group input--select input--lg">
+            <select class="input__control" aria-label="Select + Button, LG">
+              <option value="" disabled selected>Select</option>
+              <option>Option selected</option>
+            </select>
+            <button type="button" class="btn btn-brand btn--lg">Button</button>
+          </div>
+        </div>
+      </div>
+
       <h2 class="demo-section-title">States</h2>
       <p class="demo-input-group__note">
         All from Input. Read-only and Disabled disable the button too (Button › Disabled, 20%). Focus is shown here with
@@ -124,7 +205,7 @@
       </p>
     </main>
     <div class="demo-grid demo-grid--input-group">
-      <div class="demo-col-header"></div>
+      <div class="demo-col-header">MD</div>
       <div class="demo-col-header">Input + Button<small>action trigger</small></div>
       <div class="demo-col-header">Button + Input<small>context setter</small></div>
       <div class="demo-col-header">Select + Button<small>Native Select</small></div>
