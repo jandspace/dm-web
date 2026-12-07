@@ -126,6 +126,7 @@
 
         const sheet = document.getElementById('demo-vp-sheet');
         const zoom = document.getElementById('demo-vp-zoom');
+        sheet.style.setProperty('--demo-vp-cols', VIEWPORTS.length);
         const extraToggle = document.getElementById('demo-extra-switch');
         const badgeSelect = document.getElementById('demo-badge-select');
         let zoomMode = 'fit';

@@ -13329,6 +13329,12 @@ body:has(.ad-skin) {
     padding-inline: var(--spacing-16);
   }
 }
+@media (min-width: 1024px) {
+  .demo-frame .demo-card-page {
+    max-width: 996px;
+    padding-inline: 0;
+  }
+}
 .demo-frame .demo-page-h1,
 .demo-frame .demo-page-intro,
 .demo-frame .demo-vp-toolbar,
@@ -13374,6 +13380,7 @@ body:has(.ad-skin) {
 @media (min-width: 1024px) {
   .demo-card-grid {
     grid-template-columns: repeat(3, minmax(0, 332px));
+    column-gap: 0;
   }
 }
 

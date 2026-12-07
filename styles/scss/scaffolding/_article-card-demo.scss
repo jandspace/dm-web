@@ -1,8 +1,10 @@
 // ── Article Card Demo — SCAFFOLDING ONLY ──────────────────────────────────────
 // Demo page layout for modules/article-card/. Never ships to production.
 // Emulates the Main Content columns: 3 (LG+), 2 (MD), 1 (SM-XS).
-// Columns are capped at the Figma card widths (XL 408 · LG 332 · MD 384) and
-// separated by a demo-only gap so each card reads as its own unit.
+// Columns are capped at the Figma card widths (XL 408 · LG 332 · MD 384).
+// Below LG a demo-only gap separates the cards; from LG there is none, as on a
+// real page (each card carries its own 16px inset), so the tracks add up to the
+// container: 1/3 = 332, 2/3 = 664, full = 996.
 
 @use '../foundation/breakpoints' as bp;
 
@@ -86,13 +88,23 @@ $demo-card-gap: 24px;
   padding-top: var(--spacing-16);
   background-color: var(--color-background-neutral-light);
 
-  // The preview reproduces a real page: content centred, 16px inset
+  // The preview reproduces a real page: content centred, 16px inset below LG,
+  // the page container from LG (996; XL 1224, on hold)
   .demo-card-page {
     max-width: calc(408px * 3 + #{$demo-card-gap} * 2 + 32px);
     margin-inline: auto;
 
     @include bp.respond-to(md) {
       padding-inline: var(--spacing-16);
+    }
+
+    @include bp.respond-to(lg) {
+      max-width: 996px;
+      padding-inline: 0;
+    }
+
+    @include bp.respond-to(xl) {
+      max-width: 1224px;
     }
   }
 
@@ -147,6 +159,7 @@ $demo-card-gap: 24px;
 
   @include bp.respond-to(lg) {
     grid-template-columns: repeat(3, minmax(0, 332px));
+    column-gap: 0;
   }
 
   @include bp.respond-to(xl) {
