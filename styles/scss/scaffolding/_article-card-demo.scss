@@ -61,9 +61,14 @@ $demo-card-gap: 24px;
 .demo-vp-stage {
   position: relative;
   overflow: hidden;
-  margin-left: 40px;
   // Viewport edge — outline so it adds no size to the stage
   outline: 1px solid var(--color-border-translucent-dark-pale);
+
+  // Flush pages have no page padding: line the stage up with the 40px inset
+  // (padded pages already have it)
+  .demo-page-body--flush & {
+    margin-left: 40px;
+  }
 
   iframe {
     display: block;
