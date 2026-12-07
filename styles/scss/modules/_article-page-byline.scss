@@ -1,29 +1,75 @@
 // ── Article Page Byline ───────────────────────────────────────────────────────
-// Author line in the article header: one to three authors, each with a 22px
-// avatar, name and role (one link to the author page) and optional social
-// profile icons. Authors are separated by plain text: "and" before the last,
-// "," between the others.
+// Author line in the article header: one to three authors. Their avatars sit
+// stacked on the left (first on top, 8px overlap); beside them, each author's
+// name and role (one link to the author page) and optional social profile
+// icons, authors split by a 12px keyline.
 //
-// Everything is inline text: the spaces in the markup set the gaps, and a long
-// line wraps anywhere, even between a name and its role.
+// The author text is inline: the spaces in the markup set the gaps, and a long
+// line wraps anywhere, even between a name and its role. One line sits centred
+// on the 34px avatars; more lines start at their top.
 //
-//   p.label-xsm.article-page-byline
-//     a.article-page-byline__author
-//       span.columnist-photo.columnist-photo--xs.columnist-photo--circle   photo
+//   div.article-page-byline
+//     span.article-page-byline__avatars                    aria-hidden
+//       span.columnist-photo.columnist-photo--sm.columnist-photo--circle   photo
 //         img.columnist-photo__img
-//       (or span.columnist-photo…article-page-byline__initial  "S"  no photo)
-//       span.article-page-byline__label > b (name) + ", Role"
-//     a.article-page-byline__social > span.icon.icon--16.icon--sn-x-square
-//     "and"
+//       (or span.columnist-photo…article-page-byline__initial  "A"  no photo)
+//     p.text-xsm.article-page-byline__authors
+//       a.article-page-byline__author > b (name) + ", Role"
+//       a.article-page-byline__social > span.icon.icon--16.icon--sn-x-square
+//       (next author: keyline drawn before its link)
 //
 // Hover (author link): name and role underline in interaction-primary/hover.
 //
-// Reference: Figma Web UI Kit › Article page - Byline (463:2242)
+// Reference: Figma Web UI Kit › Article page - Byline (463:2242),
+// Article page - Author Avatar (9558:12577, Medium)
 
 .article-page-byline {
-  margin: -2px 0; // takes back the avatar's 2px outside the first and last line
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-4) var(--spacing-8);
+}
+
+.article-page-byline__avatars {
+  display: flex;
+  flex-shrink: 0;
+}
+
+// Avatar: Columnist Profile Photo SM (32) in a 1px ring
+.article-page-byline .columnist-photo {
+  box-sizing: content-box;
+  border: 1px solid var(--color-border-translucent-dark-pale);
+  background-color: var(--color-background-neutral-grey-light);
+
+  & + .columnist-photo {
+    margin-left: calc(var(--spacing-8) * -1);
+  }
+
+  &:nth-child(1) { z-index: 3; }
+  &:nth-child(2) { z-index: 2; }
+}
+
+// No photo: the author's initial on a grey disc
+.article-page-byline__initial {
+  --columnist-photo-color: var(--color-background-neutral-grey-light);
+
+  display: inline-grid;
+  place-items: center;
+  isolation: isolate;
+  font-size: var(--typography-font-size-label-sm);
+  font-weight: var(--typography-font-weight-semibold);
+  color: var(--color-text-neutral-dark);
+
+  &::before {
+    z-index: -1; // disc under the letter
+  }
+}
+
+.article-page-byline__authors {
+  flex: 1;
+  min-height: 34px; // avatar height
+  margin: 0;
+  align-content: center;
   color: var(--color-text-neutral-grey-dark);
-  font-weight: var(--typography-font-weight-regular);
 }
 
 .article-page-byline__author {
@@ -35,35 +81,21 @@
     color: var(--color-text-interaction-primary-default);
   }
 
-  &:hover .article-page-byline__label,
+  &:hover,
   &:hover b {
     color: var(--color-text-interaction-primary-hover);
     text-decoration: underline;
   }
-}
 
-// Avatar: Columnist Profile Photo XS (20) in a 1px ring
-.article-page-byline .columnist-photo {
-  box-sizing: content-box;
-  margin-block: 2px; // wrapped lines 4px apart (22 + 4), as Figma's row gap
-  vertical-align: middle;
-  border: 1px solid var(--color-border-neutral-grey-light);
-  background-color: var(--color-background-neutral-light);
-}
-
-// No photo: the author's initial on a grey disc
-.article-page-byline__initial {
-  --columnist-photo-color: var(--color-background-neutral-grey-light);
-
-  display: inline-grid;
-  place-items: center;
-  isolation: isolate;
-  font-size: var(--typography-font-size-label-xxsm);
-  font-weight: var(--typography-font-weight-semibold);
-  color: var(--color-text-neutral-grey-dark);
-
-  &::before {
-    z-index: -1; // disc under the letter
+  // Keyline before every author but the first (with the space before it, 8 each side)
+  & ~ &::before {
+    content: '';
+    display: inline-block;
+    width: 1px;
+    height: 12px;
+    margin: 0 var(--spacing-8) 0 var(--spacing-4);
+    vertical-align: middle;
+    background-color: var(--color-border-translucent-dark-pale);
   }
 }
 

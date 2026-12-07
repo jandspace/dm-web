@@ -2,12 +2,12 @@
 // Top of the article page. Three blocks, placed with the layout classes:
 //
 //   h1.h1.article-headline.article-page-headline   headline, 16px inset
-//   div.article-page-hero                          Featured: video + headline on dark
+//   div.article-page-hero                          Hero video: video + headline on dark
 //   header.article-page-header                     Alpha column: the rest
 //     (h1.article-page-headline)                   when the headline sits in Alpha
 //     div.article-page-cta                         Article Page CTA
 //     div.article-page-header__meta                byline + date
-//       p.article-page-byline                      Article Page Byline
+//       div.article-page-byline                    Article Page Byline
 //       p.label-xsm.article-page-header__date      Published · Updated
 //     figure.article-page-header__media            image + gallery count button (SM-XS full bleed)
 //     ul.article-page-header__bullets              up to three summary bullets, each
@@ -16,10 +16,10 @@
 // Versions (Figma Article Header, 9835:162316):
 //   Headline full width   .layout-full > headline, then .layout-split > Alpha > header
 //   Headline in Alpha     .layout-split > Alpha > header with the headline inside
-//   Featured video        .layout-full > hero, then Alpha > header (no media, no bullets)
+//   Hero video            .layout-full > hero, then Alpha > header (no media)
 //
-// Spacing: 16px between parts and under the header, then a keyline 16px in
-// from each end. The bullets open with a full-width keyline.
+// Spacing: 16px between parts and under the header (LG: above it too), then a
+// keyline 16px in from each end. The bullets open with a full-width keyline.
 //
 // Reference: Figma Web UI Kit › Article Page - Header (461:29419)
 
@@ -46,6 +46,16 @@
   > .article-page-headline {
     padding: var(--spacing-16) 0 0;
   }
+
+  // LG: Beta sits beside, so the header opens 16px down and the first part
+  // starts level with Beta's content (headline in Alpha: same 16px, its own)
+  @include bp.respond-to(lg) {
+    padding-top: var(--spacing-16);
+
+    > .article-page-headline {
+      padding-top: 0;
+    }
+  }
 }
 
 .article-page-header__meta {
@@ -64,11 +74,19 @@
   }
 }
 
-// Second date after a 1px keyline, 8px either side
+// Second date after a 12px keyline, 8px either side (with the space before it)
 .article-page-header__updated {
-  margin-left: var(--spacing-8);
-  padding-left: var(--spacing-8);
-  border-left: 1px solid var(--color-border-translucent-dark-pale);
+  white-space: nowrap; // wraps as a whole, keyline first
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 1px;
+    height: 12px;
+    margin: 0 var(--spacing-8) 0 var(--spacing-4);
+    vertical-align: middle;
+    background-color: var(--color-border-translucent-dark-pale);
+  }
 }
 
 .article-page-header__media {
@@ -137,7 +155,7 @@
   }
 }
 
-// ── Featured: video with the headline on a dark panel ──
+// ── Hero video: video with the headline on a dark panel ──
 // SM-XS full bleed with 16px under it; MD+ inset 16px all round. The panel is
 // the content box only (background-clip), so the inset stays the page colour.
 .article-page-hero {
