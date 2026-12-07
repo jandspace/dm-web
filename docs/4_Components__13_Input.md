@@ -31,14 +31,14 @@ Heights match Button (SM 34 · MD 40 · LG 46), so a field and a button line up 
 |---|---|---|---|
 | Height | 34 | 40 | 46 |
 | Text | text-sm | text-md | text-lg |
-| Side inset (border included) | 12 | 16 | 20 |
+| Side inset (border included) | 10 | 12 | 16 |
 | Gap | 6 | 8 | 10 |
 | Icons | 14 | 16 | 18 |
 | Loading ring | 20 | 24 | 28 |
 | Rectangle corners | 6 | 8 | 10 |
 
 - **Shape:** Rectangle (default) or Pill `.input--pill` (`border-radius/full`). Textarea is Rectangle only.
-- **Textarea** `.input--textarea`: MD text, 12px top and bottom, 16px sides, three lines high (96px) and drag-resizable in height. The status icon sits bottom right.
+- **Textarea** `.input--textarea`: MD text, 12px on all sides, three lines high (96px) and drag-resizable in height. The status icon sits bottom right.
 - Width comes from the page (Figma 320).
 
 ---
@@ -100,7 +100,7 @@ Figma: Web UI Kit › Input › Checkbox (`9448:135038`) and Radio (`9451:757`) 
 | **Description** *(optional)* | `.input-choice__hint` | Inside the text span, text-sm `text/neutral/grey-dark` |
 | **Group** | `fieldset.input-choice-group` | `legend.input-field__label` (the question) + choices + `p.input-field__hint`. 12px between choices |
 | **Inline group** | `.input-choice-group--inline` | Choices in a row, 24px apart — short options only (Newest · Oldest · Best rated) |
-| **Boxed** | `.input-choice--boxed` | The choice in an Input box: 1px `border/neutral/grey-light`, Input corners, the Input side inset (12 · 16 · 20) on all four sides — one line is 45 · 56 · 67, taller than Input on purpose. Plans, polls, topic pickers |
+| **Boxed** | `.input-choice--boxed` | The choice in an Input box: 1px `border/neutral/grey-light`, Input corners, the Input side inset (10 · 12 · 16) on all four sides — one line is 41 · 48 · 59, taller than Input on purpose. Plans, polls, topic pickers |
 
 | | SM `.input-choice--sm` | **MD** (default) | LG `.input-choice--lg` |
 |---|---|---|---|
@@ -207,10 +207,10 @@ A size modifier sets only custom properties, so it goes on one choice or on the 
 
 Decisions taken in code. Fed back to Figma on 2026-11-11 where marked **(Figma fixed)**.
 
-- **Side insets** **(Figma fixed):** were 12 · 15 · 18; now 12 · 16 · 20 (`spacing/12 · 16 · 20`) in Input and Selectbox. Heights (34 · 40 · 46) were already right — Figma strokes sit outside the layout, so the 1px border doesn't add to the padding.
+- **Side insets** **(Figma fixed):** were 12 · 15 · 18, then 12 · 16 · 20; now 10 · 12 · 16 (`spacing/10 · 12 · 16`, 2026-12-07: design changed Input; Selectbox, Textarea (12) and the Input group's Selectbox instance updated to match, since code shares one box). Heights (34 · 40 · 46) were already right — Figma strokes sit outside the layout, so the 1px border doesn't add to the padding.
 - **Rectangle corners** **(Figma fixed):** were 8 at every size; now 6 · 8 · 10 (`border-radius/6 · 8 · 10`), as the Rectangular Button.
 - **2px states** **(Figma fixed):** Focus / Valid / Error strokes were centred (1px spilling outside the box); now inside, as code (1px border + 1px inset ring).
-- **Textarea** **(Figma fixed):** border `border/neutral/light` → `border/neutral/grey-light`; placeholder and disabled text 50% → 40%; loading text full strength (as Input); error background white → `semantic-error/subtlest`. Padding 12 × 16 was already right.
+- **Textarea** **(Figma fixed):** border `border/neutral/light` → `border/neutral/grey-light`; placeholder and disabled text 50% → 40%; loading text full strength (as Input); error background white → `semantic-error/subtlest`. Padding was 12 × 16; now 12 all round (2026-12-07).
 - **Focus ring (Figma fixed):** code changed Focus from a 2px `semantic-info/base` border to a 2px `semantic-info/subtle` ring 1px outside the box (2026-11-27). Figma way, tested on a copy of the SM Input: an absolute **Focus ring** rectangle inside the frame — x / y −3, size +6, 2px inside stroke `color/border/semantic-info/subtle`, corner radius = box radius + 3, constraints Scale / Stretch, Clip content off. **Figma fixed (2026-11-27):** Input's 12 Focus and Typing with Auto Complete variants, Selectbox's 6 Focus variants and Textarea's `active` and `active - typing` now have the 1px `border/neutral/grey-light` stroke plus the Focus ring layer (ring radius is a fixed number, 9 · 11 · 13 / 999: no token for radius + 3). Input group: see its doc § 6.
 - **Textarea focus (open):** Input-TextArea still has a separate `focus` (soft glow, `Textarea/focused`) next to `active`. On the Web they are one Focus state; removing the glow variant is left to design, since instances may use it.
 - **Select:** Selectbox has no Valid / Error states in Figma; code applies Input's.

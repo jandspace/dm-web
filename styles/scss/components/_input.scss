@@ -21,7 +21,7 @@
 //     input[type=checkbox|radio]       icon drawn with ico-checkbox- / ico-radio- -on / -off
 //     .input-choice__hint              description under the text (optional)
 //   .input-choice--sm · --lg           16 / 20 icon, text-sm / -lg (MD 18, text-md) — on a choice or a group
-//   .input-choice--boxed               the choice in an Input box, 12 · 16 · 20 all round, selected = 2px blue
+//   .input-choice--boxed               the choice in an Input box, 10 · 12 · 16 all round, selected = 2px blue
 //   fieldset.input-choice-group        legend.input-field__label + choices + p.input-field__hint
 //   .input-choice-group--inline        choices in a row
 //
@@ -75,7 +75,7 @@
 
 .input {
   --input-height: 40px;
-  --input-inset: var(--spacing-16); // side inset, border included
+  --input-inset: var(--spacing-12); // side inset, border included
   --input-gap: var(--spacing-8);
   --input-icon: 16px;
   --input-spinner: 24px;
@@ -168,7 +168,7 @@
 
 .input--sm {
   --input-height: 34px;
-  --input-inset: var(--spacing-12);
+  --input-inset: var(--spacing-10);
   --input-gap: var(--spacing-6);
   --input-icon: 14px;
   --input-spinner: 20px;
@@ -179,7 +179,7 @@
 
 .input--lg {
   --input-height: 46px;
-  --input-inset: var(--spacing-20);
+  --input-inset: var(--spacing-16);
   --input-gap: var(--spacing-10);
   --input-icon: 18px;
   --input-spinner: 28px;
@@ -292,7 +292,7 @@
   --input-choice-icon: 16px;
   --input-choice-gap: var(--spacing-6);
   --input-choice-text: var(--typography-font-size-text-sm);
-  --input-choice-inset: var(--spacing-12);
+  --input-choice-inset: var(--spacing-10);
   --input-choice-radius: var(--border-radius-6);
 }
 
@@ -300,7 +300,7 @@
   --input-choice-icon: 20px;
   --input-choice-gap: var(--spacing-10);
   --input-choice-text: var(--typography-font-size-text-lg);
-  --input-choice-inset: var(--spacing-20);
+  --input-choice-inset: var(--spacing-16);
   --input-choice-radius: var(--border-radius-10);
 }
 
@@ -308,7 +308,7 @@
 .input-choice--boxed {
   --input-choice-border: var(--color-border-neutral-grey-light);
 
-  padding: calc(var(--input-choice-inset, var(--spacing-16)) - 1px); // border included
+  padding: calc(var(--input-choice-inset, var(--spacing-12)) - 1px); // border included
   border: 1px solid var(--input-choice-border);
   border-radius: var(--input-choice-radius, var(--border-radius-8));
   box-shadow: inset 0 0 0 var(--input-choice-ring, 0px) var(--input-choice-border);

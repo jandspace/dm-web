@@ -101,7 +101,7 @@ All from Input — the group adds none of its own.
 
 - **Size:** one size only (46 box, text-md, MD button). Figma draws only this one; no SM or LG group is planned.
 - **Shape:** Pill only, as Figma.
-- **Insets:** the button sits 3px from the box edge (Figma Container padding 3 = 1px border + 2px). Text is 16px from the box edge, as an MD Input, and 16px from the button (Figma: 4px gap + the inner Input's own padding).
+- **Insets:** the button sits 3px from the box edge (Figma Container padding 3 = 1px border + 2px). Text is 12px from the box edge, as an MD Input, and 16px from the button (Figma: 4px gap + the inner Input's own 12px padding).
 - **Select + Button:** built with the Native Select. A Dropdown Select (options with icons) can't hold a second button inside its trigger; if one is needed it gets its own pattern.
 - **Button disabled:** Figma Button's `State=disabled` (20%); code had no Disabled state, so Button › Disabled was added to match.
 - **Read-only / Disabled, Button + Input:** the leading Tertiary button was drawn enabled; fixed in Figma (2026-11-11) to `State=disabled`, as the other compositions.
