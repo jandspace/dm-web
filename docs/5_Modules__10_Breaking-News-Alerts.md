@@ -37,7 +37,7 @@ Code: `styles/scss/modules/_breaking-news-alerts.scss` · `scripts/modules/break
 
 The main container less the page's 16px inset, so it lines up with the page content.
 
-| | SM-XS | SM (container 720) | MD (960) | LG (996) | XL (1224) |
+| | SM-XS | SM (container 720) | MD (960) | LG (996) | XL (1224) *(on hold)* |
 |---|---|---|---|---|---|
 | Max width | screen − 16 | 688 | 928 | 964 | 1192 |
 

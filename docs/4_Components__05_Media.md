@@ -25,14 +25,14 @@ Editors crop each image in the CMS (Article › Images). Every crop is its own f
 |---|---|---|---|---|
 | `.media--banner` | Banner Preview (optional) | 964 × 544 | ≈ 16:9 | Article Card Banner, MD and up |
 | `.media--portrait-banner` | Mobile portrait banner (optional) | 750 × 700 | 15:14 | Article Card Banner, SM-XS |
-| `.media--large` | Large Preview | 308 × 185 | 358:215 (≈ 5:3) | Article Card XL (816 × 490 at XL), also MD |
+| `.media--large` | Large Preview | 308 × 185 | 358:215 (≈ 5:3) | Article Card XL (816 × 490 at XL, on hold), also MD |
 | `.media--puff` | Puff Image | 154 × 115 | 4:3 | Article Card SM thumbs (Left / Right Thumb) |
 | `.media--small` | Small Preview | 87 × 84 | ≈ 1:1 | Areas outside Article Card (to be defined) |
 | `.media--302` | 302 Preview | 302 × 322 | 15:16 | Article Card Image Only |
 | `.media--vertical` | Vertical (another CMS part) | 400 × 600 | 2:3 | Article Card MD (Vertical Media) |
 
 - **Feed size** is the size the crop is made at in the CMS — not the size it is shown at. The box scales to its column; the ratio stays.
-- **Large** follows Article Card XL: the box uses the card's 358:215 (816 × 490 at XL), the same ratio as the 308 × 185 crop to within a pixel.
+- **Large** follows Article Card XL: the box uses the card's 358:215 (816 × 490 at XL, on hold), the same ratio as the 308 × 185 crop to within a pixel.
 - **302 Preview** and **Vertical (2:3)** are not in the article page's Images tab; they are set in another part of the CMS (the homepage uses both).
 - The CMS also has Google Preview and Splash Preview. Google Preview is for search and sharing, not the page, so it is not a Media crop.
 

@@ -9,7 +9,7 @@ Code: `styles/scss/modules/_footer.scss` · demo `modules/footer/`.
 
 ## 1. Placement
 
-The footer sits **inside `.container`**, after the last content section — it ends with the container (996 at LG, 1224 at XL), never full-bleed across the window. It carries its own 16px inset and 32px top / bottom padding, like every block in the layout.
+The footer sits **inside `.container`**, after the last content section — it ends with the container (996 at LG, 1224 at XL — on hold), never full-bleed across the window. It carries its own 16px inset and 32px top / bottom padding, like every block in the layout.
 
 ## 2. Structure
 

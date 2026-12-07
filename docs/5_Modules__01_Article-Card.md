@@ -53,7 +53,7 @@ The card carries its own 16px inset; the column grid carries none (Foundation �
 XL, XL Horizontal, XL Triple, MD (Vertical Media) and MD keep 12px between headline, preview / key updates and metadata (`.article-card__body` gap). SM: Left Thumb and SM: Right Thumb (Puff) use 8px between rows. Image ↔ text: 12px up to MD, 8px from LG.
 
 - Thumbnail and preview are switched together in the CMS (Figma boolean "Thumbnail + Preview Text"). A thumbnail never stands alone; the preview can (it then runs across the card), or both go.
-- Thumbnail LG 144 × 108 · XL 152 × 114. The preview runs in full beside it — no truncation; a long preview makes the row taller than the thumbnail.
+- Thumbnail LG 144 × 108 · XL 152 × 114 (on hold). The preview runs in full beside it — no truncation; a long preview makes the row taller than the thumbnail.
 - Markup is the usual card (media, then `.article-card__body` with headline, preview, metadata); from LG the card is a grid and the body steps aside (`display: contents`).
 
 ### Headline length (Desktop / Mobile)
@@ -102,7 +102,7 @@ No max width: the card fills the layout column it sits in (Foundation › Layout
 
 ### Thumbnail width (SM types)
 
-XL 152 · LG 120 (SM: Left Thumb **144**, Figma 5209:5234) · MD / SM-XS 128px
+XL 152 (on hold) · LG 120 (SM: Left Thumb **144**, Figma 5209:5234) · MD / SM-XS 128px
 
 ---
 
@@ -131,7 +131,7 @@ XL 152 · LG 120 (SM: Left Thumb **144**, Figma 5209:5234) · MD / SM-XS 128px
 | Card type | Play size |
 |---|---|
 | XL | SM-XS lg 56 · MD+ xl 68 |
-| XL (Horizontal) | lg 56 · LG md 44 · XL lg 56 |
+| XL (Horizontal) | lg 56 · LG md 44 · XL lg 56 (on hold) |
 | XL (Triple) | lg 56 |
 | MD (Vertical Media) | lg 56 |
 | MD | md 44 |

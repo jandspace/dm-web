@@ -81,21 +81,27 @@ The system uses five breakpoints, named by size tier from Extra Small to Extra L
 
 ### **2-B. Breakpoint Definitions**
 
+> **XL on hold (2026-12-07)** `XL-ON-HOLD` — XL ≥1580 is on hold. **LG ≥1024 is the widest layout for now**: from 1580 up the page keeps the 996px container and every LG value. The XL values below are kept, marked *(on hold)*, so nothing is lost if XL comes back. In code, `respond-to(xl)` blocks stay in the SCSS but compile to nothing (`$xl-enabled: false` in `styles/scss/foundation/_breakpoints.scss`).
+>
+> - **If XL is adopted:** set `$xl-enabled: true` and rebuild; un-hide the XL viewport buttons in the demo pages; remove the *(on hold)* marks and this note.
+> - **If XL is dropped:** delete the `respond-to(xl)` blocks and the `xl` breakpoint; delete the XL buttons, XL rows and notes.
+> - Every place to touch: `grep -rn "XL-ON-HOLD\|respond-to(xl)"`. Full steps: comment at the top of `_breakpoints.scss`.
+
 | Breakpoint | Dimension | rem | Prefix | Target Devices |
 | :---- | :---- | :---- | :---- | :---- |
 | **XS** Extra Small | < 640px | — | `xs` or none | Smartphones (portrait) |
 | **SM** Small | ≥ 640px | 40rem | `sm` | Smartphones (landscape), foldables, mini tablets |
 | **MD** Medium | ≥ 768px | 48rem | `md` | Standard tablets (iPad), small laptops |
 | **LG** Large | ≥ 1024px | 64rem | `lg` | Tablets (landscape), compact and legacy laptops (12"–14", up to 1366px) |
-| **XL** Extra Large | ≥ 1580px | 98.75rem | `xl` | Wide laptops (1600px+), desktop monitors |
+| **XL** Extra Large *(on hold)* | ≥ 1580px | 98.75rem | `xl` | Wide laptops (1600px+), desktop monitors |
 
 **On the XS tier.** XS has no media query of its own — it is the default. Any style written without a breakpoint prefix applies to XS. This is what mobile first means in practice.
 
 **On the SM tier.** 640px is the minimum width at which a two-column card layout becomes viable. Below this threshold, content stacks in a single column. The 640px value aligns with Tailwind's default `sm` breakpoint and reflects the realistic lower bound for phone landscape and small tablet viewports.
 
-**On the LG tier.** LG covers tablets in landscape orientation and laptops up to about 1579px — 1024px to 1366px legacy laptops, 1440px and 1536px (a 1920px screen at 125% scaling) laptops. These devices receive the standard 996px container. The 160×600 Side Ads show across LG; they are fully in view from 1350px (996 + 2 × (8 + 160) = 1332px, plus a 17px scrollbar) — narrower, they are cut at the window edge without a sideways scroll (Advertisement § 3).
+**On the LG tier.** LG covers tablets in landscape orientation and laptops up to about 1579px (every wider screen too while XL is on hold) — 1024px to 1366px legacy laptops, 1440px and 1536px (a 1920px screen at 125% scaling) laptops. These devices receive the standard 996px container. The 160×600 Side Ads show across LG; they are fully in view from 1350px (996 + 2 × (8 + 160) = 1332px, plus a 17px scrollbar) — narrower, they are cut at the window edge without a sideways scroll (Advertisement § 3).
 
-**On the XL tier.** 1580px is set so the wider 1224px container always leaves room for the Side Ads: 1224 + 2 × (8 + 160) = 1560px, plus a 17px Windows scrollbar. Below 1580px the 996px container is kept, so 1366, 1440 and 1536 laptops all show Side Ads. (XL was 1580px until November 2026; at 1580–1559px the 1224px container left no room for Side Ads.)
+**On the XL tier *(on hold)*.** 1580px is set so the wider 1224px container always leaves room for the Side Ads: 1224 + 2 × (8 + 160) = 1560px, plus a 17px Windows scrollbar. Below 1580px the 996px container is kept, so 1366, 1440 and 1536 laptops all show Side Ads. (XL was 1580px until November 2026; at 1580–1559px the 1224px container left no room for Side Ads.)
 
 ### **2-C. CSS Media Query Declarations**
 
@@ -113,7 +119,7 @@ All breakpoints use `min-width`. There are no `max-width` queries in the base sy
 /* LG — 1024px and up */
 @media (min-width: 1024px) { ... }
 
-/* XL — 1580px and up */
+/* XL — 1580px and up (on hold: compiles to nothing) */
 @media (min-width: 1580px) { ... }
 ```
 
@@ -123,7 +129,7 @@ Breakpoints are reflected in Figma component variants using the following naming
 
 | Variant (Breakpoint) | Applied Breakpoint | Notes |
 | :---- | :---- | :---- |
-| `XL ≥1580` | ≥ 1580px | |
+| `XL ≥1580` | ≥ 1580px | On hold |
 | `LG ≥1024` | ≥ 1024px | |
 | `MD ≥768` | ≥ 768px | |
 | `SM-XS <768` | < 768px | Default for most Mobile Web components. Covers the full XS–SM range. |
@@ -159,7 +165,7 @@ The table below shows which breakpoint tiers are actively implemented per produc
 | SM (≥ 640px) | — | ✅ Active | In progress |
 | MD (≥ 768px) | ✅ Active | ✅ Active | In progress |
 | LG (≥ 1024px) | ✅ Active | ✅ Active (tablet) | In progress |
-| XL (≥ 1580px) | ✅ Active | — | In progress |
+| XL (≥ 1580px) | On hold | — | On hold |
 
 ---
 
@@ -182,7 +188,7 @@ See Foundation → [**Spacing, Section 4-A**](https://zeroheight.com/609615368/p
 | **SM** | ≥ 640px | Fluid | 720px | Caps at 720px for cross-platform consistency. See 3-C. |
 | **MD** | ≥ 768px | Fluid | 960px | Fluid up to 960px, then holds. |
 | **LG** | ≥ 1024px | Fixed | 996px | Fixed container. Fluid behaviour ends here. |
-| **XL** | ≥ 1580px | Fixed | 1224px | Wider container for standard laptops and monitors. |
+| **XL** *(on hold)* | ≥ 1580px | Fixed | 1224px | Wider container for standard laptops and monitors. While on hold, LG's 996px applies. |
 
 ### **3-C. Why SM Caps at 720px**
 
@@ -223,7 +229,7 @@ LG and XL use fixed containers. The shift from fluid (MD) to fixed (LG) is the m
   }
 }
 
-/* XL container — fixed, wider */
+/* XL container — fixed, wider (on hold) */
 @media (min-width: 1580px) {
   .container {
     max-width: 1224px;
@@ -243,8 +249,8 @@ The table below shows how the container behaves across common real-world screen 
 | Tablet portrait (iPad 10th gen) | 768px | MD | 768px (fluid) | — |
 | Tablet portrait (iPad Pro 11") | 834px | MD | 834px (fluid) | — |
 | Legacy laptop (1366×768) | 1366px | LG | 996px | 185px |
-| Standard laptop (15", 1920×1080 @125%) | 1536px | XL | 1224px | 156px |
-| FHD monitor (1920×1080) | 1920px | XL | 1224px | 348px |
+| Standard laptop (15", 1920×1080 @125%) | 1536px | LG | 996px | 270px |
+| FHD monitor (1920×1080) | 1920px | LG (XL on hold: 1224px, 348px) | 996px | 462px |
 
 ---
 
@@ -266,7 +272,7 @@ A consistent 16px inset is visible on each side of the content area across all b
 | **SM** (≥ 640px) | Max 720px fluid | 6 | Fluid (16.6667%) | 16px |
 | **MD** (≥ 768px) | Max 960px fluid | 6 | Fluid (16.6667%) | 16px |
 | **LG** (≥ 1024px) | 996px fixed | 12 | 8.3333% (=83px) | 16px |
-| **XL** (≥ 1580px) | 1224px fixed | 12 | 8.3333% (=102px) | 16px |
+| **XL** *(on hold)* (≥ 1580px) | 1224px fixed | 12 | 8.3333% (=102px) | 16px |
 
 Breakpoint: **XS < 640px**
 ![][image5]
@@ -296,7 +302,7 @@ Breakpoint: **LG ≥ 1024px**
 - Column Width: **8.3333% (=83px)**
 - Padding: **16px (each side)**
 
-Breakpoint: **XL ≥ 1580px**
+Breakpoint: **XL ≥ 1580px** *(on hold)*
 ![][image9]
 - Container: **1224px fixed**
 - Columns: **12**
@@ -308,6 +314,8 @@ Breakpoint: **XL ≥ 1580px**
 ---
 
 ### **4-C. Desktop Web: 12-Column Grid (LG and XL)**
+
+> XL *(on hold)*: only the LG column applies for now (§ 2-B).
 
 `LG` and `XL` both use a 12-column grid. The column width differs because the container width differs — 996px at LG (≥ 1024px), 1224px at XL (≥ 1580px) — but the structural logic is identical. Content is always positioned in terms of column spans, not absolute pixel values.
 
@@ -326,7 +334,7 @@ Breakpoint: **XL ≥ 1580px**
 
 Full span reference across both fixed breakpoints. Use this when specifying component widths in Figma or development handoff.
 
-| Span | LG (996px) | XL (1224px) |
+| Span | LG (996px) | XL (1224px) *(on hold)* |
 | :---- | :---- | :---- |
 | 12 col | **996px** | **1224px** |
 | 9 col | **747px** | **918px** |
@@ -397,8 +405,8 @@ The column grid above is the unit. Pages are built from a small set of named lay
 | :---- | :---- | :---- |
 | `.layout-full` | Fullwidth | One section, full container width. Holds one module, a `layout-split` or a `layout-row` (a section header may sit above them) |
 | `.layout-split` | — | Alpha + Beta side by side from **LG** (2/3 + 1/3 = 8 + 4 columns). **Below LG they stack**: Beta under Alpha, both full width |
-| `.layout-alpha` | Alpha | Main column (664 at LG · 816 at XL) |
-| `.layout-beta` | Beta | Right rail (332 at LG · 408 at XL). No padding of its own |
+| `.layout-alpha` | Alpha | Main column (664 at LG · 816 at XL, on hold) |
+| `.layout-beta` | Beta | Right rail (332 at LG · 408 at XL, on hold). No padding of its own |
 | `.layout-split--joined` | — | One channel block split 2:1 (e.g. Showbiz, Lifestyle): no keyline between Alpha and Beta side by side (LG+). Stacked below LG, Alpha keeps its bottom keyline — the cards run on as one list |
 | `.layout-row` | Row | Columns of equal width from **MD** — 2 children = Col 1-2, 3 = Col 1-3, 4 = 1/4. **Below MD (SM-XS) the columns stack**, full width, with a keyline between them |
 | `.layout-col` | Col 1-n | One column; its cards stack vertically and each column keeps its own height |
