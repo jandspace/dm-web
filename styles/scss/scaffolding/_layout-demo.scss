@@ -31,17 +31,18 @@
 }
 
 // ── Page: sample + class reference ───────────────────────────────────────────
-// XL viewport: reference on the right (sticky); narrower: under the sample.
+// Wide page (wrap ≥1228, a 1580 window with the side panel): reference on the
+// right (sticky); narrower: under the sample. Demo chrome, so a container query
+// on the wrap, not a product breakpoint (XL ≥1580 is on hold).
 // In Live mode the sample's container takes the width left beside the panel —
 // the viewport buttons show the exact breakpoint widths.
+// The second track stays empty (0) until the reference moves into it.
 
 .demo-layout-wrap {
-  @include bp.respond-to(xl) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 400px;
-    align-items: start;
-    gap: 40px;
-  }
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
 }
 
 .demo-layout-main {
@@ -57,12 +58,16 @@
   font-size: 13px;
   line-height: 1.5;
   color: var(--color-text-neutral-dark);
+  grid-column: 1 / -1;
 
-  @include bp.respond-to(xl) {
+  @container (min-width: 1228px) {
+    grid-column: 2;
+    grid-row: 1;
     position: sticky;
     top: 80px; // under the sticky toolbar
+    width: 400px;
     max-height: calc(100vh - 96px);
-    margin-top: 0;
+    margin: 0 0 0 40px;
     overflow-y: auto;
   }
 

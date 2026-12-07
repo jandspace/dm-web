@@ -12084,6 +12084,13 @@ body:has(.ad-skin) {
   margin-left: 0;
 }
 
+.demo-layout-wrap {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+
 .demo-layout-main {
   min-width: 0;
 }
@@ -12097,6 +12104,19 @@ body:has(.ad-skin) {
   font-size: 13px;
   line-height: 1.5;
   color: var(--color-text-neutral-dark);
+  grid-column: 1/-1;
+}
+@container (min-width: 1228px) {
+  .demo-layout-ref {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 80px;
+    width: 400px;
+    max-height: calc(100vh - 96px);
+    margin: 0 0 0 40px;
+    overflow-y: auto;
+  }
 }
 .demo-layout-ref h2 {
   margin: 0 0 var(--spacing-8);
