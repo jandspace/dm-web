@@ -215,18 +215,34 @@
     </article>
 
     <!-- ════════════════════════════════════════════════════
+         SM: LEFT THUMB WITH PREVIEW
+         1 column · SM: Left Thumb with preview text · LG+: headline, then thumbnail 4:3 + preview text, then metadata · MD/SM-XS: thumbnail left, no preview (XL 152 on hold · LG 144 · MD/SM-XS 128px) · H6
+    ════════════════════════════════════════════════════ -->
+    <div class="demo-card-section demo-span-3">
+      <h2 class="demo-section-title">SM: Left Thumb with Preview</h2>
+      <p class="demo-card-section__note">1 column · SM: Left Thumb with preview text · LG+: headline, then thumbnail 4:3 + preview text, then metadata · MD/SM-XS: thumbnail left, no preview (XL 152 on hold · LG 144 · MD/SM-XS 128px) · H6</p>
+    </div>
+    <article class="article-card article-card--sm-left" data-demo-type="sm-left-preview">
+      <div class="article-card__media"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></div>
+      <div class="article-card__body">
+        <h3 class="h6 article-headline"><a class="article-card__link" href="#article">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+        <p class="article-card__preview">Preview Text - Lorem ipsum dolor sit amet, con sectetur ad ipiscing elit, quis que quis massa sit a met ex con sectetur dovi fermentum. Duis phare tra suscip zit.</p>
+        <div class="article-card__metadata article-card-metadata"><a class="article-card-metadata__channel" href="#channel"><span class="article-card-metadata__channel-text">Channel</span></a><a class="article-card-metadata__comments" href="#comments" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a></div>
+      </div>
+    </article>
+
+    <!-- ════════════════════════════════════════════════════
          SM: LEFT THUMB
-         1 column · LG+: headline, then thumbnail 4:3 + preview text, then metadata · MD/SM-XS: thumbnail left, no preview (XL 152 on hold · LG 144 · MD/SM-XS 128px) · H6
+         1 column · thumbnail 4:3 on the left at every breakpoint, no preview (XL 152 on hold · LG 120 · MD/SM-XS 128px) · H6
     ════════════════════════════════════════════════════ -->
     <div class="demo-card-section demo-span-3">
       <h2 class="demo-section-title">SM: Left Thumb</h2>
-      <p class="demo-card-section__note">1 column · LG+: headline, then thumbnail 4:3 + preview text, then metadata · MD/SM-XS: thumbnail left, no preview (XL 152 on hold · LG 144 · MD/SM-XS 128px) · H6</p>
+      <p class="demo-card-section__note">1 column · thumbnail 4:3 on the left at every breakpoint, no preview (XL 152 on hold · LG 120 · MD/SM-XS 128px) · H6</p>
     </div>
     <article class="article-card article-card--sm-left">
       <div class="article-card__media"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></div>
       <div class="article-card__body">
         <h3 class="h6 article-headline"><a class="article-card__link" href="#article">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
-        <p class="article-card__preview">Preview Text - Lorem ipsum dolor sit amet, con sectetur ad ipiscing elit, quis que quis massa sit a met ex con sectetur dovi fermentum. Duis phare tra suscip zit.</p>
         <div class="article-card__metadata article-card-metadata"><a class="article-card-metadata__channel" href="#channel"><span class="article-card-metadata__channel-text">Channel</span></a><a class="article-card-metadata__comments" href="#comments" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a></div>
       </div>
     </article>
@@ -310,9 +326,10 @@
         const only = params.get('only');
 
         // Preview text is CMS-optional: the element exists only when switched on.
-        // SM Right Thumb never takes it. SM Left Thumb has it from the start (built in
-        // by gen_card.py — thumbnail + preview come as one block, shown from LG) and
-        // keeps it, unless Columnist is on (see setPreview).
+        // SM Right Thumb and SM: Left Thumb never take it (a preview would turn the
+        // Left Thumb into the with-Preview card). SM: Left Thumb with Preview has it
+        // from the start (built in by gen_card.py — thumbnail + preview come as one
+        // block, shown from LG) and keeps it, unless Columnist is on (see setPreview).
         const PREVIEW_TEXT =
           'Preview Text - Lorem ipsum dolor sit amet, con sectetur ad ipiscing elit, quis que quis massa sit a met ex con sectetur dovi fermentum. Duis phare tra suscip zit. Enim vitae commodo enim. Mauris sit amet lectus nisi. In id diam in odio luctus imperdiet et non nunc.';
         // MD and SM cards take a shorter preview
@@ -328,15 +345,15 @@
           else textArea(card).append(el);
         };
 
-        // SM Left keeps its preview whatever the select says — except with Columnist
-        // metadata, where the preview can be switched off like on other cards.
+        // SM Left with Preview keeps its preview whatever the select says — except with
+        // Columnist metadata, where the preview can be switched off like on other cards.
         let previewOn = false;
         const setPreview = (on) => {
           previewOn = on;
           const columnist = Boolean(document.querySelector('.article-card-metadata--columnist'));
           document.querySelectorAll('.article-card').forEach((card) => {
-            if (card.matches('.article-card--sm-right, .article-card--image-only')) return;
-            const show = on || (card.matches('.article-card--sm-left') && !columnist);
+            if (card.matches('.article-card--sm-right, .article-card--image-only, .article-card--sm-left:not([data-demo-type])')) return;
+            const show = on || (card.dataset.demoType === 'sm-left-preview' && !columnist);
             const existing = card.querySelector('.article-card__preview');
             if (show && !existing) {
               const p = document.createElement('p');
@@ -654,7 +671,8 @@
         if (only) {
           document.body.classList.add('demo-embed');
           document.querySelectorAll('.demo-card-grid > *').forEach((el) => {
-            if (!el.classList.contains(`article-card--${only}`)) el.remove();
+            const keep = el.dataset.demoType ? el.dataset.demoType === only : el.classList.contains(`article-card--${only}`);
+            if (!keep) el.remove();
           });
           return;
         }

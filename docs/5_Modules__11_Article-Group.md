@@ -56,7 +56,7 @@ Cards drop their own background (one surface for the box) and keep their padding
 | **2 Columns** (`--2-columns`) | Lead (MD card, H5, no preview) then SM: Left Thumb cards, keylines between | Lead left across three rows (H5 + preview); cards stacked on the right — thumb 120 × 90, 8px to the text, H6, keylines between them (none under the last, none under the lead). Columns 32px apart |
 
 - Keylines are the cards' own (Divider, 16px inset); the last card of the box has none. MD+ hides them where cards sit side by side: all of 3 Columns and the 2 Columns lead.
-- SM: Left Thumb keeps its thumbnail-left row at LG+ here (the card's own LG layout puts the headline across the card).
+- The cards are SM: Left Thumb (no preview text), so they keep the thumbnail-left row at every breakpoint — the library card, no override.
 - 3 Columns, MD+: each card overlaps the previous one by 16px, so the text columns sit 16px apart as in Figma while every card keeps its 16px padding and 8px-inset hover / link area. 2 Columns keeps the usual 32px (Figma).
 - The layout follows the viewport. Place the module in a main column (Alpha or full width), not in Beta.
 

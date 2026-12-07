@@ -161,9 +161,10 @@
         const only = params.get('only');
 
         // Preview text is CMS-optional: the element exists only when switched on.
-        // SM Right Thumb never takes it. SM Left Thumb has it from the start (built in
-        // by gen_card.py — thumbnail + preview come as one block, shown from LG) and
-        // keeps it, unless Columnist is on (see setPreview).
+        // SM Right Thumb and SM: Left Thumb never take it (a preview would turn the
+        // Left Thumb into the with-Preview card). SM: Left Thumb with Preview has it
+        // from the start (built in by gen_card.py — thumbnail + preview come as one
+        // block, shown from LG) and keeps it, unless Columnist is on (see setPreview).
         const PREVIEW_TEXT =
           'Preview Text - Lorem ipsum dolor sit amet, con sectetur ad ipiscing elit, quis que quis massa sit a met ex con sectetur dovi fermentum. Duis phare tra suscip zit. Enim vitae commodo enim. Mauris sit amet lectus nisi. In id diam in odio luctus imperdiet et non nunc.';
         // MD and SM cards take a shorter preview
@@ -179,15 +180,15 @@
           else textArea(card).append(el);
         };
 
-        // SM Left keeps its preview whatever the select says — except with Columnist
-        // metadata, where the preview can be switched off like on other cards.
+        // SM Left with Preview keeps its preview whatever the select says — except with
+        // Columnist metadata, where the preview can be switched off like on other cards.
         let previewOn = false;
         const setPreview = (on) => {
           previewOn = on;
           const columnist = Boolean(document.querySelector('.article-card-metadata--columnist'));
           document.querySelectorAll('.article-card').forEach((card) => {
-            if (card.matches('.article-card--sm-right, .article-card--image-only')) return;
-            const show = on || (card.matches('.article-card--sm-left') && !columnist);
+            if (card.matches('.article-card--sm-right, .article-card--image-only, .article-card--sm-left:not([data-demo-type])')) return;
+            const show = on || (card.dataset.demoType === 'sm-left-preview' && !columnist);
             const existing = card.querySelector('.article-card__preview');
             if (show && !existing) {
               const p = document.createElement('p');
@@ -505,7 +506,8 @@
         if (only) {
           document.body.classList.add('demo-embed');
           document.querySelectorAll('.demo-card-grid > *').forEach((el) => {
-            if (!el.classList.contains(`article-card--${only}`)) el.remove();
+            const keep = el.dataset.demoType ? el.dataset.demoType === only : el.classList.contains(`article-card--${only}`);
+            if (!keep) el.remove();
           });
           return;
         }

@@ -16,7 +16,7 @@ The full-width top story is a separate block — see [Article Card — Banner St
 | **Headline** | Article Headline (`.article-headline`). Tag always `<h3>`; size by card type with the `.h2`–`.h6` class (Foundation › Typography 3-G). Holds the article link and, optionally, an editorial badge inline at the start, followed by a space (§ Badge in the headline). Inter by default; Lora when Figma calls for it (e.g. a columnist's quote) — add `.serif` to the heading, nothing else changes. A columnist's quote headline carries the columnist's photo on its right (§ Quote Headline) |
 | **Preview text** *(optional)* | CMS-controlled summary under the headline. No margin of its own: 12px to the headline and to the metadata come from the card gap |
 | **Live Key Updates** *(optional)* | Live articles only — replaces the preview text slot |
-| **Thumbnail + preview** *(SM: Left Thumb, LG+)* | Under the headline: 4:3 thumbnail with the preview text beside it (§ SM: Left Thumb) |
+| **Thumbnail + preview** *(SM: Left Thumb with Preview, LG+)* | Under the headline: 4:3 thumbnail with the preview text beside it (§ SM: Left Thumb) |
 | **Metadata** | Article Card Metadata row — info on the left, comment counter on the right |
 | **Keyline** | 1px bottom line, inset 16px — `color/border/translucent-dark/pale` (Divider). None on the last card of its column (`:last-child`, automatic); `.article-card--no-keyline` removes it anywhere else |
 
@@ -33,27 +33,30 @@ The card carries its own 16px inset; the column grid carries none (Foundation �
 | **XL (Triple)** | `--xl-triple` | 3 | 358:215, 50/50 from LG | H2 | lg |
 | **MD (Vertical Media)** | `--md-vertical` | 1 | 2:3, under the headline | H2 | lg |
 | **MD** | `--md` | 1 | 358:215 | H5 | sm |
-| **SM: Left Thumb** | `--sm-left` | 1 | 4:3 thumb — LG+: under the headline, beside the preview; MD / SM-XS: left | H6 | xs |
+| **SM: Left Thumb** | `--sm-left` | 1 | 4:3 thumb, left at every breakpoint | H6 | xs |
+| **SM: Left Thumb with Preview** | `--sm-left` + preview text | 1 | 4:3 thumb — LG+: under the headline, beside the preview; MD / SM-XS: left | H6 | xs |
 | **SM: Right Thumb** (Puff) | `--sm-right` | 1 | 4:3 thumb, right from LG (left on MD / SM-XS) | H6 | xs |
 | **Image Only (Large)** | `--image-only --image-only-large` | 2 | 358:215 (SM-XS 15:16) | H3 | lg, top-left |
 | **Image Only (Medium)** | `--image-only --image-only-medium` | 1 | 15:16 | H5 | lg, top-left |
 
-- Gaps (Figma 5209:5051): media ↔ text 12 (side by side: XL Horizontal / Triple MD 16, Triple LG+ 32); headline → metadata 12, XL (Triple) LG+ **16**; SM cards 8 (SM: Left Thumb LG+ rows and thumbnail ↔ preview 8, SM thumbs ↔ text 12 up to MD, 8 from LG).
+- Gaps (Figma 5209:5051): media ↔ text 12 (side by side: XL Horizontal / Triple MD 16, Triple LG+ 32); headline → metadata 12, XL (Triple) LG+ **16**; SM cards 8 (SM: Left Thumb with Preview LG+ rows and thumbnail ↔ preview 8, SM thumbs ↔ text 12 up to MD, 8 from LG).
 - SM: Left Thumb is used in the main (left) columns; SM: Right Thumb in the right-hand sidebar, where metadata is usually dropped.
 - SM Thumb + Columnist metadata: the thumbnail is hidden (Columnist needs ≥300px of text width).
 - "Puff" in the team means SM: Right Thumb — the small card with the image on the right.
 
 ### SM: Left Thumb
 
-| Breakpoint | Structure |
-|---|---|
-| LG / XL | Headline across the card → thumbnail + preview text (8px gap) → metadata across the card. 8px between rows |
-| MD / SM-XS | Thumbnail left (12px to the text), headline + metadata on the right, 8px apart. No preview text (the mobile headline is short) |
+Two Figma card types, one class. The preview text decides (`.article-card--sm-left:has(.article-card__preview)`), so the markup stays the usual card and no modifier is needed.
+
+| Breakpoint | SM: Left Thumb (no preview — Figma 9613:75232) | SM: Left Thumb with Preview (Figma 5209:5234) |
+|---|---|---|
+| LG / XL | Thumbnail left (120 × 90, 8px to the text), headline + metadata on the right, 8px apart — SM: Right Thumb mirrored | Headline across the card → thumbnail + preview text (8px gap) → metadata across the card. 8px between rows |
+| MD / SM-XS | Thumbnail left (12px to the text), headline + metadata on the right, 8px apart | Same as SM: Left Thumb. No preview text (the mobile headline is short) |
 
 XL, XL Horizontal, XL Triple, MD (Vertical Media) and MD keep 12px between headline, preview / key updates and metadata (`.article-card__body` gap). SM: Left Thumb and SM: Right Thumb (Puff) use 8px between rows. Image ↔ text: 12px up to MD, 8px from LG.
 
 - Thumbnail and preview are switched together in the CMS (Figma boolean "Thumbnail + Preview Text"). A thumbnail never stands alone; the preview can (it then runs across the card), or both go.
-- Thumbnail LG 144 × 108 · XL 152 × 114 (on hold). The preview runs in full beside it — no truncation; a long preview makes the row taller than the thumbnail.
+- With Preview: thumbnail LG 144 × 108 · XL 152 × 114 (on hold). The preview runs in full beside it — no truncation; a long preview makes the row taller than the thumbnail.
 - Markup is the usual card (media, then `.article-card__body` with headline, preview, metadata); from LG the card is a grid and the body steps aside (`display: contents`).
 
 ### Headline length (Desktop / Mobile)
@@ -102,7 +105,7 @@ No max width: the card fills the layout column it sits in (Foundation › Layout
 
 ### Thumbnail width (SM types)
 
-XL 152 (on hold) · LG 120 (SM: Left Thumb **144**, Figma 5209:5234) · MD / SM-XS 128px
+XL 152 (on hold) · LG 120 (SM: Left Thumb with Preview **144**, Figma 5209:5234) · MD / SM-XS 128px
 
 ---
 
@@ -111,8 +114,8 @@ XL 152 (on hold) · LG 120 (SM: Left Thumb **144**, Figma 5209:5234) · MD / SM-
 ### 3-A. Preview Text
 
 - **Editor-controlled.** Present in the HTML only when the editor switches it on. Never shipped and hidden with `display: none`.
-- **Viewport rule (CSS):** never shown at SM-XS — keeps mobile browsing fast. SM: Left Thumb shows it from LG only; SM: Right Thumb never.
-- Type: Label Regular, as Figma Article Card Preview Text (108:7210) — line-height narrow (1.2), `color/text/neutral/dark`. Size by card: XL → LG `label-sm` (14px) · SM: Left Thumb → SM `label-xxsm` (12px) · every other type → MD `label-xsm` (13px). No page-level overrides.
+- **Viewport rule (CSS):** never shown at SM-XS — keeps mobile browsing fast. On SM: Left Thumb the preview makes the card SM: Left Thumb with Preview, shown from LG only; SM: Right Thumb never.
+- Type: Label Regular, as Figma Article Card Preview Text (108:7210) — line-height narrow (1.2), `color/text/neutral/dark`. Size by card: XL → LG `label-sm` (14px) · SM: Left Thumb with Preview → SM `label-xxsm` (12px) · every other type → MD `label-xsm` (13px). No page-level overrides.
 - **No truncation** — the text runs in full, exactly as the CMS feeds it, on every card type.
 
 ### 3-B. Live Key Updates

@@ -58,8 +58,10 @@ def image_only(scale, level, span=""):
         '    </article>'])
 
 
-def card(type_mod, level, kind=None, span=""):
+def card(type_mod, level, kind=None, span="", with_preview=False):
     cls = f"article-card article-card--{type_mod}" + (f" {span}" if span else "")
+    # Demo-only marker: SM: Left Thumb with Preview is --sm-left + preview text
+    demo = ' data-demo-type="sm-left-preview"' if with_preview else ""
     img = IMG_PORTRAIT if type_mod == "md-vertical" else IMG
     media = f'      <div class="article-card__media">{img}</div>'
     if type_mod == "md-vertical":
@@ -69,10 +71,10 @@ def card(type_mod, level, kind=None, span=""):
             media,
             f'      {META}',
             '    </article>'])
-    # SM Left: thumbnail + preview come as one block (CMS), shown from LG — always in
-    preview = [f'        <p class="article-card__preview">{PREVIEW}</p>'] if type_mod == "sm-left" else []
+    # SM Left with Preview: thumbnail + preview come as one block (CMS), shown from LG
+    preview = [f'        <p class="article-card__preview">{PREVIEW}</p>'] if with_preview else []
     return "\n".join([
-        f'    <article class="{cls}">',
+        f'    <article class="{cls}"{demo}>',
         media,
         '      <div class="article-card__body">',
         headline(level, kind, 8),
@@ -107,7 +109,9 @@ sections = [
      [card("md-vertical", 2, k) for k in trio]),
     ("MD", "1 column · media 358:215 · H5",
      [card("md", 5, k) for k in trio]),
-    ("SM: Left Thumb", "1 column · LG+: headline, then thumbnail 4:3 + preview text, then metadata · MD/SM-XS: thumbnail left, no preview (XL 152 on hold · LG 144 · MD/SM-XS 128px) · H6",
+    ("SM: Left Thumb with Preview", "1 column · SM: Left Thumb with preview text · LG+: headline, then thumbnail 4:3 + preview text, then metadata · MD/SM-XS: thumbnail left, no preview (XL 152 on hold · LG 144 · MD/SM-XS 128px) · H6",
+     [card("sm-left", 6, k, with_preview=True) for k in trio]),
+    ("SM: Left Thumb", "1 column · thumbnail 4:3 on the left at every breakpoint, no preview (XL 152 on hold · LG 120 · MD/SM-XS 128px) · H6",
      [card("sm-left", 6, k) for k in trio]),
     ("SM: Right Thumb (Puff)", "1 column · thumbnail 4:3 on the right from LG, on the left at MD and SM-XS · H6 · comment count without the word",
      [card("sm-right", 6, k) for k in trio]),

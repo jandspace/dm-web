@@ -194,11 +194,11 @@
 // Sits between headline and metadata (MD Vertical: between media and metadata).
 // Design rules handled here:
 //   · SM-XS (<768): never shown — keeps mobile browsing fast
-//   · SM Left Thumb: LG+ only, beside the thumbnail (see the card type below)
+//   · SM Left Thumb with Preview: LG+ only, beside the thumbnail (see the card type below)
 //   · SM Right Thumb: never shown
 //   · Type (Figma Article Card Preview Text 108:7210 — Label Regular,
 //     line-height narrow 1.2, text/neutral/dark):
-//     XL card → LG (label-sm 14px) · SM Left Thumb → SM (label-xxsm 12px)
+//     XL card → LG (label-sm 14px) · SM Left Thumb with Preview → SM (label-xxsm 12px)
 //     · every other type → MD (label-xsm 13px)
 //   · No truncation: the text runs in full, as the CMS feeds it
 
@@ -329,7 +329,7 @@
 // Stacked: media (358:215) → headline → metadata. Base styles cover it.
 
 // ── Card type: SM (Left / Right Thumb) ────────────────────────────────────────
-// Row: 4:3 thumbnail + text. Thumb width — SM-XS/MD 128 · LG 120 (Left Thumb 144) · XL 152.
+// Row: 4:3 thumbnail + text. Thumb width — SM-XS/MD 128 · LG 120 (Left Thumb with Preview 144) · XL 152.
 
 .article-card--sm-left,
 .article-card--sm-right {
@@ -360,12 +360,15 @@
   }
 }
 
-// LG+ Left Thumb: headline across the card, then thumbnail + preview text,
-// then metadata across the card. No thumbnail without the preview (the CMS
-// switches them together); the preview alone runs across the card. Thumbnail
-// LG 144 × 108 (Figma 5209:5234) · XL 152; the preview runs in full beside it.
-// MD and SM-XS keep the row above, no preview (mobile headlines are short).
-.article-card--sm-left {
+// SM: Left Thumb with Preview — a Left Thumb card that carries preview text.
+// Without the preview it stays SM: Left Thumb, the row above at every
+// breakpoint (LG thumbnail 120, Figma 9613:75232).
+// LG+: headline across the card, then thumbnail + preview text, then metadata
+// across the card (Figma 5209:5234). The CMS switches thumbnail and preview
+// together; a preview without a thumbnail runs across the card. Thumbnail
+// LG 144 × 108 · XL 152; the preview runs in full beside it. MD and SM-XS keep
+// the row, no preview (mobile headlines are short).
+.article-card--sm-left:has(.article-card__preview) {
   @include bp.respond-to(lg) {
     display: grid;
     grid-template-columns: auto 1fr;

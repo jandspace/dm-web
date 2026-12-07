@@ -59,18 +59,6 @@
       font-size: var(--typography-font-size-h6);
     }
   }
-
-  // SM: Left Thumb keeps its thumbnail-left row at every breakpoint here
-  // (the card's own LG+ layout puts the headline across the card)
-  @include bp.respond-to(lg) {
-    .article-card--sm-left {
-      display: flex;
-    }
-
-    .article-card--sm-left .article-card__body {
-      display: flex;
-    }
-  }
 }
 
 // Box: the surface colour comes from the block's modifiers
