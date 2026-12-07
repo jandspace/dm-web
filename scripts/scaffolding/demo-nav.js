@@ -256,9 +256,10 @@
   };
 
   // ── Footer: copyright + contact ──
+  // Full-window tools (Button Generator) keep it at the bottom of their main area
   const buildFooter = () => {
     const mail = el('a', { href: 'mailto:joungmin.shin@dmgmedia.co.uk', text: 'joungmin.shin@dmgmedia.co.uk' });
-    document.body.append(
+    (document.querySelector('.demo-gen-main') || document.body).append(
       el('footer', { class: 'demo-footer' }, [
         el('span', { text: `© ${new Date().getFullYear()} Joungmin Shin · Contact: ` }),
         mail,

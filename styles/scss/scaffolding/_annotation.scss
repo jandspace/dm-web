@@ -392,3 +392,9 @@
   display: flex;
   overflow: hidden;
 }
+
+// Library footer as the last row of the main area (demo-nav.js puts it there)
+.demo-gen-main > .demo-footer {
+  margin-top: 0;
+  padding-block: var(--spacing-12);
+}
