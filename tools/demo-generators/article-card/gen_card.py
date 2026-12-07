@@ -107,7 +107,7 @@ sections = [
      [card("md-vertical", 2, k) for k in trio]),
     ("MD", "1 column · media 358:215 · H5",
      [card("md", 5, k) for k in trio]),
-    ("SM: Left Thumb", "1 column · LG+: headline, then thumbnail 4:3 + preview text, then metadata · MD/SM-XS: thumbnail left, no preview (XL 152 · LG 144 · MD/SM-XS 128px) · H6",
+    ("SM: Left Thumb", "1 column · LG+: headline, then thumbnail 4:3 + preview text, then metadata · MD/SM-XS: thumbnail left, no preview (XL 152 on hold · LG 144 · MD/SM-XS 128px) · H6",
      [card("sm-left", 6, k) for k in trio]),
     ("SM: Right Thumb (Puff)", "1 column · thumbnail 4:3 on the right from LG, on the left at MD and SM-XS · H6 · comment count without the word",
      [card("sm-right", 6, k) for k in trio]),

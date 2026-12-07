@@ -28,7 +28,7 @@
         <span id="demo-vp-switch-label">Viewport</span>
         <div class="demo-vp-toggle" role="group" aria-labelledby="demo-vp-switch-label" id="demo-vp-switch">
           <button type="button" data-vp="live" aria-pressed="true">Live</button>
-          <button type="button" data-vp="xl" aria-pressed="false">XL ≥1580</button>
+          <button type="button" data-vp="xl" aria-pressed="false" hidden>XL ≥1580</button> <!-- XL-ON-HOLD -->
           <button type="button" data-vp="lg" aria-pressed="false">LG ≥1024</button>
           <button type="button" data-vp="md" aria-pressed="false">MD ≥768</button>
           <button type="button" data-vp="xs" aria-pressed="false">SM-XS &lt;768</button>
@@ -99,7 +99,7 @@
         <h2>Classes</h2>
         <dl>
           <dt class="demo-layout-code demo-layout-code--container">.container</dt>
-          <dd>Page width: fluid below LG (max 720 · 960), fixed 996 at LG and 1224 at XL. No padding.</dd>
+          <dd>Page width: fluid below LG (max 720 · 960), fixed 996 at LG and 1224 at XL (on hold). No padding.</dd>
           <dt class="demo-layout-code demo-layout-code--layout-full">.layout-full</dt>
           <dd>Figma “Fullwidth”. One section across the container: a single module, a split or a row, with an optional section header on top. Keyline below.</dd>
           <dt class="demo-layout-code demo-layout-code--layout-split">.layout-split</dt>
@@ -107,9 +107,9 @@
           <dt class="demo-layout-code demo-layout-code--layout-split">.layout-split--joined</dt>
           <dd>One channel block split 2:1 (e.g. Showbiz): no keyline between Alpha and Beta.</dd>
           <dt class="demo-layout-code demo-layout-code--layout-alpha">.layout-alpha</dt>
-          <dd>Figma “Alpha”. The main column: 664 at LG, 816 at XL. Holds cards or rows.</dd>
+          <dd>Figma “Alpha”. The main column: 664 at LG, 816 at XL (on hold). Holds cards or rows.</dd>
           <dt class="demo-layout-code demo-layout-code--layout-beta">.layout-beta</dt>
-          <dd>Figma “Beta”. The right rail: 332 at LG (the narrowest that fits an MPU), 408 at XL. No padding of its own. Keyline on its left.</dd>
+          <dd>Figma “Beta”. The right rail: 332 at LG (the narrowest that fits an MPU), 408 at XL (on hold). No padding of its own. Keyline on its left.</dd>
           <dt class="demo-layout-code demo-layout-code--layout-row">.layout-row</dt>
           <dd>Figma “Row”. Columns of equal width from MD — two children make Col 1-2, three Col 1-3, four 1/4. Below MD (SM-XS) the columns stack, with a keyline between them. Keyline below.</dd>
           <dt class="demo-layout-code demo-layout-code--layout-col">.layout-col</dt>
@@ -142,7 +142,7 @@
         }
 
         const VIEWPORTS = {
-          xl: { width: 1600 },
+          xl: { width: 1600 }, // XL-ON-HOLD
           lg: { width: 1024 },
           md: { width: 768 },
           xs: { width: 390 },
