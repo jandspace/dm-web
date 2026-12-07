@@ -14598,18 +14598,6 @@ body:not(.demo-frame) .demo-container-start {
   }
 }
 
-@media (min-width: 1024px) {
-  .homepage-original .article-card--sm-left {
-    display: flex;
-  }
-  .homepage-original .article-card--sm-left .article-card__body {
-    display: flex;
-  }
-  .homepage-original .article-card--sm-left .article-card__media {
-    width: 120px;
-  }
-}
-
 .homepage-original .article-card-metadata__columnist {
   display: flex;
   align-items: flex-end;

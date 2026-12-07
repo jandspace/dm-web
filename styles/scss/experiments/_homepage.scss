@@ -252,31 +252,10 @@
 
 // ── Original proposal (index.html only, body.homepage-original) ───────────────
 // The page as first proposed, kept on the current library:
-//   · SM Left Thumb keeps thumbnail left, headline + metadata right at LG+,
-//     thumbnail LG 120 · XL 152 (library LG+: headline across, then
-//     thumbnail 144 + preview text)
+//   · SM Left Thumb cards carry no preview text, so the library's SM: Left Thumb
+//     (thumbnail left at every breakpoint, LG 120) — no override needed
 //   · Columnist photo stays in the metadata, right of the byline
 //     (library: photo in the headline) — the byline styles as they were
-.homepage-original .article-card--sm-left {
-  @include bp.respond-to(lg) {
-    display: flex;
-
-    .article-card__body {
-      display: flex;
-    }
-
-    .article-card__media {
-      width: 120px;
-    }
-  }
-
-  @include bp.respond-to(xl) {
-    .article-card__media {
-      width: 152px;
-    }
-  }
-}
-
 .homepage-original .article-card-metadata__columnist {
   display: flex;
   align-items: flex-end;
