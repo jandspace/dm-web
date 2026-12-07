@@ -13820,6 +13820,11 @@ body:not(.demo-frame) .demo-container-start {
   }
 }
 
+.demo-sh__grid[hidden],
+.demo-sh__branded[hidden] {
+  display: none;
+}
+
 .demo-frame .demo-sh {
   padding: 0 var(--spacing-16) var(--spacing-32);
 }

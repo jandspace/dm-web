@@ -85,6 +85,13 @@
   }
 }
 
+// A viewport chosen: the page's own samples go (the preview shows them). Their
+// display: grid would otherwise override the [hidden] attribute
+.demo-sh__grid[hidden],
+.demo-sh__branded[hidden] {
+  display: none;
+}
+
 // Inside the viewport stage (?frame): page gutters only
 .demo-frame .demo-sh {
   padding: 0 var(--spacing-16) var(--spacing-32);
