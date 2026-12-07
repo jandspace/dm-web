@@ -13864,19 +13864,23 @@ body:not(.demo-frame) .demo-container-start {
   display: none;
 }
 
-.demo-nav-page:not(.demo-frame) .masthead-sticky {
-  display: none;
-}
-
-.demo-frame.demo-sticky-frame .masthead,
-.demo-frame.demo-sticky-frame .navbar-l2,
-.demo-frame.demo-sticky-frame .demo-nav-filler {
-  display: none;
-}
-.demo-frame.demo-sticky-frame .masthead-sticky {
+.demo-nav-sticky .masthead-sticky {
   position: relative;
+  max-width: 100%;
   transform: none;
   visibility: visible;
+}
+.demo-nav-sticky[data-vp=xl] .masthead-sticky {
+  width: 1600px;
+}
+.demo-nav-sticky[data-vp=lg] .masthead-sticky {
+  width: 1024px;
+}
+.demo-nav-sticky[data-vp=md] .masthead-sticky {
+  width: 768px;
+}
+.demo-nav-sticky[data-vp=xs] .masthead-sticky {
+  display: none;
 }
 
 .demo-nav-page .masthead [hidden] {

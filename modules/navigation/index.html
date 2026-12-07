@@ -732,11 +732,10 @@
         </p>
       </section>
 
-      <!-- Sticky Navbar — this page at the chosen viewport with only the Sticky Navbar,
-           shown in place (?frame&sticky); Location and User type from the toolbar -->
+      <!-- Sticky Navbar — the page's own bar (#masthead-sticky), moved here by the
+           script and shown in place; Location and User type from the toolbar -->
       <section class="demo-nav-sticky">
         <h2 class="demo-section-title">Sticky Navbar</h2>
-        <div class="demo-vp-stage demo-nav-stage" id="demo-sticky-stage"></div>
         <p class="demo-page-intro demo-nav-sticky__note" id="demo-sticky-note" hidden>
           SM-XS (&lt;768) has no Sticky Navbar — the masthead itself sticks. Scroll the preview above to see it.
         </p>
@@ -760,7 +759,6 @@
       //   ?l2=sub|topic       Navbar L2: the channel's subchannels, or a topic package
       //   ?frame              masthead only (rendered inside the viewport stage)
       //   ?frame&sheet        same, with the Nav Sheet open (the Nav Sheet preview)
-      //   ?frame&sticky       the Sticky Navbar only, shown in place (the Sticky Navbar preview)
       //   ?vp=xl|lg|md|xs     preview at a fixed viewport width
       (() => {
         const params = new URLSearchParams(location.search);
@@ -866,7 +864,6 @@
         if (params.has('frame')) {
           document.body.classList.add('demo-frame');
           if (params.has('sheet')) document.body.classList.add('demo-sheet-frame');
-          if (params.has('sticky')) document.body.classList.add('demo-sticky-frame');
           // Navbar L2 in the page: the first item of the first .layout-full
           document.querySelector('.demo-nav-filler .layout-full').prepend(l2Sub, l2Topic);
           return;
@@ -936,28 +933,17 @@
           return fitFrame;
         };
 
-        // Sticky Navbar preview — MD+ only (Mweb has none: a note instead). 260px
-        // tall: the 48px bar plus room for the Edition menu.
-        const stickyStage = document.getElementById('demo-sticky-stage');
+        // Sticky Navbar — the page's own bar, moved under its section title and shown
+        // in place (demo CSS). MD+ only (Mweb has none: a note instead). A fixed
+        // viewport sets its width (data-vp on the section).
+        const stickySection = document.querySelector('.demo-nav-sticky');
         const stickyNote = document.getElementById('demo-sticky-note');
-        let fitSticky = () => {};
+        stickySection.querySelector('.demo-section-title').after(sticky);
         let stickyMweb = null;
         const showSticky = () => {
-          const mweb = previewWidth() < 768;
-          stickyMweb = mweb;
-          stickyNote.hidden = !mweb;
-          stickyStage.hidden = mweb;
-          if (mweb) {
-            stickyStage.replaceChildren();
-            fitSticky = () => {};
-            return;
-          }
-          fitSticky = makePreview(
-            stickyStage,
-            `sticky&${frameQuery(placeSelect.value, userSelect.value)}`,
-            260,
-            `Sticky Navbar at ${previewWidth()}px`,
-          );
+          stickyMweb = previewWidth() < 768;
+          stickyNote.hidden = !stickyMweb;
+          stickySection.dataset.vp = vpKey;
         };
 
         // Navbar L2 section — the module itself (Live). Crime Desk has no
@@ -984,7 +970,6 @@
 
         // Re-fit the previews whenever their column changes width (side panel,
         // scrollbar, window), so they always match the masthead above them
-        new ResizeObserver(() => fitSticky()).observe(stickyStage.parentElement);
         new ResizeObserver(() => fitSheet()).observe(sheetStage.parentElement);
 
         const syncUrl = () => {
@@ -1049,7 +1034,6 @@
           fit();
           if (vpKey !== 'live') return;
           if ((window.innerWidth < 768) !== stickyMweb) showSticky(); // Live: crossed 768
-          else fitSticky();
           fitSheet();
         });
         show(params.get('vp') || 'live');
