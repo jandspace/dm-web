@@ -87,7 +87,7 @@ def cell(html, width, note=''):
         </div>{note_html}
       </div>'''
 
-rows = ['      <div class="demo-group-header"><span class="demo-group-title">Standard</span></div>']
+rows = ['      <h2 class="demo-section-title demo-group-header">Standard</h2>']
 for name, note, a, b in TYPES:
     note_html = f'<small class="demo-metadata-note">{note}</small>' if note else ''
     rows.append(f'''      <!-- {name} -->
@@ -102,7 +102,7 @@ rows.append(f'''      <!-- Columnist under 300px — the count stands alone -->
       <div class="demo-row-label">Columnist &lt;300px</div>
 {cell(columnist('normal'), 280, 'Narrower than 300px: count without the word.')}''')
 
-rows.append('      <div class="demo-group-header"><span class="demo-group-title">Columnist</span></div>')
+rows.append('      <h2 class="demo-section-title demo-group-header">Columnist</h2>')
 for name, a, b in COLUMNIST:
     rows.append(f'''      <!-- Columnist · {name} -->
       <div class="demo-row-label">{name}</div>

@@ -89,7 +89,7 @@ def section(title, note, cards):
         f'         {note}',
         '    ════════════════════════════════════════════════════ -->',
         '    <div class="demo-card-section demo-span-3">',
-        f'      <div class="demo-card-section__title">{title}</div>',
+        f'      <h2 class="demo-section-title">{title}</h2>',
         f'      <p class="demo-card-section__note">{note}</p>',
         '    </div>',
         "\n\n".join(cards)])

@@ -24,7 +24,7 @@
     </p>
 
     <main class="demo-icon">
-      <h2 class="demo-icon__set">Rules</h2>
+      <h2 class="demo-section-title">Rules</h2>
       <ul class="demo-icon__rules">
         <li><strong>Web uses SVG only</strong> — no icon fonts, no PNG. Load the file from <code>assets/icons/</code>; never redraw an icon or re-export it into a page.</li>
         <li><strong>One grid:</strong> every icon is drawn on 32 × 32 and scales down (24, 20, 16). Keep it square.</li>
@@ -203,8 +203,8 @@
 
         const set = (title, names, note, modifier) => {
           const section = el('section');
-          const heading = el('h2', 'demo-icon__set', title);
-          heading.append(el('span', null, String(names.length)));
+          const heading = el('h2', 'demo-section-title', title);
+          heading.append(el('span', 'demo-icon__count', String(names.length)));
           section.append(heading);
           if (note) section.append(el('p', 'demo-icon__note', note));
           const grid = el('div', modifier ? `demo-icon__grid demo-icon__grid--${modifier}` : 'demo-icon__grid');

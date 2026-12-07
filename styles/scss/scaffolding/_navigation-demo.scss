@@ -52,7 +52,7 @@
 
 .demo-nav-l2,
 .demo-nav-sticky {
-  margin-bottom: var(--spacing-48);
+  margin-bottom: 56px; // the next section title's gap
 
   .demo-section-title {
     margin-top: 0;
@@ -72,7 +72,7 @@
 // Nav Sheet preview under the masthead: a frame at the chosen viewport (the
 // script sizes and scales it)
 .demo-nav-sheet {
-  margin-bottom: var(--spacing-48);
+  margin-bottom: 56px; // the next section title's gap
 
   .demo-section-title {
     margin-top: 0;

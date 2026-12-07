@@ -23,16 +23,35 @@
   margin-bottom: var(--spacing-48);
 }
 
-// ── Section title (button demo sections) ─────────────────────────────────────
+// ── Section title (h2) and subsection title (h3) ─────────────────────────────
+// The only heading styles on Foundation, Component and Module demo pages.
+// h1 .demo-page-h1 → h2 .demo-section-title → h3 .demo-subsection-title.
+// Section: 56 above, 40 to the content. A note right under the title sits 8
+// below it and takes the 40 instead.
 
 .demo-section-title {
+  margin: 56px 0 40px;
   font-family: var(--typography-font-family-serif); // library chrome in Lora
   font-size: 18px;
   font-weight: 600;
-  letter-spacing: 0;
-  color: var(--color-text-neutral-dark);
-  margin-top: 56px;
-  margin-bottom: 40px;
+  color: var(--color-text-neutral-darker);
+
+  &:has(+ p) {
+    margin-bottom: var(--spacing-8);
+  }
+
+  + p {
+    margin-bottom: 40px;
+  }
+}
+
+.demo-subsection-title {
+  margin: var(--spacing-32) 0 var(--spacing-12);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-neutral-grey-dark);
 }
 
 // ── Category divider ──────────────────────────────────────────────────────────
@@ -42,15 +61,6 @@
   margin-bottom: var(--spacing-48);
   border: none;
   border-top: 1px solid var(--color-border-neutral-light);
-}
-
-.demo-category-title {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-text-neutral-grey-light);
-  margin-bottom: var(--spacing-48);
 }
 
 // ── Token note (button-gen.html — static sticky note) ────────────────────────

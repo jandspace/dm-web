@@ -14,6 +14,11 @@
   &[hidden] {
     display: none; // hidden while a viewport preview shows
   }
+
+  // A grid keeps margins apart: 24 + the toolbar's 32 = the usual 56
+  > .demo-section-title:first-child {
+    margin-top: var(--spacing-24);
+  }
 }
 
 .demo-carousel__note {

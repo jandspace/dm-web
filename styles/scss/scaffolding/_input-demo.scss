@@ -5,18 +5,6 @@
   max-width: 1224px;
 }
 
-.demo-input__set {
-  margin: var(--spacing-48) 0 var(--spacing-8);
-  font-family: var(--typography-font-family-serif); // library chrome in Lora
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--color-text-neutral-darker);
-}
-
-main.demo-input > .demo-input__set:first-child {
-  margin-top: 0;
-}
-
 .demo-input__note {
   max-width: 760px;
   margin: 0 0 var(--spacing-16);

@@ -183,9 +183,9 @@
                 strip.append(step);
               });
               shown += hits.length;
-              blocks.push(el('h3', 'demo-colour__group', scaleName), strip);
+              blocks.push(el('h3', 'demo-subsection-title', scaleName), strip);
             });
-            if (blocks.length) root.append(el('h2', 'demo-colour__set', `${set} — primitive`), ...blocks);
+            if (blocks.length) root.append(el('h2', 'demo-section-title', `${set} — primitive`), ...blocks);
           });
           return shown;
         };
@@ -195,7 +195,7 @@
           semanticSets.forEach(({ set, tokens }) => {
             const hits = tokens.filter((t) => matches(q, t.name, title(t.context), t.category));
             if (!hits.length) return;
-            root.append(el('h2', 'demo-colour__set', `${set} — semantic`));
+            root.append(el('h2', 'demo-section-title', `${set} — semantic`));
 
             // Games: one family; DM: families in docs order
             const families = set === 'Games' ? [['Games', () => true]] : FAMILIES;

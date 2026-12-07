@@ -116,20 +116,14 @@ $demo-card-gap: 24px;
 
 // ── Section header ────────────────────────────────────────────────────────────
 
-.demo-card-section {
-  padding-top: var(--spacing-32);
+// In the card grid the row gap adds 24: 32 + 24 = 56 above the title,
+// 16 + 24 = 40 under its note.
+.demo-card-grid .demo-section-title {
+  margin-top: var(--spacing-32);
 
-  &:first-child {
-    padding-top: 0;
+  + p {
+    margin-bottom: var(--spacing-16);
   }
-}
-
-.demo-card-section__title {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-text-neutral-grey-dark);
 }
 
 .demo-card-section__note {

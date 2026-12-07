@@ -34,6 +34,16 @@ paths:
 - Load the side panel: `<script src="../../scripts/scaffolding/demo-nav.js" defer></script>`, and add the page to the list in `scripts/scaffolding/demo-nav.js`.
 - Some pages are generated. Edit the generator in `tools/demo-generators/` and regenerate. See its `README.md` for which pages.
 
+### Demo page headings
+
+- Three levels only, styled once in `scaffolding/_annotation.scss`:
+  - `<h1 class="demo-page-h1">`: the page name. One per page.
+  - `<h2 class="demo-section-title">`: each section (Lora 18). 56 above, 40 to the content. A note `<p>` right under it sits 8 below and takes the 40.
+  - `<h3 class="demo-subsection-title">`: a group inside a section (Inter 11, uppercase).
+- Never add a page-specific heading class (`demo-<page>__set`, `__title`, `__group`). Inside a demo grid, add `demo-group-header` to the h2 so it spans every column.
+- Row and column labels (`demo-row-label`, `demo-col-header`) and item captions are not headings.
+- Copy: sentence case. Figma names keep their Figma spelling (Primary, Label Only, XL, SM: Left Thumb, Section Header Branded). `·` lists properties (`3 Columns · Dark`), `—` adds a description (`Row — cut off on the right`). No `:` of our own.
+
 ## Mouse drag = swipe (demo only)
 
 - Every demo and project page with a sideways-scrolling row (Carousel track, Scroll Row: Tabs, Section Header tabs, Navbar L1, Sticky Navbar, Navbar L2) loads `<script src="../../scripts/scaffolding/demo-drag-swipe.js" defer></script>`.

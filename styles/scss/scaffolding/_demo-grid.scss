@@ -140,21 +140,9 @@
   background: var(--color-background-neutral-grey-light);
 }
 
-// ── Group headers (badge demo) ────────────────────────────────────────────────
+// ── Section title inside a demo grid ──────────────────────────────────────────
+// <h2 class="demo-section-title demo-group-header"> spans every column.
 
 .demo-group-header {
   grid-column: 1 / -1;
-  padding: var(--spacing-48) 0 14px;
-
-  &:first-of-type {
-    padding-top: var(--spacing-16);
-  }
-}
-
-.demo-group-title {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-text-neutral-grey-light);
 }

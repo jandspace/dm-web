@@ -30,13 +30,13 @@
          States come from Input; Read-only / Disabled also disable the button.
     ════════════════════════════════════════════════════ -->
     <main class="demo-input-group">
-      <h2 class="demo-input-group__set">Try it</h2>
+      <h2 class="demo-section-title">Try it</h2>
       <p class="demo-input-group__note">
         Figma's Variation Demo, live. Enter runs the action (a <code>&lt;form&gt;</code> with a submit button). Apply and
         Verify wait until something is typed; GBP opens the currency menu.
       </p>
       <div class="demo-input-group__panel">
-        <h3 class="demo-input-group__kind">Action trigger — Input + Button</h3>
+        <h3 class="demo-subsection-title">Action trigger — Input + Button</h3>
         <form class="input input-group" onsubmit="return false">
           <input class="input__control" type="email" placeholder="email.address@website.com" aria-label="Email address" />
           <button type="submit" class="btn btn-brand">Sign up</button>
@@ -74,7 +74,7 @@
           <p class="input-field__hint" id="demo-promo-hint">You can find it in your inbox. Apply waits until you type.</p>
         </form>
 
-        <h3 class="demo-input-group__kind">Field modifier — Show / hide, Clear</h3>
+        <h3 class="demo-subsection-title">Field modifier — Show / hide, Clear</h3>
         <form class="input-field" onsubmit="return false">
           <label class="input-field__label" for="demo-code">Enter verification code</label>
           <div class="input input-group">
@@ -85,7 +85,7 @@
           </div>
         </form>
 
-        <h3 class="demo-input-group__kind">Context setter — Button + Input</h3>
+        <h3 class="demo-subsection-title">Context setter — Button + Input</h3>
         <div class="input-field">
           <div class="input input-group">
             <button type="button" class="btn btn-tertiary-neutral" aria-haspopup="listbox" aria-expanded="false" aria-label="Currency: GBP">GBP<span class="icon icon--chevron-down" aria-hidden="true"></span></button>
@@ -102,7 +102,7 @@
           <p class="input-field__hint" id="demo-amount-hint">Select your currency</p>
         </div>
 
-        <h3 class="demo-input-group__kind">Select + Button</h3>
+        <h3 class="demo-subsection-title">Select + Button</h3>
         <form class="input-field" onsubmit="return false">
           <label class="input-field__label" for="demo-edition">Edition</label>
           <div class="input input-group input--select">
@@ -117,7 +117,7 @@
         </form>
       </div>
 
-      <h2 class="demo-input-group__set">States</h2>
+      <h2 class="demo-section-title">States</h2>
       <p class="demo-input-group__note">
         All from Input. Read-only and Disabled disable the button too (Button › Disabled, 20%). Focus is shown here with
         <code>.is-focus</code>.

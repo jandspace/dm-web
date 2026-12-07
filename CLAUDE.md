@@ -61,6 +61,21 @@ Hooks in `.claude/settings.json` check rules 1–6, 8 and 11 automatically (rule
 
 ---
 
+## Demo page chrome
+
+Every Foundation, Component and Module demo page looks the same around its samples. Details: `.claude/rules/html.md` › Demo page headings.
+
+- **Headings, three levels only**, styled once in `scaffolding/_annotation.scss`:
+  - `h1.demo-page-h1`: page name, one per page.
+  - `h2.demo-section-title`: each section, Lora 18. 56 above, 40 to the content; a note `<p>` right under it sits 8 below and takes the 40.
+  - `h3.demo-subsection-title`: group inside a section, Inter 11 uppercase.
+- Never add a page-specific heading class (`demo-<page>__set`, `__title`, `__group`) or copy heading styles into a page's SCSS. Fix spacing quirks (grid gaps, wrappers) in that page's scaffolding SCSS so the visible gap stays 56 / 40.
+- Module group titles are Lora H2 too, not small grey labels. Row / column labels and item captions are not headings.
+- **Heading copy:** sentence case; Figma names keep their Figma spelling (Primary, Label Only, XL, SM: Left Thumb). `·` lists properties, `—` adds a description, no `:` of our own.
+- **Side panel links** (`scaffolding/_demo-nav.scss`): text `--color-text-neutral-grey-dark`; hover background `--color-background-neutral-lighter`; current page (`aria-current="page"`) background `--color-background-neutral-light`, text `--color-text-neutral-darker`.
+
+---
+
 ## Commands
 
 | Task | Command |

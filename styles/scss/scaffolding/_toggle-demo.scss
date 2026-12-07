@@ -5,18 +5,6 @@
   max-width: 1224px;
 }
 
-.demo-toggle__set {
-  margin: var(--spacing-48) 0 var(--spacing-8);
-  font-family: var(--typography-font-family-serif); // library chrome in Lora
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--color-text-neutral-darker);
-
-  &:first-child {
-    margin-top: 0;
-  }
-}
-
 .demo-toggle__note {
   max-width: 760px;
   margin: 0 0 var(--spacing-16);
