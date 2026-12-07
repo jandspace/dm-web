@@ -87,5 +87,5 @@ Other steps exist but are rare. Reach for these first.
 - One layout method per element (flex or grid). `gap` between siblings, not margins.
 - Variant values as custom properties (e.g. `--toggle-width`) so a variant overrides one value instead of repeating rules.
 - No `!important`. Example fix: put a `prefers-reduced-motion` block at the end of the file repeating the same selectors.
-- Mobile-first: XS is the base with no media query; scale up with `@include bp.respond-to(sm|md|lg|xl)`.
+- Mobile-first: XS is the base with no media query; scale up with `@include bp.respond-to(sm|md|lg|xl)`. XL is on hold (XL-ON-HOLD): its blocks compile to nothing, LG is the widest layout.
 - Mobile landscape: `@include bp.phone-landscape`. Layout and padding only, never typography.

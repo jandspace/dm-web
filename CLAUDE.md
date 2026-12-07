@@ -110,4 +110,5 @@ Every Foundation, Component and Module demo page looks the same around its sampl
 
 ## TODO
 
+- **XL ≥1580 on hold** (2026-12-07): LG is the widest layout. When XL is decided, restore or remove it: steps in `styles/scss/foundation/_breakpoints.scss`, every place via `grep -rn "XL-ON-HOLD\|respond-to(xl)"`.
 - Demo generators: write a `GENERATED` comment at the top of each generated page, then let the hooks read that marker instead of the path lists in `.claude/hooks/dm_hooks.py`.

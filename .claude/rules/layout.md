@@ -13,11 +13,13 @@ paths:
 ## Adaptive product, responsive prototypes
 
 The live DM site is adaptive: desktop and mobile web are separate sites. A unified responsive build is not planned.
-This library is still written mobile-first and responsive from XS to XL, so each component works on both sites. Project pages cover every breakpoint unless the project says otherwise.
+This library is still written mobile-first and responsive from XS to LG (XL on hold), so each component works on both sites. Project pages cover every breakpoint unless the project says otherwise.
 
 ## Breakpoints
 
 Source of truth: `styles/scss/foundation/_breakpoints.scss`. Use `@include bp.respond-to(sm|md|lg|xl)`, never hand-written media queries.
+
+**XL-ON-HOLD (2026-12-07):** XL ≥1580 is on hold, so LG ≥1024 is the widest layout. `respond-to(xl)` blocks compile to nothing (`$xl-enabled: false`). Keep existing XL values; new XL values may be written the same way. Restore / remove steps: top of `_breakpoints.scss`.
 
 | Name | Min width | Container | Typical context |
 |---|---|---|---|
@@ -25,7 +27,7 @@ Source of truth: `styles/scss/foundation/_breakpoints.scss`. Use `@include bp.re
 | SM | 640 | 720 | Large phone, foldable |
 | MD | 768 | 960 | Tablet portrait |
 | LG | 1024 | 996 | Desktop |
-| XL | 1580 | 1224 | Wide desktop, room for Side Ads |
+| XL *(on hold)* | 1580 | 1224 | Wide desktop, room for Side Ads |
 
 - Phone landscape: `@include bp.phone-landscape` = `(orientation: landscape) and (max-height: 500px)`, so tablets are excluded. Layout columns and padding only, never typography.
 - Typography tokens switch at 768 and 1024 only.
@@ -53,4 +55,4 @@ Column grid: 12 columns from LG, 6 below, no gutters. Class names match Figma pa
 
 ## Demo viewport switches
 
-Viewport buttons name the breakpoint, never a device width: `XL ≥1580 · LG ≥1024 · MD ≥768 · SM-XS <768` (or `SM ≥640 · XS <640` when they differ), matching Figma variant names. The preview width shows only in the status text, as `1440px preview`.
+Viewport buttons name the breakpoint, never a device width: `XL ≥1580 (hidden while on hold) · LG ≥1024 · MD ≥768 · SM-XS <768` (or `SM ≥640 · XS <640` when they differ), matching Figma variant names. The preview width shows only in the status text, as `1440px preview`.

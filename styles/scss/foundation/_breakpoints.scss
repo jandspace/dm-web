@@ -12,12 +12,34 @@ $breakpoints: (
   xl:  1580px,  // Wide laptops (1600px+), desktop monitors — 1224 + Side Ads fit
 );
 
+// ── XL-ON-HOLD ────────────────────────────────────────────────────────────────
+// XL ≥1580 is on hold (2026-12-07): LG ≥1024 is the widest layout for now.
+// Every respond-to(xl) block stays in the source but compiles to nothing, so
+// the XL values we defined are kept. Write new XL values the same way.
+// Find every place that needs work: grep -rn "XL-ON-HOLD\|respond-to(xl)"
+//
+// If XL is adopted (restore):
+//   1. Set $xl-enabled: true below, then npm run build.
+//   2. Demo pages: remove `hidden` from the XL viewport buttons and the
+//      XL-ON-HOLD comments (article-card: edit the generator template, rebuild).
+//   3. Docs and .claude/rules/layout.md: drop the On hold marks.
+//   4. CLAUDE.md: remove the XL TODO.
+// If XL is dropped (remove):
+//   1. Delete every respond-to(xl) { … } block, then the xl entry above,
+//      $xl-enabled and the guard in respond-to().
+//   2. Demo pages: delete the XL buttons and their viewport entries.
+//   3. Docs and rules: delete the XL rows and notes marked XL-ON-HOLD.
+//   4. CLAUDE.md: remove the XL TODO.
+$xl-enabled: false;
+
 // respond-to($breakpoint) — apply styles at a named breakpoint and up.
 // Usage: @include respond-to(md) { ... }
 @mixin respond-to($breakpoint) {
   $value: map.get($breakpoints, $breakpoint);
 
-  @if $value != null {
+  @if $breakpoint == xl and not $xl-enabled {
+    // XL-ON-HOLD: output nothing
+  } @else if $value != null {
     @media (min-width: #{$value}) {
       @content;
     }
