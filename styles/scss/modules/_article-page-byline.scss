@@ -1,0 +1,80 @@
+// ── Article Page Byline ───────────────────────────────────────────────────────
+// Author line in the article header: one to three authors, each with a 22px
+// avatar, name and role (one link to the author page) and optional social
+// profile icons. Authors are separated by plain text: "and" before the last,
+// "," between the others.
+//
+// Everything is inline text: the spaces in the markup set the gaps, and a long
+// line wraps anywhere, even between a name and its role.
+//
+//   p.label-xsm.article-page-byline
+//     a.article-page-byline__author
+//       span.columnist-photo.columnist-photo--xs.columnist-photo--circle   photo
+//         img.columnist-photo__img
+//       (or span.columnist-photo…article-page-byline__initial  "S"  no photo)
+//       span.article-page-byline__label > b (name) + ", Role"
+//     a.article-page-byline__social > span.icon.icon--16.icon--sn-x-square
+//     "and"
+//
+// Hover (author link): name and role underline in interaction-primary/hover.
+//
+// Reference: Figma Web UI Kit › Article page - Byline (463:2242)
+
+.article-page-byline {
+  margin: -2px 0; // takes back the avatar's 2px outside the first and last line
+  color: var(--color-text-neutral-grey-dark);
+  font-weight: var(--typography-font-weight-regular);
+}
+
+.article-page-byline__author {
+  color: inherit;
+  text-decoration: none;
+
+  b {
+    font-weight: var(--typography-font-weight-semibold);
+    color: var(--color-text-interaction-primary-default);
+  }
+
+  &:hover .article-page-byline__label,
+  &:hover b {
+    color: var(--color-text-interaction-primary-hover);
+    text-decoration: underline;
+  }
+}
+
+// Avatar: Columnist Profile Photo XS (20) in a 1px ring
+.article-page-byline .columnist-photo {
+  box-sizing: content-box;
+  margin-block: 2px; // wrapped lines 4px apart (22 + 4), as Figma's row gap
+  vertical-align: middle;
+  border: 1px solid var(--color-border-neutral-grey-light);
+  background-color: var(--color-background-neutral-light);
+}
+
+// No photo: the author's initial on a grey disc
+.article-page-byline__initial {
+  --columnist-photo-color: var(--color-background-neutral-grey-light);
+
+  display: inline-grid;
+  place-items: center;
+  isolation: isolate;
+  font-size: var(--typography-font-size-label-xxsm);
+  font-weight: var(--typography-font-weight-semibold);
+  color: var(--color-text-neutral-grey-dark);
+
+  &::before {
+    z-index: -1; // disc under the letter
+  }
+}
+
+.article-page-byline__social {
+  --icon-color: var(--color-icon-neutral-dark);
+
+  .icon {
+    vertical-align: middle;
+  }
+
+  &:hover {
+    --icon-color: var(--color-icon-interaction-primary-hover);
+  }
+}

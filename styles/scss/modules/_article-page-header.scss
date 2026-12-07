@@ -1,0 +1,154 @@
+// ── Article Page Header ───────────────────────────────────────────────────────
+// Top of the article page. Three blocks, placed with the layout classes:
+//
+//   h1.h1.article-headline.article-page-headline   headline, 16px inset
+//   div.article-page-hero                          Featured: video + headline on dark
+//   header.article-page-header                     Alpha column: the rest
+//     (h1.article-page-headline)                   when the headline sits in Alpha
+//     div.article-page-cta                         Article Page CTA
+//     div.article-page-header__meta                byline + date
+//       p.article-page-byline                      Article Page Byline
+//       p.label-xsm.article-page-header__date      Published · Updated
+//     figure.article-page-header__media            image + gallery count button (SM-XS full bleed)
+//     ul.article-page-header__bullets              up to three summary bullets, each
+//                                                  text or "READ MORE: " + linked headline
+//
+// Versions (Figma Article Header, 9835:162316):
+//   Headline full width   .layout-full > headline, then .layout-split > Alpha > header
+//   Headline in Alpha     .layout-split > Alpha > header with the headline inside
+//   Featured video        .layout-full > hero, then Alpha > header (no media, no bullets)
+//
+// Spacing: 16px between parts and under the header, then a keyline 16px in
+// from each end. The bullets open with a full-width keyline.
+//
+// Reference: Figma Web UI Kit › Article Page - Header (461:29419)
+
+@use '../foundation/breakpoints' as bp;
+@use '../components/divider';
+
+.article-page-headline {
+  margin: 0;
+  padding: var(--spacing-16);
+  color: var(--color-text-neutral-darker);
+}
+
+.article-page-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  padding: 0 var(--spacing-16) var(--spacing-16);
+
+  &::after {
+    @include divider.divider;
+  }
+
+  > .article-page-headline {
+    padding: var(--spacing-16) 0 0;
+  }
+}
+
+.article-page-header__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+}
+
+.article-page-header__date {
+  margin: 0;
+  color: var(--color-text-neutral-grey-dark);
+  font-weight: var(--typography-font-weight-regular);
+
+  b {
+    font-weight: var(--typography-font-weight-semibold);
+  }
+}
+
+// Second date after a 1px keyline, 8px either side
+.article-page-header__updated {
+  margin-left: var(--spacing-8);
+  padding-left: var(--spacing-8);
+  border-left: 1px solid var(--color-border-translucent-dark-pale);
+}
+
+.article-page-header__media {
+  position: relative;
+  margin: 0 calc(var(--spacing-16) * -1); // SM-XS: full bleed
+
+  @include bp.respond-to(md) {
+    margin: 0;
+  }
+}
+
+.article-page-header__gallery {
+  position: absolute;
+  right: var(--spacing-8);
+  bottom: var(--spacing-8);
+
+  .icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.article-page-header__bullets {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  margin: 0;
+  padding: var(--spacing-16) 0 0;
+  list-style: none;
+  font-weight: var(--typography-font-weight-semibold);
+  color: var(--color-text-neutral-darker);
+
+  &::before {
+    @include divider.divider($inset: false);
+
+    top: 0;
+    bottom: auto;
+  }
+
+  li {
+    position: relative;
+    padding-left: var(--spacing-16);
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: var(--spacing-8);
+      left: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: var(--border-radius-full);
+      background-color: var(--color-icon-neutral-grey-dark);
+    }
+  }
+
+  // Links: the story headline after "READ MORE:", or a word in the text
+  a {
+    color: var(--color-text-interaction-primary-default);
+    text-decoration-thickness: from-font;
+    text-underline-position: from-font;
+
+    &:hover {
+      color: var(--color-text-interaction-primary-hover);
+    }
+  }
+}
+
+// ── Featured: video with the headline on a dark panel ──
+// SM-XS full bleed with 16px under it; MD+ inset 16px all round. The panel is
+// the content box only (background-clip), so the inset stays the page colour.
+.article-page-hero {
+  padding: 0 0 var(--spacing-16);
+  background: var(--color-background-neutral-darker) content-box;
+
+  @include bp.respond-to(md) {
+    padding: var(--spacing-16);
+  }
+
+  .article-page-headline {
+    color: var(--color-text-neutral-lightest);
+  }
+}

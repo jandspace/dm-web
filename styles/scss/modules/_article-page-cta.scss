@@ -1,0 +1,35 @@
+// ── Article Page CTA ──────────────────────────────────────────────────────────
+// Action row in the article header: Share and "Add us as a preferred source"
+// (Google) on the left, the comments button on the right. All Button, SM.
+//
+//   div.article-page-cta
+//     button.btn.btn-secondary-neutral.btn--sm   icon sharing-general + Share
+//     a.btn.btn-secondary-neutral.btn--sm        img google-g (16) + label
+//       span > "Add us" + span.article-page-cta__long " as a preferred source"
+//     a.btn.btn-brand.btn--sm.article-page-cta__comments
+//                                                 icon speechbubble-ellipsis-outline + count
+//
+// SM-XS: the Google label shortens to "Add us".
+// Comments: "1.9k comments", or "Comment" when there are none yet.
+//
+// Reference: Figma Web UI Kit › Article page - Header - CTA (463:2165)
+
+@use '../foundation/breakpoints' as bp;
+
+.article-page-cta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.article-page-cta__comments {
+  margin-left: auto;
+}
+
+.article-page-cta__long {
+  display: none;
+
+  @include bp.respond-to(md) {
+    display: inline;
+  }
+}

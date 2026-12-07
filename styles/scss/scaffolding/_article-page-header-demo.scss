@@ -1,0 +1,18 @@
+// ── Article Page Header demo (modules/article-page-header/) ──
+// Demo only. Each version sits in the page layout (.layout-full > .layout-split
+// > Alpha + Beta) on the lightest page surface; the article body is a
+// placeholder until the Body modules exist.
+
+.demo-article-page-header .layout-full {
+  background-color: var(--color-background-neutral-lightest);
+}
+
+// Article Body placeholder (Figma "Article page - Body": 160 tall, 16px inset)
+.demo-article-body {
+  min-height: 160px;
+  padding: var(--spacing-16);
+  font-size: var(--typography-font-size-text-md);
+  line-height: var(--typography-line-height-normal);
+  text-align: center;
+  color: var(--color-text-neutral-grey-light);
+}

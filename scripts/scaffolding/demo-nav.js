@@ -70,6 +70,7 @@
         { name: 'Article Editorial Badge', path: 'modules/editorial-badge/', figma: { 'Editorial Badge': '2591:38148' } },
         { name: 'Article Group', path: 'modules/article-group/', figma: { 'Article Group': '1085:8144' } },
         { name: 'Article Headline', path: 'modules/article-headline/', figma: { 'Article Card Headline': '2591:38469' } },
+        { name: 'Article Page Header', path: 'modules/article-page-header/', figma: { 'Article Header': '9835:162316', 'Byline': '463:2242', 'CTA': '463:2165' } },
         { name: 'Breaking News Alerts', path: 'modules/breaking-news-alerts/', figma: { 'Breaking News Alerts': '7440:491' } },
         { name: 'Columnist Profile Photo', path: 'modules/columnist-profile-photo/', figma: { 'Columnist Profile Photo': '5417:3916' } },
         { name: 'Featured Links', path: 'modules/featured-links/', figma: { 'Featured Links': '6514:79008' } },
