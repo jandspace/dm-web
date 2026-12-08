@@ -10,6 +10,9 @@
 //
 //   .toggle            Medium 46 × 26 · disk 22 (default)
 //   .toggle--sm        Small  36 × 22 · disk 18
+//   span.toggle[aria-hidden]   drawing only, inside a control that is the
+//                      switch (Dropdown Menu toggle item): it follows that
+//                      control's aria-checked
 //   .toggle--positive  On in interaction-positive (green) — only where a
 //                      Positive button would be right; never mixed with blue
 //                      toggles on one screen
@@ -42,7 +45,8 @@
     background-color: var(--color-effect-translucent-dark-subtle);
   }
 
-  &[aria-checked='true'] {
+  &[aria-checked='true'],
+  [aria-checked='true'] > & {
     background-color: var(--color-background-interaction-primary-default);
 
     &:hover,

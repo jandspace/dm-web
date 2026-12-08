@@ -1,0 +1,250 @@
+// ── Article Page Gallery ──────────────────────────────────────────────────────
+// The article's images and videos, full screen over the page: a click on an
+// image in the article (or the header's gallery count) opens it at that item.
+//
+//   dialog.article-page-gallery[data-theme="light"]   Theme Pinned: scrim and
+//                                       controls keep their look in dark mode
+//     p.article-page-gallery__counter   "1 of 7", top centre (aria-live). Hidden on the end slide
+//     button.article-page-gallery__close   Button Tertiary Light XL, icon only, top right
+//     .article-page-gallery__carousel.carousel.carousel--slide
+//       .carousel__track
+//         figure.article-page-gallery__slide         × n
+//           img.article-page-gallery__media          or
+//           .article-page-gallery__media.article-card-player
+//                                       style="--gallery-ratio: w / h" on either
+//           figcaption.article-page-gallery__caption.text-md
+//         section.article-page-gallery__slide.article-page-gallery__end[data-theme="dark"]
+//           header.section-header                    "Popular gallery"
+//           .article-page-gallery__more              Next gallery + 3 gallery cards
+//       .carousel__nav--prev / --next                from Carousel — arrows only
+//
+// Carousel: only the arrows, swipe and stepping are borrowed. No dots, no
+// autoplay — the counter says where the reader is.
+//
+// Media box (the hard part): image + caption sit in the middle of the slide
+// and never leave it. The slide keeps 88px at the top (Figma: 32 + the 48px
+// "Empty field" + 8 — the 84px header, close button and counter, stays clear),
+// 32px at the bottom and the side padding below. Inside that, the media fills
+// as much as it can — larger than its file too — up to 1280 × 1280, and gives
+// up height to the caption.
+//   --gallery-ratio (width / height, set on the media from the CMS size; video
+//   player default 16 / 9): the height starts at the smaller of 1280 and the
+//   width (slide width, at most 1280) over the ratio, then shrinks to what the
+//   caption leaves (flex shrink); aspect-ratio gives the width. Same rule for
+//   image and video.
+//
+// Side padding: SM-XS 0 (full bleed; arrows over the media, as Figma) · MD 32
+// · LG 64 (clear of the arrows: 8 + 40 + 16).
+//
+// End slide: "Popular gallery" — three gallery cards and Next gallery.
+// Below LG stacked, Next first · LG three columns, Next under the third card.
+// Theme Pinned dark: the cards and headers take their dark look.
+//
+// Behaviour: scripts/modules/article-page-gallery.js
+// Reference: Figma Web UI Kit › Article Page - Media Gallery (9964:135193)
+
+@use '../foundation/breakpoints' as bp;
+
+.article-page-gallery {
+  --gallery-side: 0px;
+  --gallery-top: 88px; // 32 + Figma "Empty field" 48 + 8: clear of the 84px header
+  --gallery-max: 1280px;
+
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  outline: none; // focused itself on open — no ring around the whole screen
+  background: none;
+  font-family: var(--typography-font-family-sans);
+
+  &::backdrop {
+    background-color: var(--color-effect-translucent-dark-thick);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+
+  @include bp.respond-to(md) {
+    --gallery-side: var(--spacing-32);
+  }
+
+  @include bp.respond-to(lg) {
+    --gallery-side: 64px; // arrow 40 + 8 around it + 16
+  }
+}
+
+// Page under the open gallery does not scroll
+html:has(.article-page-gallery[open]) {
+  overflow: hidden;
+}
+
+// ── Header ────────────────────────────────────────────────────────────────────
+
+.article-page-gallery__counter {
+  position: absolute;
+  top: var(--spacing-16);
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: 52px; // centred on the close button
+  margin: 0;
+  transform: translateX(-50%);
+  font-weight: var(--typography-font-weight-semibold);
+  color: var(--color-text-neutral-grey-light);
+  white-space: nowrap;
+
+  .article-page-gallery[data-end] & {
+    visibility: hidden;
+  }
+}
+
+.article-page-gallery__close {
+  position: absolute;
+  top: var(--spacing-16);
+  right: var(--spacing-16);
+  z-index: 1;
+}
+
+// ── Carousel ──────────────────────────────────────────────────────────────────
+
+.article-page-gallery__carousel {
+  height: 100%;
+}
+
+.article-page-gallery__slide {
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-8);
+  height: 100%;
+  margin: 0;
+  padding: var(--gallery-top) var(--gallery-side) var(--spacing-32);
+}
+
+.article-page-gallery__media {
+  flex: 0 1 min(var(--gallery-max), min(100cqw, var(--gallery-max)) / (var(--gallery-ratio, 16 / 9)));
+  min-height: 0;
+  aspect-ratio: var(--gallery-ratio, 16 / 9);
+  border-radius: var(--border-radius-4);
+  box-shadow: var(--elevation-5);
+}
+
+img.article-page-gallery__media {
+  display: block;
+  width: auto; // not the width / height attributes: the box sizes it
+  height: auto;
+  object-fit: cover; // the box takes the file's ratio: nothing is cut
+}
+
+// Video: the Article Card Media player (modules/_article-card-media.scss)
+.article-page-gallery__media.article-card-player {
+  position: relative;
+  z-index: auto; // the player's 2 lifts it over a card link; here it would cover the carousel arrows
+  overflow: hidden;
+
+  video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.article-page-gallery__caption {
+  flex-shrink: 0;
+  width: min(100%, 664px); // the article column (Alpha at LG): same line length as the body text
+  padding-inline: var(--spacing-16);
+  color: var(--color-text-neutral-lightest);
+  text-align: center;
+}
+
+// ── End slide ─────────────────────────────────────────────────────────────────
+// Theme Pinned dark. Card surface: Figma effect/translucent-dark/subtle (black
+// 20%) — in dark mode that token turns white, so background/shade/pale (black
+// 20% in dark) draws it.
+
+.article-page-gallery__end {
+  justify-content: safe center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--color-text-neutral-darker); // resolved here, so the cards take the dark value
+
+  > * {
+    width: min(100%, 1024px); // Figma Modal Content max width
+  }
+
+  .section-header {
+    background: none;
+  }
+}
+
+.article-page-gallery__more {
+  display: grid;
+  gap: var(--spacing-8);
+  padding: var(--spacing-16);
+
+  @include bp.respond-to(lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--spacing-16);
+  }
+}
+
+.article-page-gallery__more .article-card,
+.article-page-gallery__next {
+  border-radius: var(--border-radius-8);
+  background-color: var(--color-background-shade-pale);
+}
+
+// Next gallery: first below LG, under the third card from LG
+.article-page-gallery__next {
+  overflow: hidden;
+
+  @include bp.respond-to(lg) {
+    grid-column: 3;
+    grid-row: 2;
+  }
+
+  .article-card {
+    border-radius: 0;
+  }
+}
+
+// Gallery card media: lead image across, two thumbs and the count below
+.article-page-gallery__preview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  overflow: hidden;
+  border-radius: var(--border-radius-4);
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 3;
+    object-fit: cover;
+
+    &:first-child {
+      grid-column: span 3;
+    }
+  }
+
+  .btn {
+    height: auto;
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-page-gallery::backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

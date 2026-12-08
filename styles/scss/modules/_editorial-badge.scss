@@ -1,14 +1,17 @@
 // ── Editorial Badge ───────────────────────────────────────────────────────────
 // Badge variants, sizes, type colours, M+ lozenge, and live indicator.
 //
-//   .badge.badge--{size}[.badge--{type}]
+//   .badge.badge--{size}[.badge--{type}][data-theme="light"]
 //     img.badge__mplus                 optional M+ lozenge (full badge height)
 //     span.badge__label                optional label segment, type colour
 //       span.badge__live               optional live ring + pulsing dot (one element)
 //
-//   <span class="badge badge--md badge--highlight"><span class="badge__label">Exclusive</span></span>
-//   <span class="badge badge--md badge--highlight"><img class="badge__mplus" src="mail-plus-lozenge.svg" alt="M+" /><span class="badge__label">Opinion</span></span>
-//   <span class="badge badge--md badge--highlight"><span class="badge__label"><span class="badge__live" aria-hidden="true"></span>Live</span></span>
+//   <span class="badge badge--md badge--highlight" data-theme="light"><span class="badge__label">Exclusive</span></span>
+//   <span class="badge badge--md badge--highlight" data-theme="light"><img class="badge__mplus" src="mail-plus-lozenge.svg" alt="M+" /><span class="badge__label">Opinion</span></span>
+//   <span class="badge badge--md badge--highlight" data-theme="light"><span class="badge__label"><span class="badge__live" aria-hidden="true"></span>Live</span></span>
+//
+// Theme Pinned: every badge carries data-theme="light", so the red / blue /
+// grey fills and the white label keep their light look in dark mode.
 //
 // Reference: DM Design System — Editorial Badge component
 

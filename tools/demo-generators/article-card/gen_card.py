@@ -30,7 +30,7 @@ def headline(level, kind, indent):
     mplus = MPLUS if kind == "mplus" else ""
     return "\n".join([
         f'{pad}<h3 class="h{level} article-headline">',
-        f'{pad}  <span class="badge badge--{size} badge--highlight article-headline__badge"',
+        f'{pad}  <span class="badge badge--{size} badge--highlight article-headline__badge" data-theme="light"',
         f'{pad}    >{mplus}<span class="badge__label">Exclusive</span></span',
         f'{pad}  > {HEADLINE}',
         f'{pad}</h3>',

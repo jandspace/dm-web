@@ -1,15 +1,24 @@
 // ── Article Page CTA ──────────────────────────────────────────────────────────
-// Action row in the article header: Share and "Add us as a preferred source"
-// (Google) on the left, the comments button on the right. All Button, SM.
+// Action row in the article header: Listen (optional), Share and "Preferred
+// source" (Google) on the left, the comments button on the right. All Button, SM.
 //
 //   div.article-page-cta
-//     button.btn.btn-secondary-neutral.btn--sm   icon sharing-general + Share
-//     a.btn.btn-secondary-neutral.btn--sm        img google-g (16) + label
-//       span > "Add us" + span.article-page-cta__long " as a preferred source"
+//     button.btn.btn-secondary-neutral.btn--sm.article-page-cta__listen
+//         [aria-label="Listen to article"][aria-expanded][aria-controls]
+//       icon headphone-audiowave + span.article-page-cta__label
+//         "Listen" + span.article-page-cta__duration " · 2 min"
+//     button.btn.btn-secondary-neutral.btn--sm[aria-label="Share"]
+//       icon sharing-general + span.article-page-cta__label "Share"
+//     a.btn.btn-secondary-neutral.btn--sm        img google-g (16) +
+//       span.article-page-cta__short "Add us" + span.article-page-cta__long "Preferred source"
 //     a.btn.btn-brand.btn--sm.article-page-cta__comments
 //                                                 icon speechbubble-ellipsis-outline + count
 //
-// SM-XS: the Google label shortens to "Add us".
+// SM-XS: Share and Listen show the icon only (34 × 34; the aria-label names
+// them), the Google label is "Add us". MD+: labels, "Preferred source".
+// Listen: first, as it serves the reader now and its player opens under it
+// (Figma has Share first). Left out when the editor turns listening off. It opens the Article
+// Page Listener (_article-page-listener.scss) and stays pressed while it is open.
 // Comments: "1.9k comments", or "Comment" when there are none yet.
 //
 // Reference: Figma Web UI Kit › Article page - Header - CTA (463:2165)
@@ -26,10 +35,40 @@
   margin-left: auto;
 }
 
+// SM-XS: icon-only buttons
+.article-page-cta .btn:has(> .article-page-cta__label) {
+  width: 34px;
+  padding-inline: 0;
+
+  @include bp.respond-to(md) {
+    width: auto;
+    padding-inline: var(--spacing-12);
+  }
+}
+
+.article-page-cta__label,
 .article-page-cta__long {
   display: none;
 
   @include bp.respond-to(md) {
     display: inline;
   }
+}
+
+.article-page-cta__short {
+  @include bp.respond-to(md) {
+    display: none;
+  }
+}
+
+.article-page-cta__duration {
+  font-weight: var(--typography-font-weight-regular);
+  color: var(--color-text-neutral-grey-dark);
+}
+
+// Listen while the player is open: stays pressed (Button secondary neutral,
+// pressed state; .is-pressed would block the click that closes it)
+.article-page-cta__listen[aria-expanded='true'] {
+  background-color: var(--color-effect-translucent-dark-pale);
+  box-shadow: inset 0 1px 1px 0 var(--color-effect-translucent-dark-moderate);
 }

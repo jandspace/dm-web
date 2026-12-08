@@ -15,10 +15,14 @@
 //       (or span.columnist-photo…article-page-byline__initial  "A"  no photo)
 //     p.text-xsm.article-page-byline__authors
 //       a.article-page-byline__author > b (name) + ", Role"
-//       a.article-page-byline__social > span.icon.icon--16.icon--sn-x-square
+//       a.article-page-byline__social[aria-describedby] > span.icon.icon--16.icon--sn-x-square
 //       (next author: keyline drawn before its link)
+//     div.tooltip[popover=manual][role=tooltip]          one per social icon, its
+//                                                        name ("First Author on X")
 //
 // Hover (author link): name and role underline in interaction-primary/hover.
+// Social icons: neutral/grey-dark, interaction-primary/hover on hover, with the
+// Tooltip (scripts/modules/tooltip.js).
 //
 // Reference: Figma Web UI Kit › Article page - Byline (463:2242),
 // Article page - Author Avatar (9558:12577, Medium)
@@ -100,7 +104,7 @@
 }
 
 .article-page-byline__social {
-  --icon-color: var(--color-icon-neutral-dark);
+  --icon-color: var(--color-icon-neutral-grey-dark);
 
   .icon {
     vertical-align: middle;

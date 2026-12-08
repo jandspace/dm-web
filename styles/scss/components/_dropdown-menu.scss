@@ -11,7 +11,10 @@
 //       .dropdown-menu__group              Group Title — 8px further out than items
 //       .dropdown-menu__item               icon 18 (optional) + label text + tick
 //         .icon | img                      icon 18 (img: colour icons)
+//         span.dropdown-menu__label        optional: the text + a hint under it
+//           span.dropdown-menu__description   label-xxsm, grey (as in the title)
 //         .icon.dropdown-menu__tick        shown when selected, pushed to the end
+//         span.toggle.toggle--sm           toggle item: Toggle SM at the end
 //       .dropdown-menu__separator          Space (Keyline)
 //       .dropdown-menu__space              Space (Empty)
 //
@@ -19,12 +22,19 @@
 //   pick one   div.dropdown-menu__list[role=listbox] > button.dropdown-menu__item[role=option]
 //              (+ div.dropdown-menu__group[role=presentation], div.dropdown-menu__separator[role=separator])
 //   links      ul.dropdown-menu__list > li > a.dropdown-menu__item (a real list of links)
+//   actions    div.dropdown-menu__list[role=menu] > button.dropdown-menu__item[role=menuitem]
+//   on / off   button.dropdown-menu__item[role=menuitemcheckbox][aria-checked]
+//                > icon + text + span.toggle.toggle--sm[aria-hidden] > span.toggle__disk
+//              the item is the switch (a click anywhere on it); the Toggle only
+//              draws it, following the item's aria-checked (Settings in a menu)
 //
 // Item states (Figma "Dropdown Item" › Status):
 //   Hover     neutral/light, as Button Quaternary Neutral
 //   Selected  home-blue/subtlest + home-blue tick  — [aria-selected="true"]
 //                                                   (links: [aria-current="true"])
 //   Disabled  25% opacity                         — :disabled / [aria-disabled="true"]
+//   Negative  text + icon interaction-negative    — .dropdown-menu__item--negative
+//             (an action that takes something away: Unfollow, Remove)
 //   Focus     2px home-blue outline, inside the item (the list clips outside it)
 //
 // The box takes its width from the page (Figma 277; items never under 176).
@@ -130,6 +140,7 @@
 }
 
 // ── Item ──────────────────────────────────────────────────────────────────────
+// (toggle item: the Toggle SM sits at the end, as the tick)
 
 .dropdown-menu__item {
   display: flex;
@@ -184,6 +195,29 @@
   &.is-hover {
     pointer-events: none; // demo state
   }
+}
+
+// Text with a hint under it
+.dropdown-menu__label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.dropdown-menu__item--negative {
+  --icon-color: var(--color-icon-interaction-negative-default);
+
+  color: var(--color-text-interaction-negative-default);
+
+  &:hover {
+    --icon-color: var(--color-icon-interaction-negative-hover);
+
+    color: var(--color-text-interaction-negative-hover);
+  }
+}
+
+.dropdown-menu__item > .toggle {
+  margin-left: auto;
 }
 
 .dropdown-menu__tick {

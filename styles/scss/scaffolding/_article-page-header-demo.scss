@@ -16,3 +16,29 @@
   text-align: center;
   color: var(--color-text-neutral-grey-light);
 }
+
+// Anatomy (anatomy.html): each part on the page surface at Alpha's width (LG),
+// the hero across the container. The header around a part is context only, so
+// no keyline under it.
+.demo-article-page-header-anatomy {
+  .demo-anatomy__specimen {
+    background-color: var(--color-background-neutral-lightest);
+  }
+
+  .demo-anatomy__item--wide {
+    max-width: 664px;
+  }
+
+  .demo-anatomy__item--full {
+    max-width: none;
+  }
+
+  .article-page-header::after {
+    content: none;
+  }
+
+  // Open Follow menu: room under the specimen for the menu it drops
+  .demo-anatomy__item--menu .demo-anatomy__specimen {
+    padding-bottom: 220px;
+  }
+}

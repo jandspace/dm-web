@@ -1,0 +1,88 @@
+// ── Anatomy pages — SCAFFOLDING ONLY ──────────────────────────────────────────
+// Shared frame for every <module>/anatomy.html: one specimen per part — the
+// part itself, styled by its own product SCSS, in a dashed box with its name
+// and class below. Module-specific context (e.g. a masthead around a
+// Navigation part) stays in that module's demo SCSS. Never ships.
+//
+//   section.demo-anatomy
+//     h2.demo-section-title · h3.demo-subsection-title · p.demo-anatomy__note
+//     div.demo-anatomy__row
+//       figure.demo-anatomy__item[.demo-anatomy__item--wide]
+//         div.demo-anatomy__specimen          the part
+//         figcaption > span.demo-anatomy__name + code.demo-anatomy__class
+
+.demo-anatomy {
+  max-width: 1224px;
+}
+
+.demo-anatomy__note {
+  max-width: 720px;
+  margin: 0 0 var(--spacing-16);
+  font-family: var(--typography-font-family-serif);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-text-neutral-grey-dark);
+}
+
+.demo-anatomy__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--spacing-24) var(--spacing-32);
+  margin-bottom: var(--spacing-24);
+}
+
+.demo-anatomy__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  margin: 0;
+
+  &--wide {
+    flex: 1 1 100%;
+  }
+
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+.demo-anatomy__specimen {
+  overflow: visible;
+  border: 1px dashed var(--color-border-neutral-light);
+  border-radius: var(--border-radius-8);
+}
+
+.demo-anatomy__name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-neutral-darker);
+}
+
+.demo-anatomy__class {
+  font-family: monospace;
+  font-size: 11px;
+  color: var(--color-text-neutral-grey-dark);
+}
+
+// SM-XS parts: rendered in a 390px frame (anatomy.html?mobile), so the <768
+// styles apply on any screen
+.demo-anatomy__frame {
+  display: block;
+  border: 0;
+}
+
+.demo-anatomy-frame {
+  padding: 0;
+  background-color: var(--color-background-neutral-lighter);
+
+  .demo-section-title {
+    display: none;
+  }
+
+  .demo-subsection-title:first-of-type {
+    margin-top: 0;
+  }
+}

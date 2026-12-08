@@ -93,10 +93,11 @@ The editorial badge sits inside the article link, at the start of the headline t
 - **Gap = one space character**, written after the badge in the markup — no margin. It scales with the headline size (about ¼ of the font size: ≈7px at H2 28, ≈4px at H5 16), is read by screen readers ("Breaking Trump…", not "BreakingTrump…") and is copied with the text. At a line end the browser drops it.
 - A newline between the badge and the text counts as the space, so formatted HTML is fine. Never glue the badge to the first word (`</span>Trump`).
 - Scripts that insert a badge add the space too (`badgeHTML(…) + ' '`).
+- **Theme Pinned:** every badge carries `data-theme="light"`, so its fills and white label keep the light look in dark mode.
 - **Vertical position:** `vertical-align: middle`, then a per-size nudge so the badge centre sits on the centre of the headline's capitals — `--headline-badge-shift` in `_article-headline.scss`: xl −3 · lg −2 · md −2 · sm −1 · xs −1px (measured at XS, MD and LG, all within ±0.5px). Retune one size by changing its value, in whole pixels.
 
 ```html
-<h3 class="h5 article-headline"><a class="article-card__link" href="…"><span class="badge badge--sm badge--highlight article-headline__badge"><span class="badge__label">Breaking</span></span> Corbyn joins Left's demands…</a></h3>
+<h3 class="h5 article-headline"><a class="article-card__link" href="…"><span class="badge badge--sm badge--highlight article-headline__badge" data-theme="light"><span class="badge__label">Breaking</span></span> Corbyn joins Left's demands…</a></h3>
 ```
 
 ### Max width by breakpoint

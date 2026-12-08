@@ -27,6 +27,8 @@ Figma: Web UI Kit › Dropdowns (`175:5715`) — Dropdown Box, Dropdown Title, D
 | **Default** | Transparent (`translucent-dark/clear`) | — |
 | **Hover** | `background/neutral/light` — as Button Quaternary Neutral | `:hover` (`.is-hover` for demos) |
 | **Selected** | `background/home-blue/subtlest` + tick in `icon/home-blue/base` on the right | `aria-selected="true"` |
+| **On / Off** (toggle item) | Toggle SM at the end of the item: off `effect/translucent-dark/pale`, on `background/interaction-primary/default` (Toggle Switch) | `role="menuitemcheckbox"` + `aria-checked` on the item |
+| **Negative** | Text and icon `text/` · `icon/interaction-negative/default` (hover `…/hover`), for an action that takes something away (Unfollow, Remove). Not in Figma yet | `.dropdown-menu__item--negative` |
 | **Disabled** | 25% opacity, no hover | `disabled` / `aria-disabled="true"` |
 | **Focus** | 2px `border/home-blue/base` outline, inside the item | `:focus-visible` |
 
@@ -39,6 +41,8 @@ Figma: Web UI Kit › Dropdowns (`175:5715`) — Dropdown Box, Dropdown Title, D
 
 - **Pick one** (Country, City, sort order): `role="listbox"` on the list, `role="option"` + `aria-selected` on each item. One item selected at a time.
 - **Act** (Share, Report, Save): `role="menu"` on the list, `role="menuitem"` on each item; no selected state.
+- **Settings that switch on and off** (alerts for a followed columnist): `role="menu"` on the list, `role="menuitemcheckbox"` + `aria-checked` on the item, `span.toggle.toggle--sm` (`aria-hidden`) at its end. The whole item is the switch; the Toggle only draws it, so there is no button inside a button. Each click commits at once, as a Toggle. Not in Figma yet (added 2026-12-08 for Article Page Columnist Byline › Following).
+- **A hint under the label** (why an item is off, what to do): wrap the text in `span.dropdown-menu__label` with a `span.dropdown-menu__description` (Label XXSM, `text/neutral/grey-dark`, 2px under the label). Not in Figma yet.
 - **Title or not:** use the Dropdown Title when the menu needs a heading with an icon or a line of explanation (e.g. choosing a city or a team). For a short, self-explanatory list (e.g. Sort by) leave it out and open the list with a Group Title.
 - Group long lists with Group Titles; split groups with Space (Keyline), or Space (Empty) when the groups already read as separate.
 - Icons are optional but all-or-nothing within a list — don't mix items with and without icons.
@@ -69,6 +73,18 @@ Figma: Web UI Kit › Dropdowns (`175:5715`) — Dropdown Box, Dropdown Title, D
     <div class="dropdown-menu__separator" role="separator"></div>
     …
   </div>
+</div>
+```
+
+Toggle item (on / off):
+
+```html
+<div class="dropdown-menu__list" role="menu" aria-label="Alerts">
+  <button class="dropdown-menu__item" type="button" role="menuitemcheckbox" aria-checked="false">
+    <span class="icon icon--bell-outline" aria-hidden="true"></span>
+    Browser notifications
+    <span class="toggle toggle--sm" aria-hidden="true"><span class="toggle__disk" data-theme="light"></span></span>
+  </button>
 </div>
 ```
 

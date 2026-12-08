@@ -76,7 +76,7 @@ Italic: editorial inline use only. `--typography-font-weight-*-italic` sets weig
 | display-lg | 42 | 54 | 64 |
 | display-md | 38 | 48 | 56 |
 | display-sm | 34 | 42 | 48 |
-| h1 | 26 | 30 | 36 |
+| h1 | 26 | 28 | 32 |
 | h2 | 22 | 24 | 28 |
 | h3 | 20 | 21 | 22 |
 | h4 | 18 | 18 | 18 |

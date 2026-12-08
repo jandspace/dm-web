@@ -389,7 +389,7 @@ Type sizes switch at 768 and 1024 only, so XS (<640) and SM (640–767) share on
 | `display-lg` | 64 | 54 | 42 |
 | `display-md` | 56 | 48 | 38 |
 | `display-sm` | 48 | 42 | 34 |
-| `h1` | 36 | 30 | 26 |
+| `h1` | 32 | 28 | 26 |
 | `h2` | 28 | 24 | 22 |
 | `h3` | 22 | 21 | 20 |
 | `h4` | 18 | 18 | 18 |
@@ -444,6 +444,8 @@ Checked against the Figma text styles (`dmw_sans/…`, `dmw_serif/…`, Web UI K
 2026-11-24 — H1–H6 changed to one value for all levels: line height narrow (1.2), letter spacing normal (0).
 
 2026-11-25 — Figma updated to match: `dmw_*/h1`–`h6` styles now 120% / 0. Then letter spacing removed: every Figma text style set to 0, the `typography/letter-spacing/*` variables deleted, the tokens removed (1.0.5) and every `letter-spacing` declaration dropped from product CSS. Exception: `dmw_DMSlabBetonSH/Headline` still has 2% in Figma (font not loadable by the plugin; change by hand). Code is unaffected.
+
+2026-12-08 — H1 reduced (tokens 1.0.6): Desktop 36 → 32, Tablet 30 → 28, Mobile 26 unchanged. Feedback: H1 looked too large for the screen on desktop. H2 and H3 stay as they were. Figma `typography/font-size/h1` variable updated to match (Desktop 32, Tablet 28).
 
 - In Figma only font size and font family are bound to variables; line height and letter spacing are raw values in each style, so they can drift from the tokens. Keep letter spacing at 0.
 - `dmw_sans/text-xxsm/Bold` is bound to `label-xxsm` (same 12px today) — should be `text-xxsm`.

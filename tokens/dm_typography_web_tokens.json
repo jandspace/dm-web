@@ -1,5 +1,5 @@
 {
-  "version": "1.0.5",
+  "version": "1.0.6",
   "metadata": {},
   "collections": [
     {
@@ -68,7 +68,7 @@
               "name": "typography/font-size/h1",
               "type": "number",
               "isAlias": false,
-              "value": 36
+              "value": 32
             },
             {
               "name": "typography/font-size/h2",
@@ -287,7 +287,7 @@
               "name": "typography/font-size/h1",
               "type": "number",
               "isAlias": false,
-              "value": 30
+              "value": 28
             },
             {
               "name": "typography/font-size/h2",
@@ -819,7 +819,7 @@
               "type": "typography",
               "isAlias": false,
               "value": {
-                "fontSize": 36,
+                "fontSize": 32,
                 "fontFamily": "Inter",
                 "fontWeight": "Semi Bold",
                 "lineHeight": 120,
@@ -835,7 +835,7 @@
               "type": "typography",
               "isAlias": false,
               "value": {
-                "fontSize": 36,
+                "fontSize": 32,
                 "fontFamily": "Inter",
                 "fontWeight": "Bold",
                 "lineHeight": 120,
@@ -851,7 +851,7 @@
               "type": "typography",
               "isAlias": false,
               "value": {
-                "fontSize": 36,
+                "fontSize": 32,
                 "fontFamily": "Inter",
                 "fontWeight": "Regular",
                 "lineHeight": 120,
@@ -1635,7 +1635,7 @@
               "type": "typography",
               "isAlias": false,
               "value": {
-                "fontSize": 36,
+                "fontSize": 32,
                 "fontFamily": "Lora",
                 "fontWeight": "SemiBold",
                 "lineHeight": 120,
@@ -1651,7 +1651,7 @@
               "type": "typography",
               "isAlias": false,
               "value": {
-                "fontSize": 36,
+                "fontSize": 32,
                 "fontFamily": "Lora",
                 "fontWeight": "Bold",
                 "lineHeight": 120,
@@ -1667,7 +1667,7 @@
               "type": "typography",
               "isAlias": false,
               "value": {
-                "fontSize": 36,
+                "fontSize": 32,
                 "fontFamily": "Lora",
                 "fontWeight": "Regular",
                 "lineHeight": 120,

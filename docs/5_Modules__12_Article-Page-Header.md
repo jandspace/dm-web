@@ -2,8 +2,8 @@
 
 Top of the article page: headline, actions, byline and dates, lead media and summary bullets. Article page only, so its parts carry the `article-page-` prefix.
 
-Figma: Web UI Kit › Article Page - Header › Article Header (`9835:162316`). Parts: Article page - Byline (`463:2242`), Article page - Author Avatar (`9558:12577`), Article page - Header - Date (`463:2396`), Article page - Header - CTA (`463:2165`). The older "Article page - Header" component set (`461:29859`) is not the reference.
-Code: `styles/scss/modules/_article-page-header.scss`, `_article-page-byline.scss`, `_article-page-cta.scss` · demo `modules/article-page-header/`.
+Figma: Web UI Kit › Article Page - Header › Article Header (`9835:162316`). Parts: Article page - Byline (`463:2242`), Article page - Author Avatar (`9558:12577`), Article page - Header - Date (`463:2396`), Article page - Header - CTA (`463:2165`), Article Listener (`9964:138398`), Columnist version (`9931:50904`, Article page - Columnist Byline). The older "Article page - Header" component set (`461:29859`) is not the reference.
+Code: `styles/scss/modules/_article-page-header.scss`, `_article-page-byline.scss`, `_article-page-columnist.scss`, `_article-page-cta.scss`, `_article-page-listener.scss` · script `scripts/modules/article-page-listener.js` · demo `modules/article-page-header/` (parts on their own: `anatomy.html`).
 
 ---
 
@@ -21,6 +21,11 @@ Three blocks, placed with the layout classes (Layout & Grid). Each carries its o
 <header class="article-page-header">
   <h1 class="h1 article-headline article-page-headline">…</h1>   <!-- only when the headline sits in Alpha -->
   <div class="article-page-cta">…</div>
+  <div class="article-page-listener" id="article-listener-1" hidden>   <!-- with the Listen button only -->
+    <button type="button" class="article-page-listener__play" aria-label="Play"><span class="icon icon--16 icon--media-play" aria-hidden="true"></span></button>
+    <input type="range" class="video-player__range article-page-listener__progress" min="0" max="100" step="any" value="0" aria-label="Seek" />
+    <span class="text-xxsm article-page-listener__time">00:00</span>
+  </div>
   <div class="article-page-header__meta">
     <div class="article-page-byline">
       <span class="article-page-byline__avatars" aria-hidden="true">
@@ -52,12 +57,13 @@ An option is a part left out of the markup, never hidden.
 
 | Option | Values | Applies to |
 |---|---|---|
-| Authors | 1 · 2 · 3 | every version (one avatar and one name per author; a keyline between authors) |
+| Authors | 1 · 2 · 3 | every version but Columnist (one author) (one avatar and one name per author; a keyline between authors) |
+| Listen | on · off | every version. The editor can turn listening off: no Listen button, no player |
 | Media | on · off | Headline in Alpha, Headline full width (Hero video has its media in the hero) |
 | Bullets | on · off | every version. All or none: off drops the list and its keyline |
 | Updated date | on · off | every version |
 
-The demo toolbar switches Authors, Media and Bullets (`?authors=1-3&media=on|off&bullets=on|off`).
+The demo toolbar switches Authors, Listen, Media and Bullets (`?authors=1-3&listen=on|off&media=on|off&bullets=on|off`).
 
 ## 2. Versions
 
@@ -81,6 +87,7 @@ Page layout: the headline or the hero and the split share one `section.layout-fu
 | Headline in Alpha | no top block; the headline is the header's first part |
 | Headline full width | headline first in `.layout-full`, header in Alpha |
 | Hero video | `.article-page-hero` (Video Player Article Hero + headline) first in `.layout-full`; header in Alpha with no media |
+| Columnist | `.layout-split.layout-split--center`: Alpha alone, centred from LG, no Beta. Header: serif headline (`.serif`, columnist case), then the meta with Article Page Columnist Byline + date, then CTA, listener, media, bullets |
 
 More versions are planned in Figma; build them when they land.
 
@@ -97,17 +104,27 @@ More versions are planned in Figma; build them when they land.
 
 | Part | Spec |
 |---|---|
-| Headline | Article Headline at H1 (26 · 30 · 36), badge `badge--xl` |
-| CTA | Button SM: Share (secondary neutral, `sharing-general`), Google (secondary neutral, `assets/images/google-g.svg` 16px; label "Add us" below MD, "Add us as a preferred source" MD+), comments (brand, `speechbubble-ellipsis-outline`, pushed right). "Comment" when there are none yet |
-| Byline | Avatars left, stacked: Article page - Author Avatar Medium (34) — Columnist Profile Photo SM circle (32) in a 1px `border/translucent-dark/pale` ring on `background/neutral/grey-light`, or the initial (Label SM Semibold `text/neutral/dark`) on that grey; each overlaps the one before by 8px, first on top. Author text Text XSM: name Semibold `text/interaction-primary/default`, ", role" Regular `text/neutral/grey-dark`; social icons 16, `icon/neutral/dark`. All inline text: the spaces in the markup are the gaps, and a long byline wraps anywhere, even between a name and its role. Authors after the first open with a 12px `border/translucent-dark/pale` keyline |
-| Byline hover | Name and role underline in `text/interaction-primary/hover`; a social icon turns `icon/interaction-primary/hover` on its own hover |
+| Headline | Article Headline at H1 (26 · 28 · 32), badge `badge--xl` |
+| CTA | Button SM, secondary neutral: Listen (`headphone-audiowave`, "Listen" + " · 2 min" Regular `text/neutral/grey-dark`; optional), Share (`sharing-general`), Google (`assets/images/google-g.svg` 16px; "Add us" below MD, "Preferred source" MD+). Comments: brand, `speechbubble-ellipsis-outline`, pushed right; "Comment" when there are none yet. Below MD Share and Listen are icon only (34 × 34), named by their aria-label |
+| Columnist byline | Name H2 (22 · 24 · 28) Semibold `text/interaction-primary/default`, hover `…/hover` underlined; role Label XSM Regular `text/neutral/dark`, 2px under the name; Follow: Button neutral (`btn-neutral`, `add-light`), 8px under the role — XS "Follow" below MD, SM "Follow William" (first name) from MD (Figma Article page - Columnist Follow CTA, 9613:21146). A click shows the Button loading state for about 1s (the follow request), then follows and opens the Follow menu once. Following: "Following" + `chevron-down` on the right, `effect/translucent-dark/pale` surface, `text/neutral/darker` (Figma Button Surface - Tertiary; hover / open `effect/translucent-dark/subtle`); it opens and closes the menu. Menu: Dropdown Menu (277 wide, 4px under the button): Group Title "New article alerts", Browser notifications and Email alerts (Dropdown Menu toggle items, both off at first; browser asks the browser's permission). Blocked (the reader said no, so the site cannot ask again or open the browser's settings): the item gets `data-blocked`, a hint "Blocked by your browser · How to allow" (Dropdown Menu `__label` + `__description`); the Toggle stays a plain Off; a click shows how to allow it in an info Toast at the top (by the address bar; it stays until closed, "Got it"), with the icon and words for the reader's browser (Chromium: `equalizer` — the site-settings icon at the left of the address bar · Firefox: `bell-mute-outline`, the crossed-out bell · Safari: `gear`, Settings › Websites › Notifications; Toast `icon` option). When they allow it in the browser, the item turns on by itself (Permissions API change) with a success Toast), Space (Keyline), Unfollow in negative (Dropdown Menu `--negative`; back to Follow, alerts off, Toast "You unfollowed William" with Undo). Behaviour: `scripts/modules/article-page-columnist.js` (`data-following`). Photo right, 16px from the text, centred with it: Columnist Profile Photo Rectangle, XL (80 × 93) below MD, 112 × 130 MD+, linked to the author page. 16px under the byline |
+| Listener | Hidden until Listen. Background `background/neutral/lighter`, 1px `border/translucent-dark/pale` inside (inset shadow: Figma's stroke sits outside the layout, so 48 tall), radius 4, padding 12, gap 8. Play / pause 30 × 24, icon 16 `icon/neutral/darker`; the loading ring while it loads. Progress: Video Player range (5px track, home-blue played). Time: Text XXSM `text/neutral/grey-dark`, elapsed `00:00` |
+| Listener behaviour | Listen: shows the player, loads, then reads, and stays pressed (Button pressed state, `aria-expanded="true"`) while the player is open; Listen again: stops and hides it. Pause keeps the player and pauses; play resumes. Dragging the progress reads on from there. One article reads at a time. Prototype: the browser's own voice reads the headline and bullets (the live site plays an AI voice file) |
+| Byline | Avatars left, stacked: Article page - Author Avatar Medium (34) — Columnist Profile Photo SM circle (32) in a 1px `border/translucent-dark/pale` ring on `background/neutral/grey-light`, or the initial (Label SM Semibold `text/neutral/dark`) on that grey; each overlaps the one before by 8px, first on top. Author text Text XSM: name Semibold `text/interaction-primary/default`, ", role" Regular `text/neutral/grey-dark`; social icons 16, `icon/neutral/grey-dark`. All inline text: the spaces in the markup are the gaps, and a long byline wraps anywhere, even between a name and its role. Authors after the first open with a 12px `border/translucent-dark/pale` keyline |
+| Byline hover | Name and role underline in `text/interaction-primary/hover`; a social icon turns `icon/interaction-primary/hover` on its own hover and shows a Tooltip naming it ("First Author on X", "Email First Author"; the same words as its `aria-label`) |
 | Date | Label XSM `text/neutral/grey-dark`, labels Semibold. Updated after a 12px keyline, 8px either side; Updated wraps as a whole, keyline first |
 | Gallery count | Button Tertiary Light, rect, MD; icon `photos-three` 20; 8px from the bottom-right corner |
 | Bullets | Text MD Semibold `text/neutral/darker`, 12px apart; 8px dot `icon/neutral/grey-dark`, text 16px in; links `text/interaction-primary/default`, underlined (thickness and position from the font). A bullet is plain text with a link inside, or "READ MORE: " (plain) followed by the linked story headline |
 
 ## 5. Open points
 
+- **Google label at MD:** Figma MD still shows "Add us as a preferred source"; LG shows "Preferred source". Code uses "Preferred source" from MD up (one long label fewer). Confirm.
+- **Listener time:** Figma shows 02:01 with no rule for elapsed or remaining. Code shows elapsed. Figma has no loading or ended state; code shows the Loading ring while loading and the play icon at the end.
+
 - **Author Avatar Small (22):** still in the Figma set but not used by the byline any more. Not built; build it if a part needs it.
+- **Follow menu:** the menu, its items and the Dropdown Menu toggle item are ours (2026-12-08), not in Figma yet. So is the blocked state and its help Toast. Chrome's site-settings icon is shown with our `equalizer`, the closest in the library. Our hover / open colour for Following (`effect/translucent-dark/subtle`) is not in Figma either. Code has no Button variant for Figma's Following surface (translucent-dark/pale with darker text), so the module sets it.
+- **CTA order:** Listen comes first (Figma has Share first, 2026-12-08). It is the one action for reading the article now, and its player opens right under it. Without Listen, Share is first.
 - **Social icon hover:** Figma's Hover variant turns the icons blue with the name. In code the author link and each social link hover on their own, since they go to different pages.
 - **Comments button states:** Disabled and the XL size (Article page - Header - Comment) are not built yet; build them with the article footer.
-- **Columnist header** (`6733:85338`) is not in the new reference; not built.
+- **Columnist byline to date:** 28px at LG (byline 16 + meta gap 12); Figma SM shows 24. Code uses 28 at every width, as the other versions keep the 12 meta gap. Confirm.
+- **Columnist name:** Figma clips a long name on one line (ellipsis). Code lets it wrap. Confirm.
+- **Columnist serif headline:** Lora headline with an Inter byline in one header. Built as the columnist case of the typography rule (columnist headline, with the columnist photo). Confirm.

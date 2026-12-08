@@ -135,7 +135,7 @@ Semantic Styles, such as `dmw_sans-label-md-Semibold`, are the high-level identi
 A Semantic Style is a curated combination of typographic attributes. This system ensures that core brand identity remains consistent while providing the technical flexibility needed for a modern news platform.
 
 - **Bundled Logic:** Each package automatically includes a specific font-size and line-height mapped to the current viewport.
-- **Responsive Intelligence:** When you apply a style like `h1`, the system adjusts the underlying token values based on the viewport, scaling from 36px on Desktop down to 26px on Mobile.
+- **Responsive Intelligence:** When you apply a style like `h1`, the system adjusts the underlying token values based on the viewport, scaling from 32px on Desktop down to 26px on Mobile.
 - **Systemic Consistency:** Using these packages removes the guesswork and ensures that 'Clarity at Scale' is maintained across every digital touchpoint without manual input.
 
 ---
@@ -168,7 +168,7 @@ The following table outlines the core Semantic Tokens available for Web.
 
 | Category | Token Name | Value (LG: ≥1024px) | Value (MD: ≥768px) | Value (SM-XS: <768px) |
 |---|---|---|---|---|
-| Heading | `h1` | 36 | 30 | 26 |
+| Heading | `h1` | 32 | 28 | 26 |
 | | `h2` | 28 | 24 | 22 |
 | | `h3` | 22 | 21 | 20 |
 | | `h4` | 18 | 18 | 18 |

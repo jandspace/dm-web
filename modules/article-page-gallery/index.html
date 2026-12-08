@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Article Page Gallery</title>
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../tokens/dm_tokens.css" />
+    <link rel="stylesheet" href="../../tokens/dm_typography_web_tokens.css" />
+    <link rel="stylesheet" href="../../styles/css/main.css" />
+    <script src="../../scripts/scaffolding/demo-nav.js" defer></script>
+    <script src="../../scripts/scaffolding/demo-drag-swipe.js" defer></script>
+    <script src="../../scripts/modules/carousel.js" defer></script>
+    <script src="../../scripts/modules/article-card-media.js" defer></script>
+    <script src="../../scripts/modules/article-page-gallery.js" defer></script>
+    <script>
+      // ?frame — this page inside a viewport preview: page placeholder + the gallery open
+      if (new URLSearchParams(location.search).has('frame')) document.documentElement.classList.add('demo-apg-frame');
+    </script>
+  </head>
+  <body class="demo-page-body">
+    <h1 class="demo-page-h1">Article Page Gallery</h1>
+    <p class="demo-page-intro">
+      The article's images and videos, full screen over the page. On the article page it opens from the gallery count on
+      the lead image or from an image in the body, at that item. Arrows, swipe or ← / → move between items; Esc or the
+      close button closes it. After the last item: Popular gallery (three gallery cards) and Next gallery.
+      Figma: Web UI Kit › Article Page - Media Gallery (<code>9964:135193</code>). Doc:
+      <code>docs/5_Modules__13_Article-Page-Gallery.md</code>.
+    </p>
+
+    <main class="demo-apg">
+      <h2 class="demo-section-title">Try it</h2>
+      <p class="demo-apg__note">
+        Opens the gallery at the first item: 5 images and 2 videos, then Popular gallery. Resize the window to see the
+        media box follow the screen.
+      </p>
+      <button type="button" class="btn btn-secondary-neutral" data-gallery="gallery-demo">Open Gallery</button>
+
+      <!-- Page placeholder (preview frames only) — content under the scrim -->
+      <div class="demo-apg__filler" aria-hidden="true">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+
+      <section class="demo-apg__viewports">
+        <h2 class="demo-section-title">Viewports</h2>
+        <p class="demo-apg__note">
+          The gallery open in a page at each breakpoint: an image, a video and the end slide (Popular gallery). The media
+          box follows the preview, not the window. Each preview is live: use its arrows to move on.
+        </p>
+        <div class="demo-vp-toolbar demo-vp-toolbar--sticky">
+          <div class="demo-vp-toolbar__row">
+            <span id="demo-vp-switch-label">Viewport</span>
+            <div class="demo-vp-toggle" role="group" aria-labelledby="demo-vp-switch-label" id="demo-vp-switch">
+              <button type="button" data-vp="xl" aria-pressed="false" hidden>XL ≥1580</button> <!-- XL-ON-HOLD -->
+              <button type="button" data-vp="lg" aria-pressed="true">LG ≥1024</button>
+              <button type="button" data-vp="md" aria-pressed="false">MD ≥768</button>
+              <button type="button" data-vp="xs" aria-pressed="false">SM-XS &lt;768</button>
+            </div>
+            <span class="demo-vp-status" id="demo-vp-status"></span>
+          </div>
+        </div>
+        <h3 class="demo-subsection-title">Image</h3>
+        <div class="demo-vp-stage" data-slide="0"></div>
+        <h3 class="demo-subsection-title">Video</h3>
+        <div class="demo-vp-stage" data-slide="1"></div>
+        <h3 class="demo-subsection-title">Popular gallery — end slide</h3>
+        <div class="demo-vp-stage" data-slide="7"></div>
+      </section>
+    </main>
+
+    <dialog class="article-page-gallery" id="gallery-demo" aria-label="Gallery" tabindex="-1" data-theme="light">
+      <p class="article-page-gallery__counter label-md" aria-live="polite">1 of 7</p>
+      <button type="button" class="article-page-gallery__close btn btn-tertiary-light btn--xl btn--icon-only" aria-label="Close gallery"><span class="icon icon--xmark-light" aria-hidden="true"></span></button>
+      <div class="article-page-gallery__carousel carousel carousel--slide">
+        <div class="carousel__track">
+          <figure class="article-page-gallery__slide">
+            <img class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-01.jpg" alt="" width="1024" height="768" />
+            <figcaption class="article-page-gallery__caption text-md">Article page default paragraph in Body 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet.</figcaption>
+          </figure>
+          <figure class="article-page-gallery__slide">
+            <div class="article-page-gallery__media article-card-player" style="--gallery-ratio: 2 / 3" data-theme="light">
+              <video src="../../assets/images/video-sample-vertical.mp4#t=0.1" muted playsinline preload="none"></video>
+              <button type="button" class="article-card-player__surface" aria-label="Play video"></button>
+              <span class="article-card-player__play" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span><span class="video-timer">00:08</span></span>
+              <div class="article-card-player__actions">
+                <button type="button" class="btn btn-tertiary-light btn--icon-only" data-action="expand" aria-label="Full screen"><span class="icon icon--arrows-expand" aria-hidden="true"></span></button>
+                <button type="button" class="btn btn-tertiary-light btn--icon-only" data-action="sound" aria-label="Unmute"><span class="icon icon--speaker-off" aria-hidden="true"></span></button>
+                <button type="button" class="btn btn-tertiary-light btn--icon-only" data-action="share" aria-label="Share"><span class="icon icon--sharing-android" aria-hidden="true"></span></button>
+              </div>
+              <div class="video-progress video-progress--inline">
+                <span class="video-progress__elapsed">00:00</span>
+                <div class="video-progress__track" role="slider" aria-label="Seek" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="video-progress__bar"></div></div>
+                <span class="video-progress__remaining">-00:08</span>
+              </div>
+            </div>
+            <figcaption class="article-page-gallery__caption text-md">A portrait video. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet.</figcaption>
+          </figure>
+          <figure class="article-page-gallery__slide">
+            <img class="article-page-gallery__media" style="--gallery-ratio: 628 / 942" src="../../assets/images/article-card-placeholder-portrait.jpg" alt="" width="628" height="942" />
+            <figcaption class="article-page-gallery__caption text-md">A portrait image. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</figcaption>
+          </figure>
+          <figure class="article-page-gallery__slide">
+            <img class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-02.jpg" alt="" width="1024" height="768" />
+            <figcaption class="article-page-gallery__caption text-md">Article page default paragraph in Body 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. Pellentesque nisi orci, placerat nec varius urna, dictum sapien nec suscipit vestibulum.</figcaption>
+          </figure>
+          <figure class="article-page-gallery__slide">
+            <div class="article-page-gallery__media article-card-player" style="--gallery-ratio: 16 / 9" data-theme="light">
+              <video src="../../assets/images/video-sample.mp4#t=0.1" muted playsinline preload="none"></video>
+              <button type="button" class="article-card-player__surface" aria-label="Play video"></button>
+              <span class="article-card-player__play" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span><span class="video-timer">00:30</span></span>
+              <div class="article-card-player__actions">
+                <button type="button" class="btn btn-tertiary-light btn--icon-only" data-action="expand" aria-label="Full screen"><span class="icon icon--arrows-expand" aria-hidden="true"></span></button>
+                <button type="button" class="btn btn-tertiary-light btn--icon-only" data-action="sound" aria-label="Unmute"><span class="icon icon--speaker-off" aria-hidden="true"></span></button>
+                <button type="button" class="btn btn-tertiary-light btn--icon-only" data-action="share" aria-label="Share"><span class="icon icon--sharing-android" aria-hidden="true"></span></button>
+              </div>
+              <div class="video-progress video-progress--inline">
+                <span class="video-progress__elapsed">00:00</span>
+                <div class="video-progress__track" role="slider" aria-label="Seek" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="video-progress__bar"></div></div>
+                <span class="video-progress__remaining">-00:30</span>
+              </div>
+            </div>
+            <figcaption class="article-page-gallery__caption text-md">A landscape video. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</figcaption>
+          </figure>
+          <figure class="article-page-gallery__slide">
+            <img class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-03.jpg" alt="" width="1024" height="768" />
+            <figcaption class="article-page-gallery__caption text-md">Article page default paragraph in Body 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit.</figcaption>
+          </figure>
+          <figure class="article-page-gallery__slide">
+            <img class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-04.jpg" alt="" width="1024" height="768" />
+            <figcaption class="article-page-gallery__caption text-md">Article page default paragraph in Body 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl.</figcaption>
+          </figure>
+          <section class="article-page-gallery__slide article-page-gallery__end" data-theme="dark" aria-labelledby="gallery-demo-more">
+            <header class="section-header">
+              <h2 class="section-header__title" id="gallery-demo-more"><span class="icon icon--photos-three section-header__icon" aria-hidden="true"></span>Popular gallery</h2>
+            </header>
+            <div class="article-page-gallery__more">
+              <section class="article-page-gallery__next">
+                <header class="section-header section-header--sm">
+                  <h2 class="section-header__title"><a class="section-header__link" href="#next-gallery"><span class="section-header__text">Next gallery<span class="section-header__arrow btn btn-quaternary-neutral btn--icon-only" aria-hidden="true"><span class="icon icon--arrow-right-light" aria-hidden="true"></span></span></span></a></h2>
+                </header>
+                <article class="article-card article-card--sm-left article-card--no-keyline">
+                  <div class="article-card__media"><img src="../../assets/images/article-card-carousel-05.jpg" alt="" /></div>
+                  <div class="article-card__body">
+                    <h3 class="h6 article-headline"><a class="article-card__link" href="#next-gallery">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                  </div>
+                </article>
+              </section>
+              <article class="article-card article-card--no-keyline">
+                <div class="article-page-gallery__preview">
+                  <img src="../../assets/images/article-card-carousel-03.jpg" alt="" />
+                  <img src="../../assets/images/article-card-carousel-04.jpg" alt="" />
+                  <img src="../../assets/images/article-card-carousel-05.jpg" alt="" />
+                  <span class="btn btn-tertiary-light" data-theme="light"><span class="icon icon--20 icon--photos-three" aria-hidden="true"></span>99</span>
+                </div>
+                <div class="article-card__body">
+                  <h3 class="h5 article-headline"><a class="article-card__link" href="#gallery-1">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                </div>
+              </article>
+              <article class="article-card article-card--no-keyline">
+                <div class="article-page-gallery__preview">
+                  <img src="../../assets/images/article-card-carousel-02.jpg" alt="" />
+                  <img src="../../assets/images/article-card-carousel-01.jpg" alt="" />
+                  <img src="../../assets/images/article-card-carousel-03.jpg" alt="" />
+                  <span class="btn btn-tertiary-light" data-theme="light"><span class="icon icon--20 icon--photos-three" aria-hidden="true"></span>99</span>
+                </div>
+                <div class="article-card__body">
+                  <h3 class="h5 article-headline"><a class="article-card__link" href="#gallery-2">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                </div>
+              </article>
+              <article class="article-card article-card--no-keyline">
+                <div class="article-page-gallery__preview">
+                  <img src="../../assets/images/article-card-placeholder.jpg" alt="" />
+                  <img src="../../assets/images/article-card-carousel-04.jpg" alt="" />
+                  <img src="../../assets/images/article-card-carousel-01.jpg" alt="" />
+                  <span class="btn btn-tertiary-light" data-theme="light"><span class="icon icon--20 icon--photos-three" aria-hidden="true"></span>99</span>
+                </div>
+                <div class="article-card__body">
+                  <h3 class="h5 article-headline"><a class="article-card__link" href="#gallery-3">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+        <div class="carousel__nav carousel__nav--prev"><button type="button" class="btn btn-tertiary-neutral btn--icon-only" aria-label="Previous"><span class="icon icon--arrow-left-light" aria-hidden="true"></span></button></div>
+        <div class="carousel__nav carousel__nav--next"><button type="button" class="btn btn-tertiary-neutral btn--icon-only" aria-label="Next"><span class="icon icon--arrow-right-light" aria-hidden="true"></span></button></div>
+      </div>
+    </dialog>
+
+    <script>
+      // Scaffolding only — viewport previews: this page in an iframe at the breakpoint's size, scaled to fit,
+      // with the gallery open at one slide.
+      const params = new URLSearchParams(location.search);
+      if (params.has('frame')) {
+        const open = document.querySelector('[data-gallery]');
+        open.dataset.galleryIndex = params.get('slide') || 0;
+        addEventListener('load', () => open.click());
+      } else {
+        const VIEWPORTS = {
+          xl: { label: 'XL ≥1580', width: 1600, height: 900 }, // XL-ON-HOLD
+          lg: { label: 'LG ≥1024', width: 1366, height: 768 }, // Figma desktop frame
+          md: { label: 'MD ≥768', width: 768, height: 1024 }, // tablet portrait
+          xs: { label: 'SM-XS <768', width: 390, height: 844 }, // phone
+        };
+        const toggle = document.getElementById('demo-vp-switch');
+        const status = document.getElementById('demo-vp-status');
+        const stages = [...document.querySelectorAll('.demo-vp-stage')];
+        let vpKey = 'lg';
+
+        const fit = () => {
+          const { width, height } = VIEWPORTS[vpKey];
+          const scale = Math.min(1, stages[0].parentElement.clientWidth / width);
+          stages.forEach((stage) => {
+            const iframe = stage.querySelector('iframe');
+            if (iframe) iframe.style.transform = `scale(${scale})`;
+            stage.style.width = `${width * scale}px`;
+            stage.style.height = `${height * scale}px`;
+          });
+          status.textContent = `${width}px preview · ${Math.round(scale * 100)}%`;
+        };
+
+        const show = () => {
+          const vp = VIEWPORTS[vpKey];
+          toggle.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vp === vpKey)));
+          stages.forEach((stage) => {
+            const iframe = document.createElement('iframe');
+            iframe.src = `index.html?frame&slide=${stage.dataset.slide}`;
+            iframe.width = vp.width;
+            iframe.height = vp.height;
+            iframe.title = `Gallery at ${vp.label}`;
+            stage.replaceChildren(iframe);
+          });
+          fit();
+        };
+
+        toggle.addEventListener('click', (event) => {
+          const button = event.target.closest('[data-vp]');
+          if (!button) return;
+          vpKey = button.dataset.vp;
+          show();
+        });
+        new ResizeObserver(fit).observe(stages[0].parentElement);
+        show();
+      }
+    </script>
+  </body>
+</html>

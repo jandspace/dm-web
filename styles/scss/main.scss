@@ -47,8 +47,11 @@
 @use 'modules/section-header-branded';
 @use 'modules/article-group';
 @use 'modules/article-page-byline';
+@use 'modules/article-page-columnist';
 @use 'modules/article-page-cta';
+@use 'modules/article-page-listener';
 @use 'modules/article-page-header';
+@use 'modules/article-page-gallery';
 @use 'modules/masthead';
 @use 'modules/masthead-sheet';
 @use 'modules/masthead-sticky';
@@ -62,6 +65,7 @@
 // Scaffolding (prototype/demo only — never shipped to production)
 @use 'scaffolding/demo-grid';
 @use 'scaffolding/annotation';
+@use 'scaffolding/anatomy';
 @use 'scaffolding/demo-nav';
 @use 'scaffolding/demo-figma';
 @use 'scaffolding/demo-theme';
@@ -91,6 +95,7 @@
 @use 'scaffolding/section-header-demo';
 @use 'scaffolding/article-group-demo';
 @use 'scaffolding/article-page-header-demo';
+@use 'scaffolding/article-page-gallery-demo';
 @use 'scaffolding/navigation-demo';
 @use 'scaffolding/breaking-news-alerts-demo';
 @use 'scaffolding/footer-demo';

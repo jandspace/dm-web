@@ -17,6 +17,8 @@
 //   Headline full width   .layout-full > headline, then .layout-split > Alpha > header
 //   Headline in Alpha     .layout-split > Alpha > header with the headline inside
 //   Hero video            .layout-full > hero, then Alpha > header (no media)
+//   Columnist             .layout-split--center > Alpha > header: serif headline, meta
+//                         (Article Page Columnist Byline + date) before the CTA
 //
 // Spacing: 16px between parts and under the header (LG: above it too), then a
 // keyline 16px in from each end. The bullets open with a full-width keyline.

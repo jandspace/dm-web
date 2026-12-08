@@ -3,8 +3,10 @@
 // it, time it out, close it. Needs one section.toast-region[popover="manual"]
 // in the page (straight in <body>).
 //
-//   Toast.show({ context, title, description, actions, keep })
+//   Toast.show({ context, icon, title, description, actions, keep })
 //     context      success · error · warning · info · neutral
+//     icon         icon name in place of the context's own (e.g. 'equalizer',
+//                  to show the reader the icon to look for)
 //     actions      button labels (0–2); a click on one closes the toast
 //     keep         no auto-dismiss (previews)
 //   Toast.dismiss(toast)
@@ -56,7 +58,7 @@
     if (r.querySelector('.toast') && !r.matches(':popover-open')) r.showPopover();
   };
 
-  const show = ({ context = 'neutral', title, description, actions = [], keep = false }) => {
+  const show = ({ context = 'neutral', icon = ICON[context], title, description, actions = [], keep = false }) => {
     const r = region();
     const toast = document.createElement('div');
     toast.className = `toast toast--${context}`;
@@ -64,7 +66,7 @@
     toast.setAttribute('role', context === 'error' || context === 'warning' ? 'alert' : 'status');
     const primary = context === 'neutral' ? 'btn-brand' : 'btn-neutral-inverse';
     toast.innerHTML =
-      `<span class="toast__icon"><span class="icon icon--${ICON[context]}" aria-hidden="true"></span></span>` +
+      `<span class="toast__icon"><span class="icon icon--${icon}" aria-hidden="true"></span></span>` +
       `<div class="toast__body"><div class="toast__text">` +
       `<p class="toast__title">${esc(title)}</p>` +
       (description ? `<p class="toast__description">${esc(description)}</p>` : '') +

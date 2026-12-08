@@ -1,0 +1,142 @@
+// ── Article Page Columnist Byline ─────────────────────────────────────────────
+// Byline of a columnist article (one author): name, role and Follow on the
+// left, the Columnist Profile Photo cut-out on the right, both centred on each
+// other. Takes the place of Article Page Byline in the header meta.
+//
+//   div.article-page-columnist
+//     div.article-page-columnist__info                 position: the menu hangs off it
+//       a.h2.article-page-columnist__name               to the author page
+//       p.label-xsm.article-page-columnist__role
+//       button.btn.btn-neutral.btn--xs.article-page-columnist__follow[aria-controls]
+//         icon add-light + "Follow" + span.article-page-columnist__first-name " William"
+//       div.dropdown-menu.article-page-columnist__menu[hidden]   Dropdown Menu, role=menu
+//         .dropdown-menu__group "New article alerts"
+//         button.dropdown-menu__item[role=menuitemcheckbox][data-alert=browser|email]
+//           icon + text + Toggle SM                      Browser notifications · Email alerts
+//           (browser: span.dropdown-menu__label > text + span.dropdown-menu__description
+//            .article-page-columnist__blocked "Blocked by your browser · How to allow")
+//         .dropdown-menu__separator
+//         button.dropdown-menu__item.dropdown-menu__item--negative.article-page-columnist__unfollow[role=menuitem]
+//     a.columnist-photo.columnist-photo--xl            Rectangle (cut-out); MD+ 112
+//       img.columnist-photo__img
+//
+// Follow: Button XS below MD ("Follow"), SM from MD ("Follow William").
+// Following (data-following, set by scripts/modules/article-page-columnist.js):
+// "Following" + chevron-down on the right, on effect/translucent-dark/pale with
+// text/neutral/darker (Figma Button Surface - Tertiary); it opens the menu.
+// Follow loads for a moment (Button loading), then opens the menu once, so the reader sees the alerts at once. Both
+// alerts start off; browser notifications ask the browser's permission when
+// switched on. Blocked (data-blocked on the item: the reader said no to the
+// browser, which a site cannot ask again or open the settings for): the
+// Toggle a plain Off and the hint; a click shows how to allow it in a Toast (top,
+// by the address bar), worded and with the icon for the reader's browser. Once they allow it in the browser, the item turns on by
+// itself (permission change) with a Toast. Unfollow: back to Follow, a Toast
+// with Undo.
+//
+// Spacing: name and role 2px apart, Follow 8px under the role, 16px to the
+// photo. 16px under the byline, so the date sits 28px down (meta gap 12).
+//
+// Reference: Figma Web UI Kit › Article Header › columnist version (9931:50904)
+
+@use '../foundation/breakpoints' as bp;
+
+.article-page-columnist {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+  padding-bottom: var(--spacing-16);
+
+  .columnist-photo {
+    margin-top: calc(var(--columnist-photo-size) * 13 / 80); // room for the head above the disc (80:93): 130 tall at 112
+
+    @include bp.respond-to(md) {
+      --columnist-photo-size: 112px; // xxxl
+      --columnist-photo-dot: 24px;
+    }
+  }
+}
+
+.article-page-columnist__info {
+  position: relative;
+  display: grid;
+  flex: 1;
+  justify-items: start;
+  gap: var(--spacing-2);
+  min-width: 0;
+
+  .btn {
+    margin-top: var(--spacing-6); // 8 under the role (with the 2 gap)
+  }
+}
+
+.article-page-columnist__name {
+  color: var(--color-text-interaction-primary-default);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-text-interaction-primary-hover);
+    text-decoration: underline;
+  }
+}
+
+.article-page-columnist__role {
+  margin: 0;
+  color: var(--color-text-neutral-dark);
+  font-weight: var(--typography-font-weight-regular);
+}
+
+// Follow: Button SM from MD (Button XS below)
+.article-page-columnist__follow {
+  @include bp.respond-to(md) {
+    height: 34px;
+    padding: 0 var(--spacing-12);
+    gap: 5px;
+    font-size: var(--typography-font-size-label-sm);
+  }
+}
+
+.article-page-columnist__first-name {
+  display: none;
+
+  @include bp.respond-to(md) {
+    display: inline;
+  }
+}
+
+// Following: chevron on the right, light surface
+.article-page-columnist__follow[data-following] {
+  background-color: var(--color-effect-translucent-dark-pale);
+  color: var(--color-text-neutral-darker);
+
+  &:hover,
+  &[aria-expanded='true'] {
+    background-color: var(--color-effect-translucent-dark-subtle);
+  }
+
+  .icon {
+    --icon-file: url('../../assets/icons/ico-chevron-down.svg');
+
+    order: 1;
+  }
+
+  .article-page-columnist__first-name {
+    display: none;
+  }
+}
+
+.article-page-columnist__menu {
+  position: absolute;
+  top: calc(100% + var(--spacing-4));
+  left: 0;
+  z-index: 10;
+  width: 277px; // Figma Dropdown
+}
+
+// Browser notifications blocked: hint shown (the Toggle stays a plain Off)
+.article-page-columnist__blocked {
+  display: none;
+
+  [data-blocked] & {
+    display: block;
+  }
+}

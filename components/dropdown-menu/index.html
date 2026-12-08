@@ -270,6 +270,33 @@
           </p>
         </div>
       </div>
+      <h2 class="demo-section-title">Toggle items</h2>
+      <p class="demo-dropdown__note">
+        Settings that switch on and off, in a menu: the item is <code>role="menuitemcheckbox"</code> with <code>aria-checked</code>, and Toggle Switch SM at its end only draws it.
+        Click an item to switch it. Not in Figma yet; first used by Article Page Columnist Byline (Following).
+      </p>
+      <div class="demo-dropdown__row">
+        <div class="dropdown-menu">
+          <div class="dropdown-menu__list" role="menu" aria-label="Following">
+            <div class="dropdown-menu__group" role="presentation">New article alerts</div>
+            <button class="dropdown-menu__item" type="button" role="menuitemcheckbox" aria-checked="true">
+              <span class="icon icon--bell-outline" aria-hidden="true"></span>
+              Browser notifications
+              <span class="toggle toggle--sm" aria-hidden="true"><span class="toggle__disk" data-theme="light"></span></span>
+            </button>
+            <button class="dropdown-menu__item" type="button" role="menuitemcheckbox" aria-checked="false">
+              <span class="icon icon--email" aria-hidden="true"></span>
+              Email alerts
+              <span class="toggle toggle--sm" aria-hidden="true"><span class="toggle__disk" data-theme="light"></span></span>
+            </button>
+            <div class="dropdown-menu__separator" role="separator"></div>
+            <button class="dropdown-menu__item dropdown-menu__item--negative" type="button" role="menuitem">
+              <span class="icon icon--minus-round-circle" aria-hidden="true"></span>
+              Unfollow
+            </button>
+          </div>
+        </div>
+      </div>
     </main>
 
     <script>
@@ -280,6 +307,11 @@
           if (!option) return;
           list.querySelectorAll('[role="option"]').forEach((o) => o.setAttribute('aria-selected', String(o === option)));
         });
+      });
+
+      // Scaffolding only — click a toggle item to switch it
+      document.querySelectorAll('.demo-dropdown__row [role="menuitemcheckbox"]').forEach((item) => {
+        item.addEventListener('click', () => item.setAttribute('aria-checked', String(item.getAttribute('aria-checked') !== 'true')));
       });
 
       // Scaffolding only — the trigger opens and closes the menu (the job of the component using it)

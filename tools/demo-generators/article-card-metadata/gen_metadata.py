@@ -48,7 +48,7 @@ TYPES = [
 
 ANNOUNCE = {
   'scheduled': ('', 'Join Columnist in the comments', 'From 2.30pm'),
-  'live': ('<span class="badge badge--xs badge--highlight columnist-announcement__badge"'
+  'live': ('<span class="badge badge--xs badge--highlight columnist-announcement__badge" data-theme="light"'
            '><span class="badge__label"><span class="badge__live" aria-hidden="true"></span>Live</span></span>', 'Columnist is in the comments', 'Join now'),
   'ended': ('', 'Columnist logged off', 'Read their comments'),
 }

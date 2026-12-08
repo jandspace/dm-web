@@ -1,0 +1,50 @@
+// ── Modules › Article Page Gallery demo — SCAFFOLDING ONLY ────────────────────
+// Layout for modules/article-page-gallery/. Never ships to production.
+// Same page as Components › Modal: Try it (one button), then viewport previews
+// (this page in an iframe, ?frame&slide=n, with the gallery open at that slide).
+
+.demo-apg {
+  max-width: 1224px;
+}
+
+.demo-apg__note {
+  max-width: 760px;
+  margin: 0 0 var(--spacing-16);
+  font-family: var(--typography-font-family-serif);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-text-neutral-grey-dark);
+}
+
+// Page placeholder — preview frames only
+.demo-apg__filler {
+  display: none;
+}
+
+// ?frame: a plain page under the gallery — the button and grey blocks
+.demo-apg-frame {
+  .demo-page-body {
+    padding: var(--spacing-16);
+    background-color: var(--color-background-neutral-lightest);
+  }
+
+  .demo-page-h1,
+  .demo-page-intro,
+  .demo-section-title,
+  .demo-apg__note,
+  .demo-apg__viewports {
+    display: none;
+  }
+
+  .demo-apg__filler {
+    display: grid;
+    gap: var(--spacing-16);
+    margin-top: var(--spacing-24);
+
+    > div {
+      height: 120px;
+      border-radius: var(--border-radius-8);
+      background-color: var(--color-background-neutral-light);
+    }
+  }
+}

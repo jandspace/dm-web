@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Article Page Header — Anatomy</title>
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../tokens/dm_tokens.css" />
+    <link rel="stylesheet" href="../../tokens/dm_typography_web_tokens.css" />
+    <link rel="stylesheet" href="../../styles/css/main.css" />
+    <script src="../../scripts/scaffolding/demo-nav.js" defer></script>
+    <script src="../../scripts/modules/video-player.js" defer></script>
+    <script src="../../scripts/modules/article-page-listener.js" defer></script>
+    <script src="../../scripts/modules/tooltip.js" defer></script>
+    <script src="../../scripts/modules/toast.js" defer></script>
+    <script src="../../scripts/modules/article-page-columnist.js" defer></script>
+  </head>
+  <body class="demo-page-body demo-anatomy-page demo-article-page-header-anatomy">
+    <h1 class="demo-page-h1">Article Page Header — Anatomy</h1>
+    <p class="demo-page-intro">
+      Every part of the <a href="index.html">Article Page Header</a> on its own, with its class, in the order it runs in the header.
+      Parts that sit in the header are shown inside <code>header.article-page-header</code> (its 16px inset), at Alpha's width.
+      Desktop parts are on this page; parts that change below 768 are shown again in a 390px frame at the end.
+      Rules: <code>docs/5_Modules__12_Article-Page-Header.md</code>.
+    </p>
+
+    <section class="demo-anatomy" id="demo-anatomy-desktop">
+      <h2 class="demo-section-title">MD+</h2>
+      <h3 class="demo-subsection-title">1. Headline</h3>
+      <p class="demo-anatomy__note">Article Headline at H1 (26 · 28 · 32) with its own 16px inset. First in <code>.layout-full</code> (Headline full width) or first in the header (Headline in Alpha, Columnist; from LG its top inset is the header's). Badge <code>badge--xl</code>; serif only for columnist articles.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <h1 class="h1 article-headline article-page-headline">Article headline lorem ipsum dolor sit amet, consectetur adipiscing elit - Phasellus cursus a magna nec venenatis</h1>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Headline</span><code class="demo-anatomy__class">h1.h1.article-headline.article-page-headline</code></figcaption>
+        </figure>
+      </div>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <h1 class="h1 article-headline article-page-headline"><span class="badge badge--xl badge--highlight article-headline__badge" data-theme="light"><span class="badge__label">Exclusive</span></span> Article headline lorem ipsum dolor sit amet, consectetur adipiscing elit - Phasellus cursus a magna nec venenatis</h1>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Headline — badge</span><code class="demo-anatomy__class">.article-headline__badge.badge--xl</code></figcaption>
+        </figure>
+      </div>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <h1 class="h1 serif article-headline article-page-headline"><span class="badge badge--xl badge--highlight article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /><span class="badge__label">Exclusive</span></span> Article headline lorem ipsum dolor sit amet, consectetur adipiscing elit - Phasellus cursus a magna nec venenatis</h1>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Headline — Columnist · M+</span><code class="demo-anatomy__class">.serif + .badge__mplus</code></figcaption>
+        </figure>
+      </div>
+      <h3 class="demo-subsection-title">2. Hero</h3>
+      <p class="demo-anatomy__note">Hero video only: Video Player Article Hero and the headline on <code>background/neutral/darker</code>, across the container. SM-XS full bleed, MD+ 16px inset.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide demo-anatomy__item--full">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-hero">
+              <figure class="video-player video-player--hero" data-theme="light">
+                <figcaption class="video-player__title label-md">Video title, Lorem ipsum dolor sit amet, consectetur adipiscing elit</figcaption>
+                <div class="media media--video">
+                  <video src="../../assets/images/article-card-video-3.mp4#t=0.1" muted playsinline preload="metadata"></video>
+                </div>
+                <button type="button" class="video-player__surface" aria-label="Play video">
+                  <img class="video-player__poster" src="../../assets/images/article-card-carousel-01.jpg" alt="" />
+                  <span class="video-play video-play--xxxl"><span class="icon icon--media-play" aria-hidden="true"></span></span>
+                </button>
+                <div class="video-player__bar">
+                  <input type="range" class="video-player__range video-player__progress" min="0" max="100" step="any" value="0" aria-label="Seek" />
+                  <button type="button" class="video-player__button" data-action="play" aria-label="Play video"><span class="icon icon--20 icon--media-play" aria-hidden="true"></span></button>
+                  <div class="video-player__sound">
+                    <button type="button" class="video-player__button" data-action="mute" aria-label="Unmute"><span class="icon icon--20 icon--speaker-on" aria-hidden="true"></span></button>
+                    <input type="range" class="video-player__range video-player__volume" min="0" max="100" value="100" aria-label="Volume" />
+                  </div>
+                  <span class="video-player__time">0:00 / 0:00</span>
+                  <button type="button" class="video-player__button" data-action="share" aria-label="Share video"><span class="icon icon--20 icon--sn-share-ios" aria-hidden="true"></span></button>
+                  <button type="button" class="video-player__button" data-action="fullscreen" aria-label="Full screen"><span class="icon icon--20 icon--arrows-expand" aria-hidden="true"></span></button>
+                </div>
+              </figure>
+              <h1 class="h1 article-headline article-page-headline"><span class="badge badge--xl badge--highlight article-headline__badge" data-theme="light"><span class="badge__label">Exclusive</span></span> Article headline lorem ipsum dolor sit amet, consectetur adipiscing elit - Phasellus cursus a magna nec venenatis</h1>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Hero</span><code class="demo-anatomy__class">.article-page-hero</code></figcaption>
+        </figure>
+      </div>
+      <h3 class="demo-subsection-title">3. CTA</h3>
+      <p class="demo-anatomy__note">Button SM row: Listen (optional), Share, Google, comments pushed right. Listen stays pressed while the player is open. Below MD, Share and Listen are icon only and Google reads "Add us" (see SM-XS below).</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <header class="article-page-header">
+              <div class="article-page-cta">
+                <button type="button" class="btn btn-secondary-neutral btn--sm article-page-cta__listen" aria-label="Listen to article" aria-expanded="false" aria-controls="demo-listener-1"><span class="icon icon--headphone-audiowave" aria-hidden="true"></span><span class="article-page-cta__label">Listen<span class="article-page-cta__duration"> · 2 min</span></span></button>
+                <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="article-page-cta__label">Share</span></button>
+                <a class="btn btn-secondary-neutral btn--sm" href="#source"><img src="../../assets/images/google-g.svg" width="16" height="16" alt="" /><span class="article-page-cta__short">Add us</span><span class="article-page-cta__long">Preferred source</span></a>
+                <a class="btn btn-brand btn--sm article-page-cta__comments" href="#comments"><span class="icon icon--speechbubble-ellipsis-outline" aria-hidden="true"></span>1.9k comments</a>
+              </div>
+              <div class="article-page-listener" id="demo-listener-1" hidden>
+                <button type="button" class="article-page-listener__play" aria-label="Play"><span class="icon icon--16 icon--media-play" aria-hidden="true"></span></button>
+                <input type="range" class="video-player__range article-page-listener__progress" min="0" max="100" step="any" value="0" aria-label="Seek" />
+                <span class="text-xxsm article-page-listener__time">00:00</span>
+              </div>
+            </header>
+          </div>
+          <figcaption><span class="demo-anatomy__name">CTA</span><code class="demo-anatomy__class">.article-page-cta</code></figcaption>
+        </figure>
+      </div>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <header class="article-page-header">
+              <div class="article-page-cta">
+                <button type="button" class="btn btn-secondary-neutral btn--sm article-page-cta__listen" aria-label="Listen to article" aria-expanded="true" aria-controls="demo-listener-2"><span class="icon icon--headphone-audiowave" aria-hidden="true"></span><span class="article-page-cta__label">Listen<span class="article-page-cta__duration"> · 2 min</span></span></button>
+                <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="article-page-cta__label">Share</span></button>
+                <a class="btn btn-secondary-neutral btn--sm" href="#source"><img src="../../assets/images/google-g.svg" width="16" height="16" alt="" /><span class="article-page-cta__short">Add us</span><span class="article-page-cta__long">Preferred source</span></a>
+                <a class="btn btn-brand btn--sm article-page-cta__comments" href="#comments"><span class="icon icon--speechbubble-ellipsis-outline" aria-hidden="true"></span>1.9k comments</a>
+              </div>
+              <div class="article-page-listener" id="demo-listener-2" data-state="paused">
+                <button type="button" class="article-page-listener__play" aria-label="Play"><span class="icon icon--16 icon--media-play" aria-hidden="true"></span></button>
+                <input type="range" class="video-player__range article-page-listener__progress" min="0" max="100" step="any" value="0" aria-label="Seek" />
+                <span class="text-xxsm article-page-listener__time">00:00</span>
+              </div>
+            </header>
+          </div>
+          <figcaption><span class="demo-anatomy__name">CTA — Listen open</span><code class="demo-anatomy__class">.article-page-cta__listen[aria-expanded="true"]</code></figcaption>
+        </figure>
+      </div>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <header class="article-page-header">
+              <div class="article-page-cta">
+                <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="article-page-cta__label">Share</span></button>
+                <a class="btn btn-secondary-neutral btn--sm" href="#source"><img src="../../assets/images/google-g.svg" width="16" height="16" alt="" /><span class="article-page-cta__short">Add us</span><span class="article-page-cta__long">Preferred source</span></a>
+                <a class="btn btn-brand btn--sm article-page-cta__comments" href="#comments"><span class="icon icon--speechbubble-ellipsis-outline" aria-hidden="true"></span>1.9k comments</a>
+              </div>
+            </header>
+          </div>
+          <figcaption><span class="demo-anatomy__name">CTA — listening off</span><code class="demo-anatomy__class">no .article-page-cta__listen</code></figcaption>
+        </figure>
+      </div>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <header class="article-page-header">
+              <div class="article-page-cta">
+                <button type="button" class="btn btn-secondary-neutral btn--sm article-page-cta__listen" aria-label="Listen to article" aria-expanded="false" aria-controls="demo-listener-3"><span class="icon icon--headphone-audiowave" aria-hidden="true"></span><span class="article-page-cta__label">Listen<span class="article-page-cta__duration"> · 2 min</span></span></button>
+                <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="article-page-cta__label">Share</span></button>
+                <a class="btn btn-secondary-neutral btn--sm" href="#source"><img src="../../assets/images/google-g.svg" width="16" height="16" alt="" /><span class="article-page-cta__short">Add us</span><span class="article-page-cta__long">Preferred source</span></a>
+                <a class="btn btn-brand btn--sm article-page-cta__comments" href="#comments"><span class="icon icon--speechbubble-ellipsis-outline" aria-hidden="true"></span>Comment</a>
+              </div>
+              <div class="article-page-listener" id="demo-listener-3" hidden>
+                <button type="button" class="article-page-listener__play" aria-label="Play"><span class="icon icon--16 icon--media-play" aria-hidden="true"></span></button>
+                <input type="range" class="video-player__range article-page-listener__progress" min="0" max="100" step="any" value="0" aria-label="Seek" />
+                <span class="text-xxsm article-page-listener__time">00:00</span>
+              </div>
+            </header>
+          </div>
+          <figcaption><span class="demo-anatomy__name">CTA — no comments yet</span><code class="demo-anatomy__class">.article-page-cta__comments "Comment"</code></figcaption>
+        </figure>
+      </div>
+      <h3 class="demo-subsection-title">4. Listener</h3>
+      <p class="demo-anatomy__note">Hidden until Listen; then loading, then reading. Pause keeps the player; Listen again stops and hides it. States are set by <code>scripts/modules/article-page-listener.js</code> as <code>data-state</code>.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <header class="article-page-header">
+              <div class="article-page-listener" data-state="loading">
+                <button type="button" class="article-page-listener__play" aria-label="Play" tabindex="-1"><span class="icon icon--16 icon--media-play" aria-hidden="true"></span></button>
+                <input type="range" class="video-player__range article-page-listener__progress" min="0" max="100" step="any" value="0" aria-label="Seek" tabindex="-1" />
+                <span class="text-xxsm article-page-listener__time">00:00</span>
+              </div>
+            </header>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Listener — loading</span><code class="demo-anatomy__class">[data-state="loading"]</code></figcaption>
+        </figure>
+      </div>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <header class="article-page-header">
+              <div class="article-page-listener" data-state="playing">
+                <button type="button" class="article-page-listener__play" aria-label="Pause" tabindex="-1"><span class="icon icon--16 icon--media-play" aria-hidden="true"></span></button>
+                <input type="range" class="video-player__range article-page-listener__progress" min="0" max="100" step="any" value="30" aria-label="Seek" tabindex="-1" />
+                <span class="text-xxsm article-page-listener__time">00:36</span>
+              </div>
+            </header>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Listener — playing</span><code class="demo-anatomy__class">[data-state="playing"]</code></figcaption>
+        </figure>
+      </div>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <header class="article-page-header">
+              <div class="article-page-listener" data-state="paused">
+                <button type="button" class="article-page-listener__play" aria-label="Play" tabindex="-1"><span class="icon icon--16 icon--media-play" aria-hidden="true"></span></button>
+                <input type="range" class="video-player__range article-page-listener__progress" min="0" max="100" step="any" value="30" aria-label="Seek" tabindex="-1" />
+                <span class="text-xxsm article-page-listener__time">00:36</span>
+              </div>
+            </header>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Listener — paused</span><code class="demo-anatomy__class">[data-state="paused"]</code></figcaption>
+        </figure>
+      </div>
+      <h3 class="demo-subsection-title">5. Byline</h3>
+      <p class="demo-anatomy__note">One to three authors. Avatars stacked on the left (photo, or the initial on grey), first on top; the author text runs inline beside them, a 12px keyline between authors. Social icons optional, each with a tooltip naming it.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <header class="article-page-header">
+              <div class="article-page-byline">
+                <span class="article-page-byline__avatars" aria-hidden="true">
+                  <span class="columnist-photo columnist-photo--sm columnist-photo--circle"><img class="columnist-photo__img" src="../../assets/images/columnist-placeholder-circle.png" alt="" /></span>
+                </span>
+                <p class="text-xsm article-page-byline__authors">
+                  <a class="article-page-byline__author" href="#author"><b>First Author</b>, News Reporter</a>
+                  <a class="article-page-byline__social" href="#email-arrow" aria-label="Email First Author" aria-describedby="byline-tip-a1-1"><span class="icon icon--16 icon--sn-email-arrow-square" aria-hidden="true"></span></a>
+                  <a class="article-page-byline__social" href="#x" aria-label="First Author on X" aria-describedby="byline-tip-a1-2"><span class="icon icon--16 icon--sn-x-square" aria-hidden="true"></span></a>
+                </p>
+                <div class="tooltip" id="byline-tip-a1-1" role="tooltip" popover="manual" data-placement="top">Email First Author</div>
+                <div class="tooltip" id="byline-tip-a1-2" role="tooltip" popover="manual" data-placement="top">First Author on X</div>
+              </div>
+            </header>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Byline — 1 author</span><code class="demo-anatomy__class">.article-page-byline</code></figcaption>
+        </figure>
+      </div>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <header class="article-page-header">
+              <div class="article-page-byline">
+                <span class="article-page-byline__avatars" aria-hidden="true">
+                  <span class="columnist-photo columnist-photo--sm columnist-photo--circle"><img class="columnist-photo__img" src="../../assets/images/columnist-placeholder-circle.png" alt="" /></span>
+                  <span class="columnist-photo columnist-photo--sm columnist-photo--circle article-page-byline__initial">A</span>
+                </span>
+                <p class="text-xsm article-page-byline__authors">
+                  <a class="article-page-byline__author" href="#author"><b>First Author</b>, News Reporter</a>
+                  <a class="article-page-byline__social" href="#email-arrow" aria-label="Email First Author" aria-describedby="byline-tip-a2-1"><span class="icon icon--16 icon--sn-email-arrow-square" aria-hidden="true"></span></a>
+                  <a class="article-page-byline__social" href="#x" aria-label="First Author on X" aria-describedby="byline-tip-a2-2"><span class="icon icon--16 icon--sn-x-square" aria-hidden="true"></span></a>
+                  <a class="article-page-byline__author" href="#author"><b>Second Author</b>, Political Editor</a>
+                  <a class="article-page-byline__social" href="#email-arrow" aria-label="Email Second Author" aria-describedby="byline-tip-a2-3"><span class="icon icon--16 icon--sn-email-arrow-square" aria-hidden="true"></span></a>
+                  <a class="article-page-byline__social" href="#facebook" aria-label="Second Author on Facebook" aria-describedby="byline-tip-a2-4"><span class="icon icon--16 icon--sn-facebook-square" aria-hidden="true"></span></a>
+                  <a class="article-page-byline__social" href="#instagram" aria-label="Second Author on Instagram" aria-describedby="byline-tip-a2-5"><span class="icon icon--16 icon--sn-instagram-square" aria-hidden="true"></span></a>
+                </p>
+                <div class="tooltip" id="byline-tip-a2-1" role="tooltip" popover="manual" data-placement="top">Email First Author</div>
+                <div class="tooltip" id="byline-tip-a2-2" role="tooltip" popover="manual" data-placement="top">First Author on X</div>
+                <div class="tooltip" id="byline-tip-a2-3" role="tooltip" popover="manual" data-placement="top">Email Second Author</div>
+                <div class="tooltip" id="byline-tip-a2-4" role="tooltip" popover="manual" data-placement="top">Second Author on Facebook</div>
+                <div class="tooltip" id="byline-tip-a2-5" role="tooltip" popover="manual" data-placement="top">Second Author on Instagram</div>
+              </div>
+            </header>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Byline — 2 authors</span><code class="demo-anatomy__class">.article-page-byline__initial</code></figcaption>
+        </figure>
+      </div>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <header class="article-page-header">
+              <div class="article-page-byline">
+                <span class="article-page-byline__avatars" aria-hidden="true">
+                  <span class="columnist-photo columnist-photo--sm columnist-photo--circle"><img class="columnist-photo__img" src="../../assets/images/columnist-placeholder-circle.png" alt="" /></span>
+                  <span class="columnist-photo columnist-photo--sm columnist-photo--circle article-page-byline__initial">A</span>
+                  <span class="columnist-photo columnist-photo--sm columnist-photo--circle article-page-byline__initial">B</span>
+                </span>
+                <p class="text-xsm article-page-byline__authors">
+                  <a class="article-page-byline__author" href="#author"><b>First Author</b>, News Reporter</a>
+                  <a class="article-page-byline__social" href="#email-arrow" aria-label="Email First Author" aria-describedby="byline-tip-a3-1"><span class="icon icon--16 icon--sn-email-arrow-square" aria-hidden="true"></span></a>
+                  <a class="article-page-byline__social" href="#x" aria-label="First Author on X" aria-describedby="byline-tip-a3-2"><span class="icon icon--16 icon--sn-x-square" aria-hidden="true"></span></a>
+                  <a class="article-page-byline__author" href="#author"><b>Second Author</b>, Political Editor</a>
+                  <a class="article-page-byline__social" href="#email-arrow" aria-label="Email Second Author" aria-describedby="byline-tip-a3-3"><span class="icon icon--16 icon--sn-email-arrow-square" aria-hidden="true"></span></a>
+                  <a class="article-page-byline__social" href="#facebook" aria-label="Second Author on Facebook" aria-describedby="byline-tip-a3-4"><span class="icon icon--16 icon--sn-facebook-square" aria-hidden="true"></span></a>
+                  <a class="article-page-byline__social" href="#instagram" aria-label="Second Author on Instagram" aria-describedby="byline-tip-a3-5"><span class="icon icon--16 icon--sn-instagram-square" aria-hidden="true"></span></a>
+                  <a class="article-page-byline__author" href="#author"><b>Third Author</b>, Chief Reporter</a>
+                  <a class="article-page-byline__social" href="#email-arrow" aria-label="Email Third Author" aria-describedby="byline-tip-a3-6"><span class="icon icon--16 icon--sn-email-arrow-square" aria-hidden="true"></span></a>
+                </p>
+                <div class="tooltip" id="byline-tip-a3-1" role="tooltip" popover="manual" data-placement="top">Email First Author</div>
+                <div class="tooltip" id="byline-tip-a3-2" role="tooltip" popover="manual" data-placement="top">First Author on X</div>
+                <div class="tooltip" id="byline-tip-a3-3" role="tooltip" popover="manual" data-placement="top">Email Second Author</div>
+                <div class="tooltip" id="byline-tip-a3-4" role="tooltip" popover="manual" data-placement="top">Second Author on Facebook</div>
+                <div class="tooltip" id="byline-tip-a3-5" role="tooltip" popover="manual" data-placement="top">Second Author on Instagram</div>
+                <div class="tooltip" id="byline-tip-a3-6" role="tooltip" popover="manual" data-placement="top">Email Third Author</div>
+              </div>
+            </header>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Byline — 3 authors</span><code class="demo-anatomy__class">.article-page-byline__author ~ .article-page-byline__author</code></figcaption>
+        </figure>
+      </div>
+      <h3 class="demo-subsection-title">6. Columnist byline</h3>
+      <p class="demo-anatomy__note">Columnist articles only, in place of the byline: name (H2) · role · Follow beside the Columnist Profile Photo cut-out (XL below MD, 112 MD+). 16px under it. Follow: Button SM "Follow William" (XS "Follow" below MD). A click loads for about 1s, then follows and opens the menu: New article alerts (Browser notifications, Email alerts, both off at first) and Unfollow (negative). Browser notifications blocked (the reader said no to the browser): a hint (the Toggle stays Off), and a click shows a Toast on how to allow them in that browser; once allowed, it turns on by itself. Following: tertiary surface, chevron on the right; it opens the menu. Try it on the buttons below.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <header class="article-page-header">
+              <div class="article-page-columnist">
+                <div class="article-page-columnist__info">
+                  <a class="h2 article-page-columnist__name" href="#author">Columnist Name</a>
+                  <p class="label-xsm article-page-columnist__role">Daily Mail Columnist</p>
+                  <button type="button" class="btn btn-neutral btn--xs article-page-columnist__follow" aria-controls="demo-columnist-menu-1"><span class="icon icon--add-light" aria-hidden="true"></span>Follow<span class="article-page-columnist__first-name"> Columnist</span></button>
+                  <div class="dropdown-menu article-page-columnist__menu" id="demo-columnist-menu-1" hidden>
+                    <div class="dropdown-menu__list" role="menu" aria-label="Following Columnist">
+                      <div class="dropdown-menu__group" role="presentation">New article alerts</div>
+                      <button class="dropdown-menu__item" type="button" role="menuitemcheckbox" aria-checked="false" data-alert="browser">
+                        <span class="icon icon--bell-outline" aria-hidden="true"></span>
+                        <span class="dropdown-menu__label">
+                          Browser notifications
+                          <span class="dropdown-menu__description article-page-columnist__blocked">Blocked by your browser · How to allow</span>
+                        </span>
+                        <span class="toggle toggle--sm" aria-hidden="true"><span class="toggle__disk" data-theme="light"></span></span>
+                      </button>
+                      <button class="dropdown-menu__item" type="button" role="menuitemcheckbox" aria-checked="false" data-alert="email">
+                        <span class="icon icon--email" aria-hidden="true"></span>
+                        Email alerts
+                        <span class="toggle toggle--sm" aria-hidden="true"><span class="toggle__disk" data-theme="light"></span></span>
+                      </button>
+                      <div class="dropdown-menu__separator" role="separator"></div>
+                      <button class="dropdown-menu__item dropdown-menu__item--negative article-page-columnist__unfollow" type="button" role="menuitem">
+                        <span class="icon icon--minus-round-circle" aria-hidden="true"></span>
+                        Unfollow
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <a class="columnist-photo columnist-photo--xl" href="#author" aria-hidden="true" tabindex="-1"><img class="columnist-photo__img" src="../../assets/images/columnist-placeholder.png" alt="" /></a>
+              </div>
+            </header>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Columnist byline</span><code class="demo-anatomy__class">.article-page-columnist</code></figcaption>
+        </figure>
+      </div>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <header class="article-page-header">
+              <div class="article-page-columnist">
+                <div class="article-page-columnist__info">
+                  <a class="h2 article-page-columnist__name" href="#author">Columnist Name</a>
+                  <p class="label-xsm article-page-columnist__role">Daily Mail Columnist</p>
+                  <button type="button" class="btn btn-neutral btn--xs article-page-columnist__follow" data-following aria-haspopup="menu" aria-expanded="false" aria-controls="demo-columnist-menu-2"><span class="icon icon--add-light" aria-hidden="true"></span>Following<span class="article-page-columnist__first-name"> Columnist</span></button>
+                  <div class="dropdown-menu article-page-columnist__menu" id="demo-columnist-menu-2" hidden>
+                    <div class="dropdown-menu__list" role="menu" aria-label="Following Columnist">
+                      <div class="dropdown-menu__group" role="presentation">New article alerts</div>
+                      <button class="dropdown-menu__item" type="button" role="menuitemcheckbox" aria-checked="false" data-alert="browser">
+                        <span class="icon icon--bell-outline" aria-hidden="true"></span>
+                        <span class="dropdown-menu__label">
+                          Browser notifications
+                          <span class="dropdown-menu__description article-page-columnist__blocked">Blocked by your browser · How to allow</span>
+                        </span>
+                        <span class="toggle toggle--sm" aria-hidden="true"><span class="toggle__disk" data-theme="light"></span></span>
+                      </button>
+                      <button class="dropdown-menu__item" type="button" role="menuitemcheckbox" aria-checked="false" data-alert="email">
+                        <span class="icon icon--email" aria-hidden="true"></span>
+                        Email alerts
+                        <span class="toggle toggle--sm" aria-hidden="true"><span class="toggle__disk" data-theme="light"></span></span>
+                      </button>
+                      <div class="dropdown-menu__separator" role="separator"></div>
+                      <button class="dropdown-menu__item dropdown-menu__item--negative article-page-columnist__unfollow" type="button" role="menuitem">
+                        <span class="icon icon--minus-round-circle" aria-hidden="true"></span>
+                        Unfollow
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <a class="columnist-photo columnist-photo--xl" href="#author" aria-hidden="true" tabindex="-1"><img class="columnist-photo__img" src="../../assets/images/columnist-placeholder.png" alt="" /></a>
+              </div>
+            </header>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Columnist byline — Following</span><code class="demo-anatomy__class">.article-page-columnist__follow[data-following]</code></figcaption>
+        </figure>
+      </div>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide demo-anatomy__item--menu">
+          <div class="demo-anatomy__specimen">
+            <header class="article-page-header">
+              <div class="article-page-columnist">
+                <div class="article-page-columnist__info">
+                  <a class="h2 article-page-columnist__name" href="#author">Columnist Name</a>
+                  <p class="label-xsm article-page-columnist__role">Daily Mail Columnist</p>
+                  <button type="button" class="btn btn-neutral btn--xs article-page-columnist__follow" data-following aria-haspopup="menu" aria-expanded="true" aria-controls="demo-columnist-menu-3"><span class="icon icon--add-light" aria-hidden="true"></span>Following<span class="article-page-columnist__first-name"> Columnist</span></button>
+                  <div class="dropdown-menu article-page-columnist__menu" id="demo-columnist-menu-3">
+                    <div class="dropdown-menu__list" role="menu" aria-label="Following Columnist">
+                      <div class="dropdown-menu__group" role="presentation">New article alerts</div>
+                      <button class="dropdown-menu__item" type="button" role="menuitemcheckbox" aria-checked="false" data-alert="browser">
+                        <span class="icon icon--bell-outline" aria-hidden="true"></span>
+                        <span class="dropdown-menu__label">
+                          Browser notifications
+                          <span class="dropdown-menu__description article-page-columnist__blocked">Blocked by your browser · How to allow</span>
+                        </span>
+                        <span class="toggle toggle--sm" aria-hidden="true"><span class="toggle__disk" data-theme="light"></span></span>
+                      </button>
+                      <button class="dropdown-menu__item" type="button" role="menuitemcheckbox" aria-checked="false" data-alert="email">
+                        <span class="icon icon--email" aria-hidden="true"></span>
+                        Email alerts
+                        <span class="toggle toggle--sm" aria-hidden="true"><span class="toggle__disk" data-theme="light"></span></span>
+                      </button>
+                      <div class="dropdown-menu__separator" role="separator"></div>
+                      <button class="dropdown-menu__item dropdown-menu__item--negative article-page-columnist__unfollow" type="button" role="menuitem">
+                        <span class="icon icon--minus-round-circle" aria-hidden="true"></span>
+                        Unfollow
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <a class="columnist-photo columnist-photo--xl" href="#author" aria-hidden="true" tabindex="-1"><img class="columnist-photo__img" src="../../assets/images/columnist-placeholder.png" alt="" /></a>
+              </div>
+            </header>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Columnist byline — Following, menu open</span><code class="demo-anatomy__class">.article-page-columnist__menu</code></figcaption>
+        </figure>
+      </div>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide demo-anatomy__item--menu">
+          <div class="demo-anatomy__specimen">
+            <header class="article-page-header">
+              <div class="article-page-columnist">
+                <div class="article-page-columnist__info">
+                  <a class="h2 article-page-columnist__name" href="#author">Columnist Name</a>
+                  <p class="label-xsm article-page-columnist__role">Daily Mail Columnist</p>
+                  <button type="button" class="btn btn-neutral btn--xs article-page-columnist__follow" data-following aria-haspopup="menu" aria-expanded="true" aria-controls="demo-columnist-menu-4"><span class="icon icon--add-light" aria-hidden="true"></span>Following<span class="article-page-columnist__first-name"> Columnist</span></button>
+                  <div class="dropdown-menu article-page-columnist__menu" id="demo-columnist-menu-4">
+                    <div class="dropdown-menu__list" role="menu" aria-label="Following Columnist">
+                      <div class="dropdown-menu__group" role="presentation">New article alerts</div>
+                      <button class="dropdown-menu__item" type="button" role="menuitemcheckbox" aria-checked="false" data-alert="browser" data-blocked>
+                        <span class="icon icon--bell-outline" aria-hidden="true"></span>
+                        <span class="dropdown-menu__label">
+                          Browser notifications
+                          <span class="dropdown-menu__description article-page-columnist__blocked">Blocked by your browser · How to allow</span>
+                        </span>
+                        <span class="toggle toggle--sm" aria-hidden="true"><span class="toggle__disk" data-theme="light"></span></span>
+                      </button>
+                      <button class="dropdown-menu__item" type="button" role="menuitemcheckbox" aria-checked="false" data-alert="email">
+                        <span class="icon icon--email" aria-hidden="true"></span>
+                        Email alerts
+                        <span class="toggle toggle--sm" aria-hidden="true"><span class="toggle__disk" data-theme="light"></span></span>
+                      </button>
+                      <div class="dropdown-menu__separator" role="separator"></div>
+                      <button class="dropdown-menu__item dropdown-menu__item--negative article-page-columnist__unfollow" type="button" role="menuitem">
+                        <span class="icon icon--minus-round-circle" aria-hidden="true"></span>
+                        Unfollow
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <a class="columnist-photo columnist-photo--xl" href="#author" aria-hidden="true" tabindex="-1"><img class="columnist-photo__img" src="../../assets/images/columnist-placeholder.png" alt="" /></a>
+              </div>
+            </header>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Menu — browser notifications blocked (click it for the help)</span><code class="demo-anatomy__class">.article-page-columnist__menu [data-blocked]</code></figcaption>
+        </figure>
+      </div>
+      <h3 class="demo-subsection-title">7. Date</h3>
+      <p class="demo-anatomy__note">Label XSM, labels Semibold. Updated is optional; it follows a 12px keyline and wraps as a whole.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <header class="article-page-header">
+              <p class="label-xsm article-page-header__date"><b>Published:</b> 23:59, 31 December 2025</p>
+            </header>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Date</span><code class="demo-anatomy__class">.article-page-header__date</code></figcaption>
+        </figure>
+      </div>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <header class="article-page-header">
+              <p class="label-xsm article-page-header__date"><b>Published:</b> 23:59, 31 December 2025 <span class="article-page-header__updated"><b>Updated:</b> 23:59, 1 January 2026</span></p>
+            </header>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Date — updated</span><code class="demo-anatomy__class">.article-page-header__updated</code></figcaption>
+        </figure>
+      </div>
+      <h3 class="demo-subsection-title">8. Media</h3>
+      <p class="demo-anatomy__note">Lead image, Media Large (5:3). Gallery count button 8px from the bottom-right corner when the article has a gallery. SM-XS full bleed.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <header class="article-page-header">
+              <figure class="article-page-header__media">
+                <div class="media media--large"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></div>
+                <button type="button" class="btn btn-tertiary-light btn--rect article-page-header__gallery" aria-label="Open gallery, 7 images"><span class="icon icon--photos-three" aria-hidden="true"></span>7</button>
+              </figure>
+            </header>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Media — gallery</span><code class="demo-anatomy__class">.article-page-header__media + .article-page-header__gallery</code></figcaption>
+        </figure>
+      </div>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <header class="article-page-header">
+              <figure class="article-page-header__media">
+                <div class="media media--large"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></div>
+              </figure>
+            </header>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Media</span><code class="demo-anatomy__class">.article-page-header__media</code></figcaption>
+        </figure>
+      </div>
+      <h3 class="demo-subsection-title">9. Bullets</h3>
+      <p class="demo-anatomy__note">Summary list, all or none. A full-width keyline above, 16px to the first bullet. A bullet is text with a link inside, or "READ MORE: " followed by the linked story headline.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <header class="article-page-header">
+              <ul class="text-md article-page-header__bullets">
+                <li>First Bullet, lorem ipsum dolor sit amet, consectetur adipiscing elit - <a href="#link">Hyperlink</a></li>
+                <li>READ MORE: <a href="#link">Second Bullet - Pellentesque nisi orci nibh vel placerat dictum sapien nec varius urna</a></li>
+                <li>READ MORE: <a href="#link">Third Bullet, mauris viverra dictum sapien nec suscipit vest</a></li>
+              </ul>
+            </header>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Bullets</span><code class="demo-anatomy__class">.article-page-header__bullets</code></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="demo-anatomy" id="demo-anatomy-mobile">
+      <h2 class="demo-section-title">SM-XS</h2>
+      <h3 class="demo-subsection-title">CTA</h3>
+      <p class="demo-anatomy__note">Share and Listen icon only (34 × 34, named by aria-label); Google reads "Add us".</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <header class="article-page-header">
+              <div class="article-page-cta">
+                <button type="button" class="btn btn-secondary-neutral btn--sm article-page-cta__listen" aria-label="Listen to article" aria-expanded="false" aria-controls="demo-listener-4"><span class="icon icon--headphone-audiowave" aria-hidden="true"></span><span class="article-page-cta__label">Listen<span class="article-page-cta__duration"> · 2 min</span></span></button>
+                <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="article-page-cta__label">Share</span></button>
+                <a class="btn btn-secondary-neutral btn--sm" href="#source"><img src="../../assets/images/google-g.svg" width="16" height="16" alt="" /><span class="article-page-cta__short">Add us</span><span class="article-page-cta__long">Preferred source</span></a>
+                <a class="btn btn-brand btn--sm article-page-cta__comments" href="#comments"><span class="icon icon--speechbubble-ellipsis-outline" aria-hidden="true"></span>1.9k comments</a>
+              </div>
+              <div class="article-page-listener" id="demo-listener-4" hidden>
+                <button type="button" class="article-page-listener__play" aria-label="Play"><span class="icon icon--16 icon--media-play" aria-hidden="true"></span></button>
+                <input type="range" class="video-player__range article-page-listener__progress" min="0" max="100" step="any" value="0" aria-label="Seek" />
+                <span class="text-xxsm article-page-listener__time">00:00</span>
+              </div>
+            </header>
+          </div>
+          <figcaption><span class="demo-anatomy__name">CTA</span><code class="demo-anatomy__class">.article-page-cta</code></figcaption>
+        </figure>
+      </div>
+      <h3 class="demo-subsection-title">Columnist byline</h3>
+      <p class="demo-anatomy__note">Photo XL (80 × 93); Follow is Button XS, "Follow" only.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <header class="article-page-header">
+              <div class="article-page-columnist">
+                <div class="article-page-columnist__info">
+                  <a class="h2 article-page-columnist__name" href="#author">Columnist Name</a>
+                  <p class="label-xsm article-page-columnist__role">Daily Mail Columnist</p>
+                  <button type="button" class="btn btn-neutral btn--xs article-page-columnist__follow" aria-controls="demo-columnist-menu-sm"><span class="icon icon--add-light" aria-hidden="true"></span>Follow<span class="article-page-columnist__first-name"> Columnist</span></button>
+                  <div class="dropdown-menu article-page-columnist__menu" id="demo-columnist-menu-sm" hidden>
+                    <div class="dropdown-menu__list" role="menu" aria-label="Following Columnist">
+                      <div class="dropdown-menu__group" role="presentation">New article alerts</div>
+                      <button class="dropdown-menu__item" type="button" role="menuitemcheckbox" aria-checked="false" data-alert="browser">
+                        <span class="icon icon--bell-outline" aria-hidden="true"></span>
+                        <span class="dropdown-menu__label">
+                          Browser notifications
+                          <span class="dropdown-menu__description article-page-columnist__blocked">Blocked by your browser · How to allow</span>
+                        </span>
+                        <span class="toggle toggle--sm" aria-hidden="true"><span class="toggle__disk" data-theme="light"></span></span>
+                      </button>
+                      <button class="dropdown-menu__item" type="button" role="menuitemcheckbox" aria-checked="false" data-alert="email">
+                        <span class="icon icon--email" aria-hidden="true"></span>
+                        Email alerts
+                        <span class="toggle toggle--sm" aria-hidden="true"><span class="toggle__disk" data-theme="light"></span></span>
+                      </button>
+                      <div class="dropdown-menu__separator" role="separator"></div>
+                      <button class="dropdown-menu__item dropdown-menu__item--negative article-page-columnist__unfollow" type="button" role="menuitem">
+                        <span class="icon icon--minus-round-circle" aria-hidden="true"></span>
+                        Unfollow
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <a class="columnist-photo columnist-photo--xl" href="#author" aria-hidden="true" tabindex="-1"><img class="columnist-photo__img" src="../../assets/images/columnist-placeholder.png" alt="" /></a>
+              </div>
+            </header>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Columnist byline</span><code class="demo-anatomy__class">.article-page-columnist</code></figcaption>
+        </figure>
+      </div>
+      <h3 class="demo-subsection-title">Media</h3>
+      <p class="demo-anatomy__note">Full bleed: the image takes back the header's 16px inset.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <header class="article-page-header">
+              <figure class="article-page-header__media">
+                <div class="media media--large"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></div>
+                <button type="button" class="btn btn-tertiary-light btn--rect article-page-header__gallery" aria-label="Open gallery, 7 images"><span class="icon icon--photos-three" aria-hidden="true"></span>7</button>
+              </figure>
+            </header>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Media</span><code class="demo-anatomy__class">.article-page-header__media</code></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="toast-region" popover="manual" aria-label="Notifications" aria-live="polite"></section>
+
+    <script>
+      // Scaffolding only.
+      //   Listener states: the progress fill (--value) the script would set.
+      //   SM-XS parts render in a 390px frame (?mobile) so the <768 styles apply
+      //   on any screen.
+      (() => {
+        document.querySelectorAll('.article-page-listener__progress').forEach((range) => range.style.setProperty('--value', `${range.value}%`));
+
+        const params = new URLSearchParams(location.search);
+        const mobile = document.getElementById('demo-anatomy-mobile');
+        if (params.has('mobile')) {
+          document.body.classList.add('demo-frame', 'demo-anatomy-frame');
+          document.querySelectorAll('body > :not(#demo-anatomy-mobile):not(script)').forEach((el) => el.remove());
+          return;
+        }
+        const frame = document.createElement('iframe');
+        frame.className = 'demo-anatomy__frame';
+        frame.src = 'anatomy.html?mobile';
+        frame.width = 390;
+        frame.title = 'SM-XS parts at 390px';
+        frame.addEventListener('load', async () => {
+          await frame.contentDocument.fonts.ready;
+          const fit = () => (frame.height = frame.contentDocument.documentElement.scrollHeight);
+          fit();
+          frame.contentDocument.querySelectorAll('img').forEach((img) => img.addEventListener('load', fit));
+        });
+        const heading = mobile.querySelector('.demo-section-title');
+        mobile.replaceChildren(heading, frame);
+      })();
+    </script>
+  </body>
+</html>

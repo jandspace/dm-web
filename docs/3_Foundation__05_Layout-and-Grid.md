@@ -408,6 +408,7 @@ The column grid above is the unit. Pages are built from a small set of named lay
 | `.layout-alpha` | Alpha | Main column (664 at LG · 816 at XL, on hold) |
 | `.layout-beta` | Beta | Right rail (332 at LG · 408 at XL, on hold). No padding of its own |
 | `.layout-split--joined` | — | One channel block split 2:1 (e.g. Showbiz, Lifestyle): no keyline between Alpha and Beta side by side (LG+). Stacked below LG, Alpha keeps its bottom keyline — the cards run on as one list |
+| `.layout-split--center` | — | Alpha alone, centred at Alpha's width (2/3, 8 columns) from **LG**, no Beta (e.g. a columnist article). Below LG it is full width, as any Alpha |
 | `.layout-row` | Row | Columns of equal width from **MD** — 2 children = Col 1-2, 3 = Col 1-3, 4 = 1/4. **Below MD (SM-XS) the columns stack**, full width, with a keyline between them |
 | `.layout-col` | Col 1-n | One column; its cards stack vertically and each column keeps its own height |
 | `.layout-inset` | inner container | Wraps a box with its own background (e.g. a tinted box in Beta) — without it the box would run edge to edge. Counts as one content block, like a card: 16px inset all round and the bottom keyline (none when last) |

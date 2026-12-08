@@ -14,7 +14,7 @@ Code: `styles/scss/modules/_breaking-news-alerts.scss` · `scripts/modules/break
 <section class="breaking-news-alerts" aria-label="Breaking news" aria-live="polite">
   <div class="breaking-news-alerts__strip">
     <div class="toast breaking-news-alerts__toast" data-theme="light">
-      <span class="badge badge--sm"><span class="badge__label">Breaking <span class="breaking-news-alerts__news">news</span></span></span>
+      <span class="badge badge--sm" data-theme="light"><span class="badge__label">Breaking <span class="breaking-news-alerts__news">news</span></span></span>
       <a class="h5 breaking-news-alerts__link" href="…">Headline</a>
       <button class="toast__close btn btn-quaternary-dark btn--icon-only" type="button" aria-label="Dismiss">
         <span class="icon icon--xmark-light" aria-hidden="true"></span>

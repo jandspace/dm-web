@@ -267,7 +267,7 @@
           const label = b.label
             ? `<span class="badge__label">${b.live ? LIVE_DOT : ''}${b.label}</span>`
             : '';
-          return `<span class="badge badge--${size}${tone} article-headline__badge">${lozenge}${label}</span>`;
+          return `<span class="badge badge--${size}${tone} article-headline__badge" data-theme="light">${lozenge}${label}</span>`;
         };
 
         const setBadge = (kind) => {
@@ -313,7 +313,7 @@
         const ANNOUNCE = {
           scheduled: ['', 'Join Columnist in the comments', 'From 2.30pm'],
           live: [
-            '<span class="badge badge--xs badge--highlight columnist-announcement__badge"><span class="badge__label">' +
+            '<span class="badge badge--xs badge--highlight columnist-announcement__badge" data-theme="light"><span class="badge__label">' +
               LIVE_DOT +
               'Live</span></span>',
             'Columnist is in the comments',

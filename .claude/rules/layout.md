@@ -43,6 +43,7 @@ Column grid: 12 columns from LG, 6 below, no gutters. Class names match Figma pa
 | `.layout-full` | Fullwidth | One section: a module, a split or a row, optional section header on top |
 | `.layout-split` | — | Alpha 2/3 + Beta 1/3 from LG. Stacked below LG (Beta under Alpha) |
 | `.layout-split--joined` | — | One channel block: no keyline between Alpha and Beta side by side. Stacked, Alpha keeps its bottom keyline |
+| `.layout-split--center` | — | Alpha alone, centred (2/3 width) from LG, no Beta (columnist article) |
 | `.layout-alpha` / `.layout-beta` | Alpha / Beta | Main column / right rail (332 at LG, fits an MPU). Beta has no padding |
 | `.layout-row` > `.layout-col` | Row / Col 1-n | Equal columns from MD (2 → 1/2, 3 → 1/3, 4 → 1/4). Stacked below MD. Cards stack inside each column. Replaces the old nested `column-splitter` |
 | `.layout-inset` | inner container | Wraps a box with its own background (e.g. tinted box in Beta): one content block with 16px inset and a keyline |

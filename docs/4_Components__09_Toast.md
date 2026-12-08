@@ -46,7 +46,7 @@ Figma: Web UI Kit › Toast (`3265:1886`) — Breakpoint SM-XS / MD, Context Suc
 | **Stack** | The newest is in front. Each older toast sits **16px further back** (below at the top, above at the bottom) and **5% smaller**, cut to the front toast's height; **3** show. Hover or focus spreads them into a list, 8px apart |
 | **Enter / leave** | Slides 16px in from the edge and fades (300ms); leaves the same way (200ms). Reduced motion: no slide or fade |
 
-The Toast script (`scripts/modules/toast.js` — `Toast.show({ context, title, description, actions })`) sets `--toast-index`, `--toast-offset` (the spread-out position) on each toast and `--toast-front-height`, `--toast-stack-height` on the region, and shows / hides the popover.
+The Toast script (`scripts/modules/toast.js` — `Toast.show({ context, icon, title, description, actions })`; `icon` swaps the context's own icon for another, e.g. `equalizer` to show the reader the icon to look for) sets `--toast-index`, `--toast-offset` (the spread-out position) on each toast and `--toast-front-height`, `--toast-stack-height` on the region, and shows / hides the popover.
 
 ### Toast or Tooltip?
 

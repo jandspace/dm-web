@@ -1,0 +1,63 @@
+// ── Article Page Listener ─────────────────────────────────────────────────────
+// "Listen to article": the article read aloud (AI voice). Optional: an editor
+// can turn it off, and then the CTA has no Listen button and the page no player.
+//
+//   div.article-page-listener[hidden]          under the CTA, hidden until Listen
+//     button.article-page-listener__play       > span.icon.icon--16.icon--media-play
+//     input.video-player__range.article-page-listener__progress   Video Player range
+//     span.text-xxsm.article-page-listener__time   elapsed, 00:00
+//
+// Behaviour (scripts/modules/article-page-listener.js):
+//   Listen (CTA)    shows the player, loads, then reads; again: stops and hides
+//   Pause / play    pauses and resumes; the player stays
+//   data-state      loading → playing ⇄ paused; CSS swaps the play icon for
+//                   the loading ring (loading) and pause (playing)
+//
+// Reference: Figma Web UI Kit › Article Header › Article Listener (9964:138398)
+
+@use '../components/loading';
+
+.article-page-listener {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12);
+  border-radius: var(--border-radius-4);
+  box-shadow: inset 0 0 0 1px var(--color-border-translucent-dark-pale); // Figma stroke outside the layout: 48 tall
+  background-color: var(--color-background-neutral-lighter);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.article-page-listener__play {
+  --icon-color: var(--color-icon-neutral-darker);
+
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.article-page-listener[data-state='loading'] .article-page-listener__play .icon {
+  --icon-file: url('../../assets/icons/ico-loading.svg');
+  @include loading.ring;
+}
+
+.article-page-listener[data-state='playing'] .article-page-listener__play .icon {
+  --icon-file: url('../../assets/icons/ico-media-pause.svg');
+}
+
+.article-page-listener__progress {
+  flex: 1;
+}
+
+.article-page-listener__time {
+  padding: 0 var(--spacing-8);
+  color: var(--color-text-neutral-grey-dark);
+}
