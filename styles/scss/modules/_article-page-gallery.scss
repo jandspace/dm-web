@@ -197,7 +197,7 @@ img.article-page-gallery__media {
   }
 }
 
-.article-page-gallery__more .article-card,
+.article-page-gallery__more > .article-card,
 .article-page-gallery__next {
   border-radius: var(--border-radius-8);
   background-color: var(--color-background-shade-pale);
@@ -212,8 +212,10 @@ img.article-page-gallery__media {
     grid-row: 2;
   }
 
+  // on the Next gallery surface already: a second translucent layer (or the
+  // card's own fill) would set it apart from the header
   .article-card {
-    border-radius: 0;
+    background: none;
   }
 }
 

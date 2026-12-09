@@ -8124,7 +8124,7 @@ img.article-page-gallery__media {
   }
 }
 
-.article-page-gallery__more .article-card,
+.article-page-gallery__more > .article-card,
 .article-page-gallery__next {
   border-radius: var(--border-radius-8);
   background-color: var(--color-background-shade-pale);
@@ -8140,7 +8140,7 @@ img.article-page-gallery__media {
   }
 }
 .article-page-gallery__next .article-card {
-  border-radius: 0;
+  background: none;
 }
 
 .article-page-gallery__preview {
