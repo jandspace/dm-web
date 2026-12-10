@@ -1,0 +1,113 @@
+// ── Article Page Read More ────────────────────────────────────────────────────
+// Body inserts that point to other articles.
+//
+//   Read more                                    one Article Card MD on a tinted box
+//     aside.article-page-read-more[--landscape]
+//       h2.h4                                    "Read more" (Bold)
+//       article.article-card.article-card--md    the card, transparent, no keyline
+//   Single (Vertical): media on top — any width, and the Two Columns insert.
+//   Double (Landscape, --landscape): MD+ media 228 left of the text; SM-XS as Single.
+//
+//   Read more Headline Only                      a list of headlines, keyline above and below
+//     section.article-page-related
+//       h2.h4                                    "Read more" (Bold)
+//       ul > li > span.icon.icon--arrow-right-light + a.h5   badge allowed in the link
+//
+// Box: background/home-blue/subtlest, radius 8. In a Factbox it turns to the
+// Factbox accent (see _article-page-factbox.scss).
+//
+// Reference: Figma Web UI Kit › Article page - Read more (1096:41286),
+// Read more Headline Only (9937:68696)
+
+@use '../foundation/breakpoints' as bp;
+@use '../components/divider';
+
+.article-page-read-more {
+  overflow: hidden;
+  border-radius: var(--border-radius-8);
+  background-color: var(--color-background-home-blue-subtlest);
+  color: var(--color-text-neutral-darker); // resolved here, so data-theme="dark" flips it
+
+  h2 {
+    margin: 0;
+    padding: var(--spacing-16) var(--spacing-16) 0;
+    font-weight: var(--typography-font-weight-bold);
+  }
+
+  .article-card {
+    background-color: transparent;
+  }
+}
+
+.article-page-read-more--landscape .article-card {
+  @include bp.respond-to(md) {
+    flex-direction: row;
+
+    .article-card__media {
+      width: 228px;
+    }
+
+    .article-card__body {
+      flex: 1 1 0;
+    }
+  }
+}
+
+// ── Headline Only ──
+.article-page-related {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  padding-block: var(--spacing-16);
+
+  &::before,
+  &::after {
+    @include divider.divider(horizontal, false);
+  }
+
+  &::before {
+    top: 0;
+    bottom: auto;
+  }
+
+  h2,
+  ul {
+    margin: 0;
+  }
+
+  h2 {
+    font-weight: var(--typography-font-weight-bold);
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-16);
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    gap: var(--spacing-4);
+  }
+
+  // 12px arrow in an 18px column, centred on the first line
+  .icon {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    margin: var(--spacing-4) 3px 0;
+  }
+
+  // li > a: wins over the body's paragraph-link style
+  li > a {
+    color: var(--color-text-neutral-darker);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-text-interaction-primary-default);
+    }
+  }
+}

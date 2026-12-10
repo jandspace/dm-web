@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Article Page Body — Anatomy</title>
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../tokens/dm_tokens.css" />
+    <link rel="stylesheet" href="../../tokens/dm_typography_web_tokens.css" />
+    <link rel="stylesheet" href="../../styles/css/main.css" />
+    <script src="../../scripts/scaffolding/demo-nav.js" defer></script>
+    <script src="../../scripts/scaffolding/demo-drag-swipe.js" defer></script>
+    <script src="../../scripts/modules/carousel.js" defer></script>
+    <script src="../../scripts/modules/article-card-media.js" defer></script>
+    <script src="../../scripts/modules/article-page-gallery.js" defer></script>
+    <script src="../../scripts/modules/article-page-footer.js" defer></script>
+    <script src="../../scripts/modules/article-page-factbox.js" defer></script>
+  </head>
+  <body class="demo-page-body demo-anatomy-page demo-article-page-body-anatomy">
+    <h1 class="demo-page-h1">Article Page Body — Anatomy</h1>
+    <p class="demo-page-intro">
+      Every block of the <a href="index.html">Article Page Body</a> on its own, with its class, at Alpha's width (LG).
+      Blocks are shown inside <code>div.article-page-body</code> (its 16px inset); the footer and comment on their own.
+      For SM-XS and MD, use the viewport preview on the main page.
+      Rules: <code>docs/5_Modules__14_Article-Page-Body.md</code>.
+    </p>
+
+    <section class="demo-anatomy">
+      <h2 class="demo-section-title">Paragraph</h2>
+      <p class="demo-anatomy__note">Text 1.5 line height, <code>text/neutral/darker</code>. Default (Text MD 16) needs no class; the editor picks Large (Text LG 18) or Small (Text SM 14) where a passage needs it, Disclaimer (Text XXSM 12 italic) for commercial notes. Links Semibold, primary blue, underlined.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Default</span><code class="demo-anatomy__class">p</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <p class="text-lg">Article page paragraph in Text-lg 18px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Large</span><code class="demo-anatomy__class">p.text-lg</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <p class="text-sm">Article page small paragraph in Text-sm 14px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Small</span><code class="demo-anatomy__class">p.text-sm</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <p class="text-xxsm article-page-body__disclaimer">SHOPPING – Contains affiliated content. Products featured in this Shopping Finder article are selected by our shopping writers. If you make a purchase using links on this page, <a href="#link">Dailymail.co.uk</a> will earn an affiliate commission. <a href="#link">Click Here</a> for more information.</p>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Disclaimer</span><code class="demo-anatomy__class">p.text-xxsm.article-page-body__disclaimer</code></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="demo-anatomy">
+      <h2 class="demo-section-title">Heading</h2>
+      <p class="demo-anatomy__note">H2–H5 utility classes (Semibold, 1.2). 16 more space above than between paragraphs.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <h2 class="h2">Heading 2 in article page, Lorem ipsum dolor sit amet, consectetur adipiscing elit</h2>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Heading 2</span><code class="demo-anatomy__class">h2.h2</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <h3 class="h3">Heading 3 in article page, Lorem ipsum dolor sit amet, consectetur adipiscing elit</h3>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Heading 3</span><code class="demo-anatomy__class">h3.h3</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <h4 class="h4">Heading 4 in article page, Lorem ipsum dolor sit amet, consectetur adipiscing elit</h4>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Heading 4</span><code class="demo-anatomy__class">h4.h4</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <h5 class="h5">Heading 5 in article page, Lorem ipsum dolor sit amet, consectetur adipiscing elit</h5>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Heading 5</span><code class="demo-anatomy__class">h5.h5</code></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="demo-anatomy">
+      <h2 class="demo-section-title">Bullets</h2>
+      <p class="demo-anatomy__note">Text md, <code>text/neutral/dark</code>; 8px dot <code>icon/neutral/grey-dark</code>, 12 between items. Not the header bullets: those are Semibold and open with a keyline.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <ul class="article-page-body__bullets">
+                <li>List item 1, lorem ipsum dolor sit amet consectetur adipiscing elit</li>
+                <li>List item 2, lorem ipsum dolor sit amet - <a href="#link">Hyperlink</a></li>
+                <li>List item 3, lorem ipsum dolor sit amet consectetur</li>
+                <li>List item 4, lorem ipsum dolor sit amet consectetur adipiscing</li>
+              </ul>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Bullets</span><code class="demo-anatomy__class">ul.article-page-body__bullets</code></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="demo-anatomy">
+      <h2 class="demo-section-title">Quote</h2>
+      <p class="demo-anatomy__note">Lora text md on <code>background/news-cyan/subtlest</code>, radius 8; quote mark <code>icon/news-cyan/base</code> 24. 8 more space above.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <blockquote class="article-page-body__quote">
+                <span class="icon icon--arrow-quote-left" aria-hidden="true"></span>
+                <p>Author's quote here, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet.</p>
+              </blockquote>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Quote</span><code class="demo-anatomy__class">blockquote.article-page-body__quote</code></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="demo-anatomy">
+      <h2 class="demo-section-title">Image</h2>
+      <p class="demo-anatomy__note">Each photo is a button that opens the Article Page Gallery at that photo (<code>button[data-gallery][data-gallery-index]</code>). One photo keeps its own ratio; two or three share a row 448 tall (SM-XS 276), 8 apart, cropped to fill. Gallery count: an indicator only, drawn as Button Tertiary Light rect (<code>span</code>, not a button). Caption Label SM Semibold with a keyline under it. SM-XS: photos full bleed, caption inset. 16 more space above.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <figure class="article-page-body__image">
+                <div class="article-page-body__photos">
+                  <button type="button" data-gallery="article-gallery" data-gallery-index="0" aria-label="Open gallery at image 1 of 7"><img src="../../assets/images/article-card-carousel-01.jpg" alt="" width="1024" height="768" /></button>
+                  <span class="btn btn-tertiary-light btn--rect" aria-hidden="true"><span class="icon icon--photos-three"></span>7</span>
+                </div>
+                <figcaption class="label-sm">Article image caption, Subhead Semibold - Lorem ipsum dolor sit amet consectetur adipiscing elit - Nam prepous vestibulum quam</figcaption>
+              </figure>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Single</span><code class="demo-anatomy__class">figure.article-page-body__image</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <figure class="article-page-body__image">
+                <div class="article-page-body__photos">
+                  <button type="button" data-gallery="article-gallery" data-gallery-index="3" aria-label="Open gallery at image 4 of 7"><img src="../../assets/images/article-card-carousel-02.jpg" alt="" width="1024" height="768" /></button>
+                  <button type="button" data-gallery="article-gallery" data-gallery-index="5" aria-label="Open gallery at image 6 of 7"><img src="../../assets/images/article-card-carousel-03.jpg" alt="" width="1024" height="768" /></button>
+                  <span class="btn btn-tertiary-light btn--rect" aria-hidden="true"><span class="icon icon--photos-three"></span>7</span>
+                </div>
+                <figcaption class="label-sm">Article image caption, Subhead Semibold - Lorem ipsum dolor sit amet consectetur adipiscing elit - Nam prepous vestibulum quam</figcaption>
+              </figure>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Double</span><code class="demo-anatomy__class">.article-page-body__photos — 2 photos</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <figure class="article-page-body__image">
+                <div class="article-page-body__photos">
+                  <button type="button" data-gallery="article-gallery" data-gallery-index="5" aria-label="Open gallery at image 6 of 7"><img src="../../assets/images/article-card-carousel-03.jpg" alt="" width="1024" height="768" /></button>
+                  <button type="button" data-gallery="article-gallery" data-gallery-index="6" aria-label="Open gallery at image 7 of 7"><img src="../../assets/images/article-card-carousel-04.jpg" alt="" width="1024" height="768" /></button>
+                  <button type="button" data-gallery="article-gallery" data-gallery-index="0" aria-label="Open gallery at image 1 of 7"><img src="../../assets/images/article-card-carousel-01.jpg" alt="" width="1024" height="768" /></button>
+                  <span class="btn btn-tertiary-light btn--rect" aria-hidden="true"><span class="icon icon--photos-three"></span>7</span>
+                </div>
+                <figcaption class="label-sm">Article image caption, Subhead Semibold - Lorem ipsum dolor sit amet consectetur adipiscing elit - Nam prepous vestibulum quam</figcaption>
+              </figure>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Triple</span><code class="demo-anatomy__class">.article-page-body__photos — 3 photos</code></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="demo-anatomy">
+      <h2 class="demo-section-title">Read more</h2>
+      <p class="demo-anatomy__note">One Article Card MD on <code>background/home-blue/subtlest</code>, radius 8, title H4 Bold. Single (Vertical): media on top, also the Two Columns insert. Double (Landscape, <code>--landscape</code>): MD+ media 228 left; SM-XS as Single. 16 more space above, like every insert.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--single">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <aside class="article-page-read-more">
+                <h2 class="h4">Read more</h2>
+                <article class="article-card article-card--md">
+                  <div class="article-card__media">
+                    <img src="../../assets/images/article-card-placeholder.jpg" alt="" />
+                    <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
+                  </div>
+                  <div class="article-card__body">
+                    <h3 class="h5 article-headline"><a class="article-card__link" href="#article">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                    <div class="article-card__metadata article-card-metadata"><a class="article-card-metadata__channel" href="#channel"><span class="article-card-metadata__channel-text">Channel</span></a><a class="article-card-metadata__comments" href="#comments" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a></div>
+                  </div>
+                </article>
+              </aside>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Single</span><code class="demo-anatomy__class">aside.article-page-read-more</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <aside class="article-page-read-more article-page-read-more--landscape">
+                <h2 class="h4">Read more</h2>
+                <article class="article-card article-card--md">
+                  <div class="article-card__media">
+                    <img src="../../assets/images/article-card-placeholder.jpg" alt="" />
+                    <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
+                  </div>
+                  <div class="article-card__body">
+                    <h3 class="h5 article-headline"><a class="article-card__link" href="#article">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                    <div class="article-card__metadata article-card-metadata"><a class="article-card-metadata__channel" href="#channel"><span class="article-card-metadata__channel-text">Channel</span></a><a class="article-card-metadata__comments" href="#comments" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a></div>
+                  </div>
+                </article>
+              </aside>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Double</span><code class="demo-anatomy__class">.article-page-read-more--landscape</code></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="demo-anatomy">
+      <h2 class="demo-section-title">Read more Headline Only</h2>
+      <p class="demo-anatomy__note">Headlines only (H5 Semibold, M+ badge allowed), each after a 12px arrow; keyline above and below.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <section class="article-page-related">
+                <h2 class="h4">Read more</h2>
+                <ul>
+                  <li><span class="icon icon--arrow-right-light" aria-hidden="true"></span><a class="h5" href="#article"><span class="badge badge--sm article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /></span> Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></li>
+                  <li><span class="icon icon--arrow-right-light" aria-hidden="true"></span><a class="h5" href="#article">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></li>
+                  <li><span class="icon icon--arrow-right-light" aria-hidden="true"></span><a class="h5" href="#article">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></li>
+                  <li><span class="icon icon--arrow-right-light" aria-hidden="true"></span><a class="h5" href="#article">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></li>
+                </ul>
+              </section>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Headline Only</span><code class="demo-anatomy__class">section.article-page-related</code></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="demo-anatomy">
+      <h2 class="demo-section-title">Newsletter Signup</h2>
+      <p class="demo-anatomy__note">Channel banner, title H4 Bold, pitch Label SM, Input Group SM (Button Primary), legal line Label XXSM italic. Box in the channel colour (<code>background/health-turquoise/subtlest</code>), square corners as in Figma. Double: MD+ banner 224 wide on the left.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--single">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <aside class="article-page-newsletter">
+                <img src="../../assets/images/newsletter-branding-wide.jpg" alt="Sign up for Daily Mail" />
+                <div class="article-page-newsletter__body">
+                  <h2 class="h4">Sign up for Channel newsletter</h2>
+                  <p>Transform your health every Tuesday with expert guides, real-life stories and advice from top doctors</p>
+                  <form class="input input-group input--sm" onsubmit="return false">
+                    <input class="input__control" type="email" placeholder="Email address" aria-label="Email address" />
+                    <button type="submit" class="btn btn-brand btn--sm">Sign up</button>
+                  </form>
+                  <p class="article-page-newsletter__legal">By signing up, you will receive our newsletter as well as marketing emails with news, offers and updates from the Daily Mail. You can unsubscribe at any time. For more information, see our <a href="#privacy">Privacy Policy</a>.</p>
+                </div>
+              </aside>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Single</span><code class="demo-anatomy__class">aside.article-page-newsletter</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <aside class="article-page-newsletter article-page-newsletter--landscape">
+                <picture>
+                  <source media="(min-width: 768px)" srcset="../../assets/images/newsletter-branding-square.jpg" />
+                  <img src="../../assets/images/newsletter-branding-wide.jpg" alt="Sign up for Daily Mail" />
+                </picture>
+                <div class="article-page-newsletter__body">
+                  <h2 class="h4">Sign up for Channel newsletter</h2>
+                  <p>Transform your health every Tuesday with expert guides, real-life stories and advice from top doctors</p>
+                  <form class="input input-group input--sm" onsubmit="return false">
+                    <input class="input__control" type="email" placeholder="Email address" aria-label="Email address" />
+                    <button type="submit" class="btn btn-brand btn--sm">Sign up</button>
+                  </form>
+                  <p class="article-page-newsletter__legal">By signing up, you will receive our newsletter as well as marketing emails with news, offers and updates from the Daily Mail. You can unsubscribe at any time. For more information, see our <a href="#privacy">Privacy Policy</a>.</p>
+                </div>
+              </aside>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Double</span><code class="demo-anatomy__class">.article-page-newsletter--landscape</code></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="demo-anatomy">
+      <h2 class="demo-section-title">Factbox</h2>
+      <p class="demo-anatomy__note">A boxed side story made of the body blocks (<code>div.article-page-body</code> inside), then Share. <code>background/lifestyle-azure/subtlest</code>, radius 8; a Read more inside turns to <code>lifestyle-azure/base</code> with light text. SM-XS: cut at 460 with a Read more trigger over a fade until opened (switch the viewport to SM-XS on the main page). Double: the same box across Alpha, its Read more Double.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--single">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <aside class="article-page-factbox">
+                <div class="article-page-body">
+                  <h2 class="h4">Factbox heading in article page, Lorem ipsum dolor sit amet, consectetur</h2>
+                  <figure class="article-page-body__image">
+                    <div class="article-page-body__photos">
+                      <button type="button" data-gallery="article-gallery" data-gallery-index="5" aria-label="Open gallery at image 6 of 7"><img src="../../assets/images/article-card-carousel-03.jpg" alt="" width="1024" height="768" /></button>
+                    </div>
+                    <figcaption class="label-sm">Article image caption, Subhead Semibold - Lorem ipsum dolor sit amet consectetur adipiscing elit - Nam prepous vestibulum quam</figcaption>
+                  </figure>
+                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
+                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
+                  <aside class="article-page-read-more">
+                    <h2 class="h4">Read more</h2>
+                    <article class="article-card article-card--md">
+                      <div class="article-card__media">
+                        <img src="../../assets/images/article-card-placeholder.jpg" alt="" />
+                        <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
+                      </div>
+                      <div class="article-card__body">
+                        <h3 class="h5 article-headline"><a class="article-card__link" href="#article">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                        <div class="article-card__metadata article-card-metadata"><a class="article-card-metadata__channel" href="#channel"><span class="article-card-metadata__channel-text">Channel</span></a><a class="article-card-metadata__comments" href="#comments" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a></div>
+                      </div>
+                    </article>
+                  </aside>
+                </div>
+                <div class="article-page-factbox__actions">
+                  <button type="button" class="btn btn-neutral-inverse btn--sm"><span class="icon icon--sharing-general" aria-hidden="true"></span>Share</button>
+                </div>
+                <button type="button" class="article-page-factbox__more" aria-expanded="false"><span class="btn btn-neutral-inverse btn--sm">Read more<span class="icon icon--chevron-down" aria-hidden="true"></span></span></button>
+              </aside>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Single</span><code class="demo-anatomy__class">aside.article-page-factbox</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <aside class="article-page-factbox">
+                <div class="article-page-body">
+                  <h2 class="h4">Factbox heading in article page, Lorem ipsum dolor sit amet, consectetur</h2>
+                  <figure class="article-page-body__image">
+                    <div class="article-page-body__photos">
+                      <button type="button" data-gallery="article-gallery" data-gallery-index="5" aria-label="Open gallery at image 6 of 7"><img src="../../assets/images/article-card-carousel-03.jpg" alt="" width="1024" height="768" /></button>
+                    </div>
+                    <figcaption class="label-sm">Article image caption, Subhead Semibold - Lorem ipsum dolor sit amet consectetur adipiscing elit - Nam prepous vestibulum quam</figcaption>
+                  </figure>
+                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
+                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
+                  <aside class="article-page-read-more article-page-read-more--landscape">
+                    <h2 class="h4">Read more</h2>
+                    <article class="article-card article-card--md">
+                      <div class="article-card__media">
+                        <img src="../../assets/images/article-card-placeholder.jpg" alt="" />
+                        <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
+                      </div>
+                      <div class="article-card__body">
+                        <h3 class="h5 article-headline"><a class="article-card__link" href="#article">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                        <div class="article-card__metadata article-card-metadata"><a class="article-card-metadata__channel" href="#channel"><span class="article-card-metadata__channel-text">Channel</span></a><a class="article-card-metadata__comments" href="#comments" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a></div>
+                      </div>
+                    </article>
+                  </aside>
+                </div>
+                <div class="article-page-factbox__actions">
+                  <button type="button" class="btn btn-neutral-inverse btn--sm"><span class="icon icon--sharing-general" aria-hidden="true"></span>Share</button>
+                </div>
+                <button type="button" class="article-page-factbox__more" aria-expanded="false"><span class="btn btn-neutral-inverse btn--sm">Read more<span class="icon icon--chevron-down" aria-hidden="true"></span></span></button>
+              </aside>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Double</span><code class="demo-anatomy__class">aside.article-page-factbox — Alpha width</code></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="demo-anatomy">
+      <h2 class="demo-section-title">Author Preview</h2>
+      <p class="demo-anatomy__note">Meet the author (H5 Bold, to the author page), Quote Headline in Lora H4 with Columnist Profile Photo lg, preview Label XSM, newsletter line and Button Primary Neutral SM (tentative). <code>background/money-purple/subtlest</code>, radius 8.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--single">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <aside class="article-page-author">
+                <h2 class="h5 article-page-author__title"><a href="#author"><span class="icon icon--ch-columnist" aria-hidden="true"></span>Meet the author<span class="icon icon--arrow-right-light" aria-hidden="true"></span></a></h2>
+                <h3 class="h4 serif article-headline">
+                  <span>Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</span>
+                  <a class="columnist-photo columnist-photo--lg" href="#author" tabindex="-1" aria-hidden="true"><img class="columnist-photo__img" src="../../assets/images/columnist-placeholder.png" alt="" /></a>
+                </h3>
+                <p class="article-page-author__preview">Preview Text, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque quis massa sit amet ex con sectetur fermentum. Duis pharetra suscipit enim, vitae commodo enim aliquam et. Mauris sit amet lectus nisi. In id diam in odio luctus imperdiet et non nunc.</p>
+                <p class="label-sm article-page-author__cta">Sign up to the Vertical newsletter to lorem ipsum dolor sit amet</p>
+                <a class="btn btn-neutral btn--sm" href="#newsletter">Sign up now</a>
+              </aside>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Single</span><code class="demo-anatomy__class">aside.article-page-author</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <aside class="article-page-author article-page-author--landscape">
+                <h2 class="h5 article-page-author__title"><a href="#author"><span class="icon icon--ch-columnist" aria-hidden="true"></span>Meet the author<span class="icon icon--arrow-right-light" aria-hidden="true"></span></a></h2>
+                <h3 class="h4 serif article-headline">
+                  <span>Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</span>
+                  <a class="columnist-photo columnist-photo--lg" href="#author" tabindex="-1" aria-hidden="true"><img class="columnist-photo__img" src="../../assets/images/columnist-placeholder.png" alt="" /></a>
+                </h3>
+                <p class="article-page-author__preview">Preview Text, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque quis massa sit amet ex con sectetur fermentum. Duis pharetra suscipit enim, vitae commodo enim aliquam et. Mauris sit amet lectus nisi. In id diam in odio luctus imperdiet et non nunc.</p>
+                <p class="label-sm article-page-author__cta">Sign up to the Vertical newsletter to lorem ipsum dolor sit amet</p>
+                <a class="btn btn-neutral btn--sm" href="#newsletter">Sign up now</a>
+              </aside>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Double</span><code class="demo-anatomy__class">.article-page-author--landscape</code></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="demo-anatomy">
+      <h2 class="demo-section-title">Shopping Card</h2>
+      <p class="demo-anatomy__note">An Article Card: product image, H5 headline (links the whole card), text Label XSM, price row. Now price H3 Semibold; after it the editor types what they need (RRP struck through, "Save £10.00"…). Shop now: Button Primary SM with the bag icon. Double: MD+ square image left.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--single">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <article class="article-card article-page-shopping">
+                <div class="article-card__media"><img src="../../assets/images/shopping-card-portrait.jpg" alt="" width="810" height="1163" /></div>
+                <div class="article-card__body">
+                  <h3 class="h5 article-headline"><a class="article-card__link" href="#product">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                  <p class="article-page-shopping__text">A second international politician has been notified that President Donald Trump's administration revoked her and her husband's tourist visas. Marina del Pilar Avila, the governor of Mexico's Baja California state, announced on Sunday that she and her husband, Carlos Torres, had been informed of the United States' consular measure.</p>
+                  <div class="article-card__metadata article-page-shopping__buy">
+                    <p class="article-page-shopping__price"><span class="h3">£19.99</span> <s>£29.99</s></p>
+                    <a class="btn btn-brand btn--sm" href="#shop"><span class="icon icon--Shopping-bag-outline" aria-hidden="true"></span>Shop now</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Single</span><code class="demo-anatomy__class">article.article-card.article-page-shopping</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <article class="article-card article-page-shopping article-page-shopping--landscape">
+                <div class="article-card__media"><img src="../../assets/images/shopping-card-product.jpg" alt="" width="400" height="600" /></div>
+                <div class="article-card__body">
+                  <h3 class="h5 article-headline"><a class="article-card__link" href="#product">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                  <p class="article-page-shopping__text">A second international politician has been notified that President Donald Trump's administration revoked her and her husband's tourist visas. Marina del Pilar Avila, the governor of Mexico's Baja California state, announced on Sunday that she and her husband, Carlos Torres, had been informed of the United States' consular measure.</p>
+                  <div class="article-card__metadata article-page-shopping__buy">
+                    <p class="article-page-shopping__price"><span class="h3">£19.99</span> Save £10.00</p>
+                    <a class="btn btn-brand btn--sm" href="#shop"><span class="icon icon--Shopping-bag-outline" aria-hidden="true"></span>Shop now</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Double</span><code class="demo-anatomy__class">.article-page-shopping--landscape</code></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="demo-anatomy">
+      <h2 class="demo-section-title">Two Columns</h2>
+      <p class="demo-anatomy__note">Paragraphs left, one Single insert right (MD+, 32 apart). SM-XS: the insert under the text.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <div class="article-page-body__columns">
+                <div>
+                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
+                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl.</p>
+                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet.</p>
+                </div>
+                <aside class="article-page-read-more">
+                  <h2 class="h4">Read more</h2>
+                  <article class="article-card article-card--md">
+                    <div class="article-card__media">
+                      <img src="../../assets/images/article-card-placeholder.jpg" alt="" />
+                      <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
+                    </div>
+                    <div class="article-card__body">
+                      <h3 class="h5 article-headline"><a class="article-card__link" href="#article">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                      <div class="article-card__metadata article-card-metadata"><a class="article-card-metadata__channel" href="#channel"><span class="article-card-metadata__channel-text">Channel</span></a><a class="article-card-metadata__comments" href="#comments" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a></div>
+                    </div>
+                  </article>
+                </aside>
+              </div>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Two Columns</span><code class="demo-anatomy__class">div.article-page-body__columns</code></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="demo-anatomy">
+      <h2 class="demo-section-title">Connatix player</h2>
+      <p class="demo-anatomy__note">The video partner's player, 1200:676, on <code>background/neutral/lighter</code> until it loads.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <video class="article-page-body__video" src="../../assets/images/connatix-player.mp4" autoplay muted loop playsinline aria-label="Video"></video>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Connatix player</span><code class="demo-anatomy__class">video.article-page-body__video</code></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="demo-anatomy">
+      <h2 class="demo-section-title">Article Ad - MPU</h2>
+      <p class="demo-anatomy__note">SM-XS only: Advertisement MPU (300×250) in a full-bleed <code>background/neutral/lighter</code> band. Hidden from MD, where the MPU sits in Beta; shown here at SM-XS width.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <aside class="ad-slot ad-slot--mpu article-page-body__ad" aria-label="Advertisement"><img src="../../assets/images/ad-placeholder-300x250.jpg" alt="" /></aside>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">MPU</span><code class="demo-anatomy__class">aside.ad-slot.ad-slot--mpu.article-page-body__ad</code></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="demo-anatomy">
+      <h2 class="demo-section-title">Footer</h2>
+      <p class="demo-anatomy__note">Topics (Button Tertiary Brand SM), Article Page CTA (SM-XS Button SM with labels, MD+ Button MD) and one reader comment. Topics and the comment are left out when absent. Best rated and Most replied take turns every 3 seconds (fade), paused on hover or focus.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <footer class="article-page-footer">
+              <section class="article-page-footer__topics" aria-labelledby="topics-a1">
+                <h2 class="h5" id="topics-a1">More about:</h2>
+                <ul>
+                  <li><a class="btn btn-tertiary-brand btn--sm" href="#topic">Topic One</a></li>
+                  <li><a class="btn btn-tertiary-brand btn--sm" href="#topic">Topic Two</a></li>
+                  <li><a class="btn btn-tertiary-brand btn--sm" href="#topic">Topic Three</a></li>
+                  <li><a class="btn btn-tertiary-brand btn--sm" href="#topic">Topic Four</a></li>
+                  <li><a class="btn btn-tertiary-brand btn--sm" href="#topic">Topic Five</a></li>
+                </ul>
+              </section>
+              <div class="article-page-cta">
+                <button type="button" class="btn btn-secondary-neutral btn--sm"><span class="icon icon--sharing-general" aria-hidden="true"></span>Share</button>
+                <a class="btn btn-secondary-neutral btn--sm" href="#source"><img src="../../assets/images/google-g.svg" width="16" height="16" alt="" /><span class="article-page-cta__short">Add us</span><span class="article-page-cta__long">Add us as a preferred source</span></a>
+                <a class="btn btn-brand btn--sm article-page-cta__comments" href="#comments"><span class="icon icon--speechbubble-ellipsis-outline" aria-hidden="true"></span>1.9k comments</a>
+              </div>
+              <div class="article-page-footer__comments">
+                <a class="article-page-footer__comment" href="#comments">
+                  <p class="label-sm article-page-footer__badge"><span class="icon icon--arrow-up" aria-hidden="true"></span>Best rated <span>5.8k liked</span></p>
+                  <span class="article-page-footer__avatar" aria-hidden="true">U</span>
+                  <p class="label-xsm"><b>User_name</b>, Location</p>
+                  <p class="text-sm">Lorem ipsum dolor sit amet. Consectetur adipiscing elit. Quisque ut rutrum velit, quis fermentum elit. Vivamus mi purus, posuere in nunc vel, porta dignissim enim.</p>
+                </a>
+                <a class="article-page-footer__comment article-page-footer__comment--replied" href="#comments" inert>
+                  <p class="label-sm article-page-footer__badge"><span class="icon icon--arrow-turn-up-left" aria-hidden="true"></span>Most replied <span>78 replied</span></p>
+                  <span class="article-page-footer__avatar" aria-hidden="true">UN</span>
+                  <p class="label-xsm"><b>User Name</b>, Location</p>
+                  <p class="text-sm">Vivamus mi purus, posuere in nunc vel, porta dignissim enim.</p>
+                </a>
+              </div>
+            </footer>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Footer</span><code class="demo-anatomy__class">footer.article-page-footer</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <footer class="article-page-footer">
+              <div class="article-page-cta">
+                <button type="button" class="btn btn-secondary-neutral btn--sm"><span class="icon icon--sharing-general" aria-hidden="true"></span>Share</button>
+                <a class="btn btn-secondary-neutral btn--sm" href="#source"><img src="../../assets/images/google-g.svg" width="16" height="16" alt="" /><span class="article-page-cta__short">Add us</span><span class="article-page-cta__long">Add us as a preferred source</span></a>
+                <a class="btn btn-brand btn--sm article-page-cta__comments" href="#comments"><span class="icon icon--speechbubble-ellipsis-outline" aria-hidden="true"></span>Comment</a>
+              </div>
+            </footer>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Footer — no topics, no comments yet</span><code class="demo-anatomy__class">no __topics · no __comment</code></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="demo-anatomy">
+      <h2 class="demo-section-title">User Comment Rep</h2>
+      <p class="demo-anatomy__note">The comment shown in the footer, a link to it in the comments. In the footer the two take turns every 3 seconds (<code>div.article-page-footer__comments</code>). Best rated (default): <code>semantic-success</code>; Most replied: <code>semantic-info</code>. Speech bubble on <code>background/semantic-info/subtlest</code>, its tail pointing at the comments button; avatar with the reader’s initials. Comment text two lines at SM-XS, one from MD, cut with an ellipsis.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <a class="article-page-footer__comment" href="#comments">
+              <p class="label-sm article-page-footer__badge"><span class="icon icon--arrow-up" aria-hidden="true"></span>Best rated <span>5.8k liked</span></p>
+              <span class="article-page-footer__avatar" aria-hidden="true">U</span>
+              <p class="label-xsm"><b>User_name</b>, Location</p>
+              <p class="text-sm">Lorem ipsum dolor sit amet. Consectetur adipiscing elit. Quisque ut rutrum velit, quis fermentum elit. Vivamus mi purus, posuere in nunc vel, porta dignissim enim.</p>
+            </a>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Best rated</span><code class="demo-anatomy__class">a.article-page-footer__comment</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <a class="article-page-footer__comment article-page-footer__comment--replied" href="#comments">
+              <p class="label-sm article-page-footer__badge"><span class="icon icon--arrow-turn-up-left" aria-hidden="true"></span>Most replied <span>78 replied</span></p>
+              <span class="article-page-footer__avatar" aria-hidden="true">UN</span>
+              <p class="label-xsm"><b>User Name</b>, Location</p>
+              <p class="text-sm">Vivamus mi purus, posuere in nunc vel, porta dignissim enim.</p>
+            </a>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Most replied</span><code class="demo-anatomy__class">.article-page-footer__comment--replied</code></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Article Page Gallery: opened by any image in the body -->
+    <dialog class="article-page-gallery" id="article-gallery" aria-label="Gallery" tabindex="-1" data-theme="light">
+      <p class="article-page-gallery__counter label-md" aria-live="polite">1 of 7</p>
+      <button type="button" class="article-page-gallery__close btn btn-tertiary-light btn--xl btn--icon-only" aria-label="Close gallery"><span class="icon icon--xmark-light" aria-hidden="true"></span></button>
+      <div class="article-page-gallery__carousel carousel carousel--slide">
+        <div class="carousel__track">
+          <figure class="article-page-gallery__slide">
+            <img class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-01.jpg" alt="" width="1024" height="768" />
+            <figcaption class="article-page-gallery__caption text-md">Article page default paragraph in Body 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet.</figcaption>
+          </figure>
+          <figure class="article-page-gallery__slide">
+            <div class="article-page-gallery__media article-card-player" style="--gallery-ratio: 2 / 3" data-theme="light">
+              <video src="../../assets/images/video-sample-vertical.mp4#t=0.1" muted playsinline preload="none"></video>
+              <button type="button" class="article-card-player__surface" aria-label="Play video"></button>
+              <span class="article-card-player__play" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span><span class="video-timer">00:08</span></span>
+              <div class="article-card-player__actions">
+                <button type="button" class="btn btn-tertiary-light btn--icon-only" data-action="expand" aria-label="Full screen"><span class="icon icon--arrows-expand" aria-hidden="true"></span></button>
+                <button type="button" class="btn btn-tertiary-light btn--icon-only" data-action="sound" aria-label="Unmute"><span class="icon icon--speaker-off" aria-hidden="true"></span></button>
+                <button type="button" class="btn btn-tertiary-light btn--icon-only" data-action="share" aria-label="Share"><span class="icon icon--sharing-android" aria-hidden="true"></span></button>
+              </div>
+              <div class="video-progress video-progress--inline">
+                <span class="video-progress__elapsed">00:00</span>
+                <div class="video-progress__track" role="slider" aria-label="Seek" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="video-progress__bar"></div></div>
+                <span class="video-progress__remaining">-00:08</span>
+              </div>
+            </div>
+            <figcaption class="article-page-gallery__caption text-md">A portrait video. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet.</figcaption>
+          </figure>
+          <figure class="article-page-gallery__slide">
+            <img class="article-page-gallery__media" style="--gallery-ratio: 628 / 942" src="../../assets/images/article-card-placeholder-portrait.jpg" alt="" width="628" height="942" />
+            <figcaption class="article-page-gallery__caption text-md">A portrait image. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</figcaption>
+          </figure>
+          <figure class="article-page-gallery__slide">
+            <img class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-02.jpg" alt="" width="1024" height="768" />
+            <figcaption class="article-page-gallery__caption text-md">Article page default paragraph in Body 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. Pellentesque nisi orci, placerat nec varius urna, dictum sapien nec suscipit vestibulum.</figcaption>
+          </figure>
+          <figure class="article-page-gallery__slide">
+            <div class="article-page-gallery__media article-card-player" style="--gallery-ratio: 16 / 9" data-theme="light">
+              <video src="../../assets/images/video-sample.mp4#t=0.1" muted playsinline preload="none"></video>
+              <button type="button" class="article-card-player__surface" aria-label="Play video"></button>
+              <span class="article-card-player__play" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span><span class="video-timer">00:30</span></span>
+              <div class="article-card-player__actions">
+                <button type="button" class="btn btn-tertiary-light btn--icon-only" data-action="expand" aria-label="Full screen"><span class="icon icon--arrows-expand" aria-hidden="true"></span></button>
+                <button type="button" class="btn btn-tertiary-light btn--icon-only" data-action="sound" aria-label="Unmute"><span class="icon icon--speaker-off" aria-hidden="true"></span></button>
+                <button type="button" class="btn btn-tertiary-light btn--icon-only" data-action="share" aria-label="Share"><span class="icon icon--sharing-android" aria-hidden="true"></span></button>
+              </div>
+              <div class="video-progress video-progress--inline">
+                <span class="video-progress__elapsed">00:00</span>
+                <div class="video-progress__track" role="slider" aria-label="Seek" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="video-progress__bar"></div></div>
+                <span class="video-progress__remaining">-00:30</span>
+              </div>
+            </div>
+            <figcaption class="article-page-gallery__caption text-md">A landscape video. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</figcaption>
+          </figure>
+          <figure class="article-page-gallery__slide">
+            <img class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-03.jpg" alt="" width="1024" height="768" />
+            <figcaption class="article-page-gallery__caption text-md">Article page default paragraph in Body 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit.</figcaption>
+          </figure>
+          <figure class="article-page-gallery__slide">
+            <img class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-04.jpg" alt="" width="1024" height="768" />
+            <figcaption class="article-page-gallery__caption text-md">Article page default paragraph in Body 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl.</figcaption>
+          </figure>
+          <section class="article-page-gallery__slide article-page-gallery__end" data-theme="dark" aria-labelledby="article-gallery-more">
+            <header class="section-header">
+              <h2 class="section-header__title" id="article-gallery-more"><span class="icon icon--photos-three section-header__icon" aria-hidden="true"></span>Popular gallery</h2>
+            </header>
+            <div class="article-page-gallery__more">
+              <section class="article-page-gallery__next">
+                <header class="section-header section-header--sm">
+                  <h2 class="section-header__title"><a class="section-header__link" href="#next-gallery"><span class="section-header__text">Next gallery<span class="section-header__arrow btn btn-quaternary-neutral btn--icon-only" aria-hidden="true"><span class="icon icon--arrow-right-light" aria-hidden="true"></span></span></span></a></h2>
+                </header>
+                <article class="article-card article-card--sm-left article-card--no-keyline">
+                  <div class="article-card__media"><img src="../../assets/images/article-card-carousel-05.jpg" alt="" /></div>
+                  <div class="article-card__body">
+                    <h3 class="h6 article-headline"><a class="article-card__link" href="#next-gallery">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                  </div>
+                </article>
+              </section>
+              <article class="article-card article-card--no-keyline">
+                <div class="article-page-gallery__preview">
+                  <img src="../../assets/images/article-card-carousel-03.jpg" alt="" />
+                  <img src="../../assets/images/article-card-carousel-04.jpg" alt="" />
+                  <img src="../../assets/images/article-card-carousel-05.jpg" alt="" />
+                  <span class="btn btn-tertiary-light" data-theme="light"><span class="icon icon--20 icon--photos-three" aria-hidden="true"></span>99</span>
+                </div>
+                <div class="article-card__body">
+                  <h3 class="h5 article-headline"><a class="article-card__link" href="#gallery-1">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                </div>
+              </article>
+              <article class="article-card article-card--no-keyline">
+                <div class="article-page-gallery__preview">
+                  <img src="../../assets/images/article-card-carousel-02.jpg" alt="" />
+                  <img src="../../assets/images/article-card-carousel-01.jpg" alt="" />
+                  <img src="../../assets/images/article-card-carousel-03.jpg" alt="" />
+                  <span class="btn btn-tertiary-light" data-theme="light"><span class="icon icon--20 icon--photos-three" aria-hidden="true"></span>99</span>
+                </div>
+                <div class="article-card__body">
+                  <h3 class="h5 article-headline"><a class="article-card__link" href="#gallery-2">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                </div>
+              </article>
+              <article class="article-card article-card--no-keyline">
+                <div class="article-page-gallery__preview">
+                  <img src="../../assets/images/article-card-placeholder.jpg" alt="" />
+                  <img src="../../assets/images/article-card-carousel-04.jpg" alt="" />
+                  <img src="../../assets/images/article-card-carousel-01.jpg" alt="" />
+                  <span class="btn btn-tertiary-light" data-theme="light"><span class="icon icon--20 icon--photos-three" aria-hidden="true"></span>99</span>
+                </div>
+                <div class="article-card__body">
+                  <h3 class="h5 article-headline"><a class="article-card__link" href="#gallery-3">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+        <div class="carousel__nav carousel__nav--prev"><button type="button" class="btn btn-tertiary-neutral btn--icon-only" aria-label="Previous"><span class="icon icon--arrow-left-light" aria-hidden="true"></span></button></div>
+        <div class="carousel__nav carousel__nav--next"><button type="button" class="btn btn-tertiary-neutral btn--icon-only" aria-label="Next"><span class="icon icon--arrow-right-light" aria-hidden="true"></span></button></div>
+      </div>
+    </dialog>
+  </body>
+</html>

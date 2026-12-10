@@ -1,0 +1,27 @@
+// ── Article Page Body demo (modules/article-page-body/) ──
+// Demo only. The body and footer sit in Alpha on the lightest page surface;
+// the anatomy page shows each block at Alpha's width (LG).
+
+.demo-article-page-body .layout-full,
+.demo-article-page-body-anatomy .demo-anatomy__specimen {
+  background-color: var(--color-background-neutral-lightest);
+}
+
+.demo-article-page-body-anatomy .demo-anatomy__item--wide {
+  max-width: 664px;
+}
+
+// Single (Vertical) inserts at their Figma width: 332 (300 + the body's inset)
+.demo-article-page-body-anatomy .demo-anatomy__item--single {
+  width: 332px;
+}
+
+// The MPU band is SM-XS only (hidden from MD); the anatomy shows it at its
+// Figma width (390) whatever the window width.
+.demo-article-page-body-anatomy .demo-anatomy__item:has(.article-page-body__ad) {
+  max-width: 390px;
+
+  .ad-slot--mpu.article-page-body__ad {
+    display: flex;
+  }
+}

@@ -1,0 +1,84 @@
+// ── Article Page Shopping Card ────────────────────────────────────────────────
+// Body insert: one product, an Article Card with a price row.
+//
+//   article.article-card.article-page-shopping[--landscape]
+//     div.article-card__media > img                 the product, its own ratio
+//     div.article-card__body
+//       h3.h5.article-headline > a.article-card__link   whole card links to the product page
+//       p.article-page-shopping__text               Label XSM Regular, every breakpoint
+//       div.article-card__metadata.article-page-shopping__buy
+//         p.article-page-shopping__price            span.h3 now price + free text by the
+//                                                   editor (<s>RRP</s>, "Save £10.00"…)
+//         a.btn.btn-brand.btn--sm                   "Shop now" (bag icon), to the shop
+//
+// Single (Vertical): image on top at its own ratio — any width, the Two Columns insert.
+// Double (Landscape, --landscape): MD+ square image left, text right, 16 apart.
+// The card keeps its 16 inset, hover surface and keyline; in the body it pulls
+// out 16 each side so its content lines up with the text.
+//
+// Reference: Figma Web UI Kit › Article page - Shopping Card (10055:49447)
+
+@use '../foundation/breakpoints' as bp;
+
+.article-page-shopping {
+  width: auto; // the card's 100% would not grow with the negative margins
+  margin-inline: calc(var(--spacing-16) * -1);
+
+  .article-card__media {
+    aspect-ratio: auto;
+
+    img {
+      height: auto;
+    }
+  }
+}
+
+.article-page-shopping__text {
+  margin: 0;
+  font-size: var(--typography-font-size-label-xsm);
+  line-height: var(--typography-line-height-narrow);
+  color: var(--color-text-neutral-dark);
+}
+
+.article-page-shopping__buy {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.article-page-shopping__price {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--spacing-4);
+  margin: 0;
+  font-size: var(--typography-font-size-h5);
+  font-weight: var(--typography-font-weight-semibold);
+  line-height: var(--typography-line-height-narrow);
+  color: var(--color-text-neutral-darker);
+}
+
+.article-page-shopping--landscape {
+  @include bp.respond-to(md) {
+    flex-direction: row;
+    gap: var(--spacing-16);
+
+    .article-card__media {
+      flex: 1 1 0;
+      aspect-ratio: 1;
+
+      img {
+        height: 100%;
+      }
+    }
+
+    .article-card__body {
+      flex: 1 1 0;
+    }
+
+    .article-page-shopping__price {
+      gap: var(--spacing-8);
+    }
+  }
+}

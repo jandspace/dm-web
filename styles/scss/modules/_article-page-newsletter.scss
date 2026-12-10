@@ -1,0 +1,85 @@
+// ── Article Page Newsletter Signup ────────────────────────────────────────────
+// Body insert: a channel newsletter's banner and sign-up form.
+//
+//   aside.article-page-newsletter[--landscape]
+//     img | picture                    branding banner (636:382; Landscape MD+: 224 wide, left)
+//     div.article-page-newsletter__body
+//       h2.h4                          title (Bold)
+//       p                              pitch, Label SM Regular
+//       form.input.input-group.input--sm   Input Group SM: email + Button Primary SM
+//       p.article-page-newsletter__legal   Label XXSM italic, Privacy Policy link
+//
+// Single (Vertical): banner on top — any width, and the Two Columns insert.
+// Double (Landscape, --landscape): MD+ banner 224 wide left of the body; SM-XS as Single.
+// Box: background/health-turquoise/subtlest — the channel's subtlest colour.
+// Square corners, as in Figma (other inserts: radius 8).
+//
+// Reference: Figma Web UI Kit › Article page - Newsletter Signup (9931:52009)
+
+@use '../foundation/breakpoints' as bp;
+
+.article-page-newsletter {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-background-health-turquoise-subtlest);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 636 / 382;
+    object-fit: cover;
+  }
+}
+
+.article-page-newsletter__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: var(--spacing-16);
+
+  > * {
+    margin: 0;
+  }
+
+  > p {
+    font-size: var(--typography-font-size-label-sm);
+    line-height: var(--typography-line-height-narrow);
+  }
+
+  form {
+    margin-block: var(--spacing-8); // 16 from the pitch and the legal line
+  }
+}
+
+.article-page-newsletter__body h2 {
+  font-weight: var(--typography-font-weight-bold);
+}
+
+.article-page-newsletter__body .article-page-newsletter__legal {
+  font-size: var(--typography-font-size-label-xxsm);
+  font-style: italic;
+  color: var(--color-text-neutral-dark);
+}
+
+.article-page-newsletter--landscape {
+  @include bp.respond-to(md) {
+    flex-direction: row;
+
+    // 224 wide (Figma: square at the body's height), as tall as the body
+    picture {
+      display: contents;
+    }
+
+    img {
+      flex-shrink: 0;
+      width: 224px;
+      height: auto;
+      aspect-ratio: auto;
+    }
+
+    .article-page-newsletter__body {
+      flex: 1 1 0;
+    }
+  }
+}

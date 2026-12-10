@@ -1,0 +1,108 @@
+// ── Article Page Factbox ──────────────────────────────────────────────────────
+// Body insert: a boxed side story, built from the same blocks as the body.
+//
+//   aside.article-page-factbox[data-state=collapsed|expanded]
+//     div.article-page-body                  heading (h2.h4), image, paragraphs,
+//                                            Read more… — the body's blocks
+//     div.article-page-factbox__actions      Share (Button Primary Neutral Inverse SM),
+//                                            keyline above
+//     button.article-page-factbox__more      SM-XS: "Read more ⌄" over a fade
+//
+// Single (Vertical) at any width, and the Two Columns insert; Double (Landscape)
+// is the same box across Alpha — no modifier.
+// SM-XS (Expandable): 460 tall until the reader opens it, the button over a fade
+// at the bottom. The script sets data-state (collapsed only when the box is
+// taller). MD+: always open, no button.
+// Box: the article channel's subtlest background, radius 8; a Read more inside
+// turns to the channel's base (the accent) with lightest text and icons.
+// Channel = two variables, e.g. Sport:
+//   --factbox-color: var(--color-background-sport-green-subtlest);
+//   --factbox-accent: var(--color-background-sport-green-base);
+// Default (and the Figma sample) is Lifestyle azure.
+//
+// Behaviour: scripts/modules/article-page-factbox.js
+// Reference: Figma Web UI Kit › Article page - Factbox (9967:148141)
+
+@use '../foundation/breakpoints' as bp;
+@use '../components/divider';
+
+.article-page-factbox {
+  --factbox-color: var(--color-background-lifestyle-azure-subtlest);
+  --factbox-accent: var(--color-background-lifestyle-azure-base);
+
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--border-radius-8);
+  background-color: var(--factbox-color);
+
+  // Its blocks sit 16 apart; only a Read more keeps 16 more above it
+  .article-page-body > .article-page-body__image {
+    margin-top: 0;
+  }
+
+  .article-page-body__photos {
+    margin: 0;
+  }
+
+  // Read more inside: the accent box, every text and icon lightest
+  .article-page-read-more {
+    background-color: var(--factbox-accent);
+    color: var(--color-text-neutral-lightest);
+
+    :is(.article-card-metadata__channel, .article-card-metadata__comments) {
+      color: inherit;
+    }
+
+    .article-card-metadata__comments-icon {
+      --icon-color: var(--color-icon-neutral-lightest);
+    }
+  }
+}
+
+.article-page-factbox__actions {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--spacing-16);
+
+  &::before {
+    @include divider.divider;
+
+    top: 0;
+    bottom: auto;
+  }
+}
+
+// SM-XS, collapsed: 460 tall, the trigger across the bottom over a fade. MD+: open.
+.article-page-factbox[data-state='collapsed'] {
+  max-height: 460px;
+
+  @include bp.respond-to(md) {
+    max-height: none;
+  }
+}
+
+.article-page-factbox__more {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: none;
+  justify-content: center;
+  padding: var(--spacing-64) var(--spacing-16) var(--spacing-16);
+  border: 0;
+  background: linear-gradient(transparent, var(--factbox-color) 60%);
+  cursor: pointer;
+
+  [data-state='collapsed'] > & {
+    display: flex;
+
+    @include bp.respond-to(md) {
+      display: none;
+    }
+  }
+}
+
+.article-page-factbox__more .btn {
+  box-shadow: var(--elevation-2);
+}

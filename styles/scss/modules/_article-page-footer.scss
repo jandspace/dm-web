@@ -1,0 +1,201 @@
+// ── Article Page Footer ───────────────────────────────────────────────────────
+// End of the article, in Alpha under the Article Page Body: topics, the action
+// row and one reader comment that leads to the comments.
+//
+//   footer.article-page-footer
+//     section.article-page-footer__topics        "More about:" (h2.h5) + ul of topic
+//       ul > li > a.btn.btn-tertiary-brand.btn--sm   links (Button SM, wrap)
+//     div.article-page-cta                        Article Page CTA: Share, Google,
+//                                                 comments (Button SM; MD+ Button MD)
+//     div.article-page-footer__comments           User Comment Rep: Best rated and Most
+//       a.article-page-footer__comment            replied take turns every 3 s (script
+//       a.article-page-footer__comment--replied[inert]   scripts/modules/article-page-footer.js);
+//                                                 the one out of view is inert, CSS fades
+//     each a.article-page-footer__comment:          a speech bubble, its tail pointing up
+//       p.label-sm.article-page-footer__badge     icon + "Best rated" + span count "5.8k liked"
+//       span.article-page-footer__avatar          the reader's initials (aria-hidden)
+//       p.label-xsm  <b>User name</b>, Location
+//       p.text-sm    comment: two lines at SM-XS, one from MD
+//
+// Spacing: 32 above and below (16 inset + 16 per Figma section), 20 between
+// parts (the bubble's tail sits in it), 32 under the topics. Topics and the comment are left out when absent.
+// The CTA keeps its labels at SM-XS (Share; Google "Add us"), unlike the header.
+//
+// Reference: Figma Web UI Kit › Article item - Footer (1045:47729), Article page -
+// Footer CTA (4535:69665), User Comment Rep (9676:126334)
+
+@use '../foundation/breakpoints' as bp;
+
+.article-page-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+  padding: var(--spacing-32) var(--spacing-16);
+
+  // MD+: Button MD
+  .article-page-cta .btn {
+    @include bp.respond-to(md) {
+      height: 40px;
+      padding: 0 14px;
+      gap: var(--spacing-6);
+      font-size: var(--typography-font-size-label-md);
+    }
+  }
+}
+
+.article-page-footer__topics {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  padding-bottom: var(--spacing-12);
+
+  h2 {
+    margin: 0;
+    color: var(--color-text-neutral-darker);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+// ── User Comment Rep ──
+// Both comments in one cell; the inert one fades out. Paused on hover or focus
+// (script). Reduced motion: no fade, the swap is instant.
+.article-page-footer__comments {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); // the comment ellipsises, never widens the cell
+
+  > * {
+    grid-area: 1 / 1;
+    transition:
+      opacity 300ms ease,
+      visibility 300ms;
+  }
+
+  > [inert] {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.article-page-footer__comment {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr); // avatar | name and comment
+  align-items: start;
+  gap: var(--spacing-4) var(--spacing-8);
+  padding: var(--spacing-16);
+  border-radius: var(--border-radius-8);
+  background-color: var(--color-background-semantic-info-subtlest);
+  color: var(--color-text-neutral-darker);
+  text-decoration: none;
+
+  &:hover {
+    background-color: var(--color-background-neutral-lighter);
+  }
+
+  // Tail: points up at the comments button, 64 in from the right (Figma shape)
+  &::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    right: var(--spacing-64);
+    width: 24px;
+    height: 12px;
+    background-color: inherit;
+    clip-path: path('M19.98 9.96L13.46.67C12.71-.22 11.28-.22 10.54.67L4.02 9.96C3.12 11.24 1.62 12 0 12H24C22.38 12 20.88 11.23 19.98 9.96Z');
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .article-page-footer__badge {
+    grid-column: 1 / -1;
+    margin-bottom: var(--spacing-8); // 12 to the name
+  }
+
+  .label-xsm {
+    font-weight: var(--typography-font-weight-regular);
+    color: var(--color-text-neutral-grey-dark);
+
+    b {
+      font-weight: var(--typography-font-weight-bold);
+      color: var(--color-text-neutral-darker);
+    }
+  }
+
+  .text-sm {
+    grid-column: 2;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    @include bp.respond-to(md) {
+      -webkit-line-clamp: 1;
+    }
+  }
+}
+
+// User Comment Avatar: initials on a 32 disc, beside the name and comment
+.article-page-footer__avatar {
+  display: grid;
+  place-items: center;
+  grid-row: span 2;
+  width: 32px;
+  height: 32px;
+  margin-block: 1px;
+  border-radius: var(--border-radius-full);
+  background-color: var(--color-effect-translucent-dark-moderate);
+  font-size: var(--typography-font-size-label-xsm);
+  font-weight: var(--typography-font-weight-semibold);
+  line-height: var(--typography-line-height-narrow);
+  color: var(--color-text-neutral-white);
+}
+
+// Badge: icon + label, then the count
+.article-page-footer__badge {
+  --icon-color: var(--color-icon-semantic-success-base);
+
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  font-weight: var(--typography-font-weight-bold);
+  color: var(--color-text-semantic-success-base);
+
+  .icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  span:last-child {
+    margin-left: var(--spacing-4); // 8 from the label
+    font-size: var(--typography-font-size-label-xsm);
+    font-weight: var(--typography-font-weight-regular);
+    color: var(--color-text-neutral-darker);
+  }
+}
+
+.article-page-footer__comment--replied .article-page-footer__badge {
+  --icon-color: var(--color-icon-semantic-info-base);
+
+  color: var(--color-text-semantic-info-base);
+
+  .icon {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-page-footer__comments > * {
+    transition: none;
+  }
+}

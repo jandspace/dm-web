@@ -71,6 +71,7 @@
         { name: 'Article Group', path: 'modules/article-group/', figma: { 'Article Group': '1085:8144' } },
         { name: 'Article Headline', path: 'modules/article-headline/', figma: { 'Article Card Headline': '2591:38469' } },
         { name: 'Article Page Header', path: 'modules/article-page-header/', figma: { 'Article Header': '9835:162316', 'Byline': '463:2242', 'CTA': '463:2165', 'Listener': '9964:138398', 'Columnist': '9931:50904', 'Follow': '9613:21146' }, pages: [['Anatomy', 'anatomy.html']] },
+        { name: 'Article Page Body', path: 'modules/article-page-body/', figma: { 'Article Page - Body': '896:58747', 'Factbox': '9967:148141', 'Author Preview': '10061:63465', 'Shopping Card': '10055:49447', 'Footer': '1045:47729', 'User Comment Rep': '9676:126334' }, pages: [['Anatomy', 'anatomy.html']] },
         { name: 'Article Page Gallery', path: 'modules/article-page-gallery/', figma: { 'Article Page - Media Gallery': '9964:135193' } },
         { name: 'Breaking News Alerts', path: 'modules/breaking-news-alerts/', figma: { 'Breaking News Alerts': '7440:491' } },
         { name: 'Columnist Profile Photo', path: 'modules/columnist-profile-photo/', figma: { 'Columnist Profile Photo': '5417:3916' } },

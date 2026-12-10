@@ -52,6 +52,13 @@
 @use 'modules/article-page-listener';
 @use 'modules/article-page-header';
 @use 'modules/article-page-gallery';
+@use 'modules/article-page-body';
+@use 'modules/article-page-footer';
+@use 'modules/article-page-read-more';
+@use 'modules/article-page-newsletter';
+@use 'modules/article-page-factbox';
+@use 'modules/article-page-author';
+@use 'modules/article-page-shopping';
 @use 'modules/masthead';
 @use 'modules/masthead-sheet';
 @use 'modules/masthead-sticky';
@@ -96,6 +103,7 @@
 @use 'scaffolding/article-group-demo';
 @use 'scaffolding/article-page-header-demo';
 @use 'scaffolding/article-page-gallery-demo';
+@use 'scaffolding/article-page-body-demo';
 @use 'scaffolding/navigation-demo';
 @use 'scaffolding/breaking-news-alerts-demo';
 @use 'scaffolding/footer-demo';

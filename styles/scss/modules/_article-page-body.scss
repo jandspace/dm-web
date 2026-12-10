@@ -1,0 +1,249 @@
+// ── Article Page Body ─────────────────────────────────────────────────────────
+// The article text in Alpha, under the Article Page Header. The editor builds it
+// in the CMS from these blocks, in any order:
+//
+//   div.article-page-body                        16px inset, 16 between blocks
+//     p                                          Paragraph — Default (text-md)
+//     p.text-lg | p.text-sm                      Paragraph — Large | Small
+//     p.text-xxsm.article-page-body__disclaimer  Paragraph — Disclaimer (italic)
+//     h2.h2 … h5.h5                              Heading 2–5 (16 more above)
+//     ul.article-page-body__bullets              Bullets
+//     blockquote.article-page-body__quote        Quote (8 more above)
+//       span.icon.icon--arrow-quote-left + p
+//     figure.article-page-body__image            Image (16 more above)
+//       div.article-page-body__photos            one to three photos + gallery count
+//         button[data-gallery][data-gallery-index] > img   a photo; opens the gallery at it
+//       figcaption.label-sm                      caption, keyline under it
+//
+//     div.article-page-body__columns             Two Columns: paragraphs + one Single insert
+//     video.article-page-body__video             Connatix player
+//     aside.ad-slot.ad-slot--mpu.article-page-body__ad   MPU band (SM-XS)
+//   Inserts in their own files: Read more (+ Headline Only), Newsletter Signup,
+//   Factbox, Author Preview, Shopping Card (_article-page-*.scss).
+//
+// Links in paragraphs and bullets: Semibold, primary blue, underlined.
+// Image: one photo keeps its own ratio; two or three share a row, 276 tall
+// (MD+ 448), cropped to fill. SM-XS: photos full bleed, caption inset.
+// Each photo is a button that opens the Article Page Gallery at that photo
+// (data-gallery, data-gallery-index). The count is an indicator only: span, drawn as Button
+// Tertiary Light rect.
+//
+// Reference: Figma Web UI Kit › Article Page - Body (896:58747)
+
+@use '../foundation/breakpoints' as bp;
+
+.article-page-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  padding: var(--spacing-16);
+  font-family: var(--typography-font-family-sans);
+  font-size: var(--typography-font-size-text-md);
+  line-height: var(--typography-line-height-normal);
+  color: var(--color-text-neutral-darker);
+
+  > * {
+    margin: 0;
+  }
+
+  // Blocks Figma pads 16 on top (headings, image, inserts): 32 above them
+  > * + :is(
+      h2, h3, h4, h5,
+      .article-page-body__image,
+      .article-page-body__video,
+      .article-page-body__ad,
+      .article-page-read-more,
+      .article-page-related,
+      .article-page-newsletter,
+      .article-page-factbox,
+      .article-page-author
+    ) {
+    margin-top: var(--spacing-16);
+  }
+
+  > * + .article-page-body__quote {
+    margin-top: var(--spacing-8);
+  }
+
+  :is(p, li) > a {
+    font-weight: var(--typography-font-weight-semibold);
+    color: var(--color-text-interaction-primary-default);
+    text-decoration-thickness: from-font;
+    text-underline-position: from-font;
+
+    &:hover {
+      color: var(--color-text-interaction-primary-hover);
+    }
+  }
+}
+
+.article-page-body__disclaimer {
+  font-style: italic;
+  color: var(--color-text-neutral-dark);
+}
+
+// ── Bullets: 8px grey dot, 16 to the text, 12 between items ──
+.article-page-body__bullets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-neutral-dark);
+
+  li {
+    position: relative;
+    padding-left: var(--spacing-16);
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 9px; // centred on the first line (24 tall)
+      left: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: var(--border-radius-full);
+      background-color: var(--color-icon-neutral-grey-dark);
+    }
+  }
+}
+
+// ── Quote: serif text on a cyan box, quote mark above it ──
+.article-page-body__quote {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  padding: var(--spacing-12) var(--spacing-12) var(--spacing-16);
+  border-radius: var(--border-radius-8);
+  background-color: var(--color-background-news-cyan-subtlest);
+
+  .icon {
+    --icon-color: var(--color-icon-news-cyan-base);
+
+    width: 24px;
+    height: 24px;
+  }
+
+  p {
+    margin: 0;
+    padding-left: var(--spacing-24);
+    font-family: var(--typography-font-family-serif);
+  }
+}
+
+// ── Image ──
+.article-page-body__image {
+  display: flex;
+  flex-direction: column;
+}
+
+.article-page-body__photos {
+  position: relative;
+  display: flex;
+  gap: var(--spacing-8);
+  margin: 0 calc(var(--spacing-16) * -1); // SM-XS: full bleed
+
+  @include bp.respond-to(md) {
+    margin: 0;
+  }
+
+  > button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    background-color: var(--color-background-neutral-lighter);
+    cursor: pointer;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  // Two or three photos: one row, cropped to fill
+  &:has(> button + button) {
+    height: 276px;
+
+    @include bp.respond-to(md) {
+      height: 448px;
+    }
+
+    img {
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  > .btn {
+    position: absolute;
+    right: var(--spacing-8);
+    bottom: var(--spacing-8);
+
+    .icon {
+      width: 20px;
+      height: 20px;
+    }
+  }
+}
+
+.article-page-body__image figcaption {
+  padding: var(--spacing-8) 0;
+  border-bottom: 1px solid var(--color-border-translucent-dark-pale);
+  color: var(--color-text-neutral-darker);
+}
+
+// ── Two Columns: text left, one Single (Vertical) insert right ──
+// SM-XS: stacked, the insert under the text. MD+: two equal columns, 32 apart.
+// The insert keeps its 16 on top (Figma Side Module inset), beside the text too.
+.article-page-body__columns {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+
+  @include bp.respond-to(md) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    column-gap: var(--spacing-32);
+  }
+
+  > :first-child {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-16);
+
+    > * {
+      margin: 0;
+    }
+  }
+
+  > * + * {
+    margin-top: var(--spacing-16);
+  }
+}
+
+// ── Connatix player: the video partner's player, 1200:676 ──
+.article-page-body__video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1200 / 676;
+  background-color: var(--color-background-neutral-lighter);
+}
+
+// ── Article Ad - MPU: SM-XS only, a full-bleed band between blocks ──
+// The slot is Advertisement's MPU (ad-slot--mpu, 16 inset); MD+ the MPU sits in Beta.
+// Both classes: Advertisement loads later and sets the slot's display.
+.ad-slot--mpu.article-page-body__ad {
+  margin-inline: calc(var(--spacing-16) * -1);
+  background-color: var(--color-background-neutral-lighter);
+
+  &::after {
+    content: none; // no keyline under the band
+  }
+
+  @include bp.respond-to(md) {
+    display: none;
+  }
+}

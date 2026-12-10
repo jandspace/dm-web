@@ -1,0 +1,79 @@
+// ── Article Page Author Preview ───────────────────────────────────────────────
+// Body insert: the author's latest column and their newsletter.
+//
+//   aside.article-page-author[--landscape]
+//     h2.h5.article-page-author__title > a       "Meet the author →" (Bold), to the author page
+//       span.icon.icon--ch-columnist · text · span.icon.icon--arrow-right-light
+//     h3.h4.serif.article-headline               Quote Headline: Lora + Columnist Profile Photo lg
+//       span + a.columnist-photo.columnist-photo--lg
+//     p.article-page-author__preview             Label XSM Regular
+//     p.label-sm.article-page-author__cta        newsletter line
+//     a.btn.btn-neutral.btn--sm                  "Sign up now" — Button Primary Neutral (tentative)
+//
+// Single (Vertical): button full width — any width, and the Two Columns insert.
+// Double (Landscape, --landscape): button at its Figma width (224), left.
+// Box: background/money-purple/subtlest, radius 8.
+//
+// Reference: Figma Web UI Kit › Article page - Author Preview (10061:63465)
+
+.article-page-author {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: var(--spacing-16);
+  border-radius: var(--border-radius-8);
+  background-color: var(--color-background-money-purple-subtlest);
+
+  > * {
+    margin: 0;
+  }
+
+  .article-headline {
+    margin-bottom: var(--spacing-4); // 12 to the preview
+  }
+}
+
+.article-page-author__title {
+  font-weight: var(--typography-font-weight-bold);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-6);
+    color: var(--color-text-neutral-darker);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-text-interaction-primary-default);
+    }
+  }
+
+  .icon {
+    --icon-color: currentcolor;
+
+    width: 16px;
+    height: 16px;
+  }
+
+  .icon--arrow-right-light {
+    width: 12px;
+    height: 12px;
+    margin-left: var(--spacing-2);
+  }
+}
+
+.article-page-author__preview {
+  font-size: var(--typography-font-size-label-xsm);
+  line-height: var(--typography-line-height-narrow);
+  color: var(--color-text-neutral-dark);
+}
+
+.article-page-author__cta {
+  margin-top: var(--spacing-8); // 16 from the preview
+  color: var(--color-text-neutral-dark);
+}
+
+.article-page-author--landscape .btn {
+  align-self: flex-start;
+  min-width: 224px;
+}
