@@ -209,7 +209,7 @@
         </figure>
       </div>
       <h3 class="demo-subsection-title">5. Byline</h3>
-      <p class="demo-anatomy__note">One to three authors. Avatars stacked on the left (photo, or the initial on grey), first on top; the author text runs inline beside them, a 12px keyline between authors. Social icons optional, each with a tooltip naming it.</p>
+      <p class="demo-anatomy__note">One to five authors. Avatars stacked on the left (photo, or the initial on grey), first on top; the author text runs inline beside them, a 12px keyline between authors. Three or more: the avatars sit on their own row and the text runs under them, 4 below. Social icons optional, each with a tooltip naming it.</p>
       <div class="demo-anatomy__row">
         <figure class="demo-anatomy__item demo-anatomy__item--wide">
           <div class="demo-anatomy__specimen">
@@ -257,7 +257,7 @@
               </div>
             </header>
           </div>
-          <figcaption><span class="demo-anatomy__name">Byline — 2 authors</span><code class="demo-anatomy__class">.article-page-byline__initial</code></figcaption>
+          <figcaption><span class="demo-anatomy__name">Byline — 2 authors</span><code class="demo-anatomy__class">.article-page-byline__author ~ .article-page-byline__author</code></figcaption>
         </figure>
       </div>
       <div class="demo-anatomy__row">
@@ -290,7 +290,73 @@
               </div>
             </header>
           </div>
-          <figcaption><span class="demo-anatomy__name">Byline — 3 authors</span><code class="demo-anatomy__class">.article-page-byline__author ~ .article-page-byline__author</code></figcaption>
+          <figcaption><span class="demo-anatomy__name">Byline — 3 authors</span><code class="demo-anatomy__class">.article-page-byline:has(.columnist-photo:nth-child(3))</code></figcaption>
+        </figure>
+      </div>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <header class="article-page-header">
+              <div class="article-page-byline">
+                <span class="article-page-byline__avatars" aria-hidden="true">
+                  <span class="columnist-photo columnist-photo--sm columnist-photo--circle"><img class="columnist-photo__img" src="../../assets/images/columnist-placeholder-circle.png" alt="" /></span>
+                  <span class="columnist-photo columnist-photo--sm columnist-photo--circle article-page-byline__initial">A</span>
+                  <span class="columnist-photo columnist-photo--sm columnist-photo--circle article-page-byline__initial">B</span>
+                  <span class="columnist-photo columnist-photo--sm columnist-photo--circle article-page-byline__initial">C</span>
+                </span>
+                <p class="text-xsm article-page-byline__authors">
+                  <a class="article-page-byline__author" href="#author"><b>First Author</b>, News Reporter</a>
+                  <a class="article-page-byline__social" href="#email-arrow" aria-label="Email First Author" aria-describedby="byline-tip-a4-1"><span class="icon icon--16 icon--sn-email-arrow-square" aria-hidden="true"></span></a>
+                  <a class="article-page-byline__author" href="#author"><b>Second Author</b>, Political Editor</a>
+                  <a class="article-page-byline__social" href="#email-arrow" aria-label="Email Second Author" aria-describedby="byline-tip-a4-2"><span class="icon icon--16 icon--sn-email-arrow-square" aria-hidden="true"></span></a>
+                  <a class="article-page-byline__author" href="#author"><b>Third Author</b>, Chief Reporter</a>
+                  <a class="article-page-byline__social" href="#email-arrow" aria-label="Email Third Author" aria-describedby="byline-tip-a4-3"><span class="icon icon--16 icon--sn-email-arrow-square" aria-hidden="true"></span></a>
+                  <a class="article-page-byline__author" href="#author"><b>Fourth Author</b>, Chief Editor</a>
+                  <a class="article-page-byline__social" href="#email-arrow" aria-label="Email Fourth Author" aria-describedby="byline-tip-a4-4"><span class="icon icon--16 icon--sn-email-arrow-square" aria-hidden="true"></span></a>
+                </p>
+                <div class="tooltip" id="byline-tip-a4-1" role="tooltip" popover="manual" data-placement="top">Email First Author</div>
+                <div class="tooltip" id="byline-tip-a4-2" role="tooltip" popover="manual" data-placement="top">Email Second Author</div>
+                <div class="tooltip" id="byline-tip-a4-3" role="tooltip" popover="manual" data-placement="top">Email Third Author</div>
+                <div class="tooltip" id="byline-tip-a4-4" role="tooltip" popover="manual" data-placement="top">Email Fourth Author</div>
+              </div>
+            </header>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Byline — 4 authors</span><code class="demo-anatomy__class">.article-page-byline</code></figcaption>
+        </figure>
+      </div>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <header class="article-page-header">
+              <div class="article-page-byline">
+                <span class="article-page-byline__avatars" aria-hidden="true">
+                  <span class="columnist-photo columnist-photo--sm columnist-photo--circle"><img class="columnist-photo__img" src="../../assets/images/columnist-placeholder-circle.png" alt="" /></span>
+                  <span class="columnist-photo columnist-photo--sm columnist-photo--circle article-page-byline__initial">A</span>
+                  <span class="columnist-photo columnist-photo--sm columnist-photo--circle article-page-byline__initial">B</span>
+                  <span class="columnist-photo columnist-photo--sm columnist-photo--circle article-page-byline__initial">C</span>
+                  <span class="columnist-photo columnist-photo--sm columnist-photo--circle"><img class="columnist-photo__img" src="../../assets/images/columnist-placeholder-circle.png" alt="" /></span>
+                </span>
+                <p class="text-xsm article-page-byline__authors">
+                  <a class="article-page-byline__author" href="#author"><b>First Author</b>, News Reporter</a>
+                  <a class="article-page-byline__social" href="#email-arrow" aria-label="Email First Author" aria-describedby="byline-tip-a5-1"><span class="icon icon--16 icon--sn-email-arrow-square" aria-hidden="true"></span></a>
+                  <a class="article-page-byline__author" href="#author"><b>Second Author</b>, Political Editor</a>
+                  <a class="article-page-byline__social" href="#email-arrow" aria-label="Email Second Author" aria-describedby="byline-tip-a5-2"><span class="icon icon--16 icon--sn-email-arrow-square" aria-hidden="true"></span></a>
+                  <a class="article-page-byline__author" href="#author"><b>Third Author</b>, Chief Reporter</a>
+                  <a class="article-page-byline__social" href="#email-arrow" aria-label="Email Third Author" aria-describedby="byline-tip-a5-3"><span class="icon icon--16 icon--sn-email-arrow-square" aria-hidden="true"></span></a>
+                  <a class="article-page-byline__author" href="#author"><b>Fourth Author</b>, Chief Editor</a>
+                  <a class="article-page-byline__social" href="#email-arrow" aria-label="Email Fourth Author" aria-describedby="byline-tip-a5-4"><span class="icon icon--16 icon--sn-email-arrow-square" aria-hidden="true"></span></a>
+                  <a class="article-page-byline__author" href="#author"><b>Fifth Author</b>, Senior Editor</a>
+                  <a class="article-page-byline__social" href="#email-arrow" aria-label="Email Fifth Author" aria-describedby="byline-tip-a5-5"><span class="icon icon--16 icon--sn-email-arrow-square" aria-hidden="true"></span></a>
+                </p>
+                <div class="tooltip" id="byline-tip-a5-1" role="tooltip" popover="manual" data-placement="top">Email First Author</div>
+                <div class="tooltip" id="byline-tip-a5-2" role="tooltip" popover="manual" data-placement="top">Email Second Author</div>
+                <div class="tooltip" id="byline-tip-a5-3" role="tooltip" popover="manual" data-placement="top">Email Third Author</div>
+                <div class="tooltip" id="byline-tip-a5-4" role="tooltip" popover="manual" data-placement="top">Email Fourth Author</div>
+                <div class="tooltip" id="byline-tip-a5-5" role="tooltip" popover="manual" data-placement="top">Email Fifth Author</div>
+              </div>
+            </header>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Byline — 5 authors</span><code class="demo-anatomy__class">.article-page-byline</code></figcaption>
         </figure>
       </div>
       <h3 class="demo-subsection-title">6. Columnist byline</h3>

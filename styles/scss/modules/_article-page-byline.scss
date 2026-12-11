@@ -1,12 +1,13 @@
 // ── Article Page Byline ───────────────────────────────────────────────────────
-// Author line in the article header: one to three authors. Their avatars sit
+// Author line in the article header: one to five authors. Their avatars sit
 // stacked on the left (first on top, 8px overlap); beside them, each author's
 // name and role (one link to the author page) and optional social profile
 // icons, authors split by a 12px keyline.
 //
 // The author text is inline: the spaces in the markup set the gaps, and a long
 // line wraps anywhere, even between a name and its role. One line sits centred
-// on the 34px avatars; more lines start at their top.
+// on the 34px avatars; more lines start at their top. Three or more authors:
+// the avatars sit on their own row and the text runs full width under them.
 //
 //   div.article-page-byline
 //     span.article-page-byline__avatars                    aria-hidden
@@ -31,6 +32,11 @@
   display: flex;
   align-items: flex-start;
   gap: var(--spacing-4) var(--spacing-8);
+
+  // Three or more authors: avatars on top, the text under them
+  &:has(.columnist-photo:nth-child(3)) {
+    flex-direction: column;
+  }
 }
 
 .article-page-byline__avatars {
@@ -48,8 +54,10 @@
     margin-left: calc(var(--spacing-8) * -1);
   }
 
-  &:nth-child(1) { z-index: 3; }
-  &:nth-child(2) { z-index: 2; }
+  &:nth-child(1) { z-index: 5; }
+  &:nth-child(2) { z-index: 4; }
+  &:nth-child(3) { z-index: 3; }
+  &:nth-child(4) { z-index: 2; }
 }
 
 // No photo: the author's initial on a grey disc

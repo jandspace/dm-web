@@ -6,6 +6,7 @@
 //     shows the player, loads, then reads the article; again: stops and hides
 //   Pause / play   pauses and resumes; the player stays
 //   Progress       how far it has read; drag to read on from there
+//   Time           what is left to hear, counting down to 00:00
 //   data-state     loading → playing ⇄ paused (on the player)
 //
 // The live site plays an AI voice file. This prototype reads with the
@@ -15,6 +16,7 @@
 (() => {
   const speech = window.speechSynthesis;
   const LOADING = 800; // ms, stands in for the voice file loading
+  const PACE = 14; // characters a second: the voice's rough speed (the live file knows its own length)
   let current = null; // the player reading now
 
   const clock = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -39,20 +41,12 @@
     parts(player).play.setAttribute('aria-label', state === 'playing' ? 'Pause' : 'Play');
   };
 
+  // Progress and the time left move together
   const setProgress = (player, value) => {
-    const { progress } = parts(player);
+    const { progress, time } = parts(player);
     progress.value = value;
     progress.style.setProperty('--value', `${value}%`);
-  };
-
-  // Clock: counts while playing
-  const tick = (player) => {
-    clearInterval(player.timer);
-    player.timer = setInterval(() => {
-      if (player.dataset.state !== 'playing') return;
-      player.elapsed += 1;
-      parts(player).time.textContent = clock(player.elapsed);
-    }, 1000);
+    time.textContent = clock(Math.ceil(player.total * (1 - value / 100)));
   };
 
   // Read from a character, to the end
@@ -76,24 +70,19 @@
   const open = (player) => {
     if (current && current !== player) close(current);
     current = player;
-    const { listen, time } = parts(player);
+    const { listen } = parts(player);
     player.hidden = false;
     listen.setAttribute('aria-expanded', 'true');
     player.text = articleText(player);
-    player.elapsed = 0;
+    player.total = player.text.length / PACE;
     player.done = false;
-    time.textContent = clock(0);
     setProgress(player, 0);
     setState(player, 'loading');
-    player.loading = setTimeout(() => {
-      speakFrom(player, 0);
-      tick(player);
-    }, LOADING);
+    player.loading = setTimeout(() => speakFrom(player, 0), LOADING);
   };
 
   const close = (player) => {
     clearTimeout(player.loading);
-    clearInterval(player.timer);
     player.utterance = null;
     speech.cancel();
     player.hidden = true;
@@ -110,7 +99,7 @@
     }
     if (player.done) { // ended: from the start
       player.done = false;
-      player.elapsed = 0;
+      setProgress(player, 0);
       return speakFrom(player, 0);
     }
     speech.resume();

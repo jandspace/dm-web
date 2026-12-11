@@ -1,0 +1,130 @@
+// ── Podcast Widget ────────────────────────────────────────────────────────────
+// A DM Audio box around a Spotify episode player, with an optional row of
+// other episodes and links to the podcast apps.
+//
+//   section.podcast-widget[data-theme="light"]
+//     header.podcast-widget__header
+//       img.podcast-widget__logo                 DM Audio, 101 × 20
+//       h2.podcast-widget__title.h3              "Podcast"
+//       a.btn.btn-neutral-inverse.btn--xs        All episodes
+//     iframe.podcast-widget__player              Spotify embed, fills the width, 152 high
+//     .carousel.podcast-widget__episodes         optional — left out when there are none
+//       .carousel__track
+//         a.podcast-episode × n                  254 wide: thumbnail 56 + title (3 lines max)
+//       .carousel__nav--prev / --next
+//     .podcast-widget__platforms                 "Play on" + Apple / Spotify (btn--sm btn--rect)
+//
+// Takes its column's width; the player and the row follow it. One layout at
+// every breakpoint — only the h3 size steps up (token).
+// Episodes: a Carousel, Row type (components/_carousel.scss) — the card cut off
+// on the right shows there is more; arrows LG only. Cards are links (no player
+// swap); hover lightens the card (not in Figma).
+//
+// Theme Pinned (light): a fixed dark surface with white text, the same in dark
+// mode — tokens resolve to their light values here.
+//
+// Reference: Figma Web UI Kit › Podcasts › Podcast Widget (9573:24123),
+//            Button - episode link (9585:25382), Player Platform (9585:25419)
+
+.podcast-widget {
+  --carousel-gap: var(--spacing-8);
+  --carousel-inset: var(--spacing-16);
+  --carousel-end: var(--spacing-16);
+
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  border-radius: var(--border-radius-12);
+  background-image: linear-gradient(
+    147deg,
+    var(--color-background-neutral-dark),
+    var(--color-background-neutral-darker)
+  );
+  color: var(--color-text-neutral-white);
+}
+
+.podcast-widget__header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-16);
+}
+
+.podcast-widget__title {
+  flex: 1;
+  margin: 0;
+}
+
+// Stretches across the box in the flex column (no width set) — the embed
+// lays itself out to the width it gets
+.podcast-widget__player {
+  margin: 0 var(--spacing-16) var(--spacing-16);
+  border: 0;
+  border-radius: var(--border-radius-12);
+}
+
+// Margin, not padding: the arrows centre on the carousel box
+.podcast-widget__episodes {
+  margin-bottom: var(--spacing-16);
+}
+
+.podcast-widget__platforms {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-12);
+  padding: var(--spacing-12) var(--spacing-16);
+  border-top: 1px solid var(--color-border-translucent-light-subtle);
+}
+
+.podcast-widget__play-on {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6);
+
+  .icon {
+    --icon-color: var(--color-icon-neutral-white);
+
+    width: 18px;
+    height: 18px;
+  }
+}
+
+// ── Episode card ──────────────────────────────────────────────────────────────
+
+.podcast-episode {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  width: 254px;
+  padding: var(--spacing-8);
+  border: 1px solid var(--color-border-translucent-light-subtle);
+  border-radius: var(--border-radius-6);
+  background-color: var(--color-effect-translucent-light-pale);
+  color: inherit;
+  text-decoration: none;
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-effect-translucent-light-subtle);
+    }
+  }
+
+  // Inside the track's scroll box, an outside outline would be clipped
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+.podcast-episode__thumb {
+  flex: none;
+  border-radius: var(--border-radius-4);
+  object-fit: cover;
+}
+
+.podcast-episode__title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}

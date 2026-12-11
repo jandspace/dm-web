@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Podcast Widget</title>
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../tokens/dm_tokens.css" />
+    <link rel="stylesheet" href="../../tokens/dm_typography_web_tokens.css" />
+    <link rel="stylesheet" href="../../styles/css/main.css" />
+    <script src="../../scripts/scaffolding/demo-nav.js" defer></script>
+    <script src="../../scripts/modules/carousel.js" defer></script>
+    <script src="../../scripts/scaffolding/demo-drag-swipe.js" defer></script>
+  </head>
+  <body class="demo-page-body">
+
+    <h1 class="demo-page-h1">Podcast Widget</h1>
+    <p class="demo-page-intro">
+      Figma: Web UI Kit › Podcasts › Podcast Widget (9573:24123). A DM Audio box around a Spotify episode player. The
+      widget takes its column's width; the player (Spotify embed, 152 high) follows it. Other episodes are optional: a
+      Carousel (Row type, arrows LG only) of 254-wide cards, each a link (no player swap). Theme Pinned (light): the same
+      dark surface in dark mode. The heading is H3, so its size follows the window (20 · 21 · 22), not the sample width.
+      Doc: <code>docs/5_Modules__15_Podcast-Widget.md</code>.
+    </p>
+
+    <div class="demo-vp-toolbar">
+      <div class="demo-vp-toolbar__row">
+        <span id="demo-episodes-label">Episodes</span>
+        <div class="demo-vp-toggle" role="group" aria-labelledby="demo-episodes-label" id="demo-episodes">
+          <button type="button" data-episodes="on" aria-pressed="true">On</button>
+          <button type="button" data-episodes="off" aria-pressed="false">Off</button>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="demo-section-title">Column widths</h2>
+    <div class="demo-pw">
+      <div class="demo-pw__sample">
+        <h3 class="demo-subsection-title">MD ≥768 · 664 wide</h3>
+        <section class="podcast-widget" data-theme="light">
+          <header class="podcast-widget__header">
+            <img class="podcast-widget__logo" src="../../assets/images/logo-dm-audio.svg" alt="DM Audio" width="101" height="20" />
+            <h2 class="podcast-widget__title h3">Podcast</h2>
+            <a class="btn btn-neutral-inverse btn--xs" href="#">All episodes</a>
+          </header>
+          <iframe class="podcast-widget__player" src="https://open.spotify.com/embed/episode/0osCMcB6PHZe2pVobDeCaa?utm_source=generator" height="152" title="Spotify player: Was England's loss to Brazil actually a good thing?" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+          <div class="carousel podcast-widget__episodes">
+            <div class="carousel__track">
+              <a class="podcast-episode" href="#">
+                <img class="podcast-episode__thumb" src="../../assets/images/podcast-episode-01.jpg" alt="" width="56" height="56" />
+                <span class="podcast-episode__title label-xsm">Does England DESERVE to host the Euros?</span>
+              </a>
+              <a class="podcast-episode" href="#">
+                <img class="podcast-episode__thumb" src="../../assets/images/podcast-episode-02.jpg" alt="" width="56" height="56" />
+                <span class="podcast-episode__title label-xsm">WHY wasn't Kovacic sent off?</span>
+              </a>
+              <a class="podcast-episode" href="#">
+                <img class="podcast-episode__thumb" src="../../assets/images/podcast-episode-03.jpg" alt="" width="56" height="56" />
+                <span class="podcast-episode__title label-xsm">Is Onana a DOWNGRADE on De Gea?</span>
+              </a>
+              <a class="podcast-episode" href="#">
+                <img class="podcast-episode__thumb" src="../../assets/images/podcast-episode-04.jpg" alt="" width="56" height="56" />
+                <span class="podcast-episode__title label-xsm">'The job was too big for him' Chris Sutton reacts to Michael Beale's sacking</span>
+              </a>
+            </div>
+            <div class="carousel__nav carousel__nav--prev"><button type="button" class="btn btn-tertiary-neutral btn--icon-only" aria-label="Previous episodes"><span class="icon icon--arrow-left-light" aria-hidden="true"></span></button></div>
+            <div class="carousel__nav carousel__nav--next"><button type="button" class="btn btn-tertiary-neutral btn--icon-only" aria-label="Next episodes"><span class="icon icon--arrow-right-light" aria-hidden="true"></span></button></div>
+          </div>
+          <div class="podcast-widget__platforms">
+            <span class="podcast-widget__play-on label-sm"><span class="icon icon--ch-podcast" aria-hidden="true"></span>Play on</span>
+            <a class="btn btn-neutral-inverse btn--sm btn--rect" href="#"><img src="../../assets/images/logo-apple-podcasts.svg" alt="" width="16" height="16" />Apple</a>
+            <a class="btn btn-neutral-inverse btn--sm btn--rect" href="#"><img src="../../assets/images/logo-spotify.svg" alt="" width="16" height="16" />Spotify</a>
+          </div>
+        </section>
+      </div>
+      <div class="demo-pw__sample demo-pw__sample--sm">
+        <h3 class="demo-subsection-title">SM-XS &lt;768 · 390 wide</h3>
+        <section class="podcast-widget" data-theme="light">
+          <header class="podcast-widget__header">
+            <img class="podcast-widget__logo" src="../../assets/images/logo-dm-audio.svg" alt="DM Audio" width="101" height="20" />
+            <h2 class="podcast-widget__title h3">Podcast</h2>
+            <a class="btn btn-neutral-inverse btn--xs" href="#">All episodes</a>
+          </header>
+          <iframe class="podcast-widget__player" src="https://open.spotify.com/embed/episode/0osCMcB6PHZe2pVobDeCaa?utm_source=generator" height="152" title="Spotify player: Was England's loss to Brazil actually a good thing?" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+          <div class="carousel podcast-widget__episodes">
+            <div class="carousel__track">
+              <a class="podcast-episode" href="#">
+                <img class="podcast-episode__thumb" src="../../assets/images/podcast-episode-01.jpg" alt="" width="56" height="56" />
+                <span class="podcast-episode__title label-xsm">Does England DESERVE to host the Euros?</span>
+              </a>
+              <a class="podcast-episode" href="#">
+                <img class="podcast-episode__thumb" src="../../assets/images/podcast-episode-02.jpg" alt="" width="56" height="56" />
+                <span class="podcast-episode__title label-xsm">WHY wasn't Kovacic sent off?</span>
+              </a>
+              <a class="podcast-episode" href="#">
+                <img class="podcast-episode__thumb" src="../../assets/images/podcast-episode-03.jpg" alt="" width="56" height="56" />
+                <span class="podcast-episode__title label-xsm">Is Onana a DOWNGRADE on De Gea?</span>
+              </a>
+              <a class="podcast-episode" href="#">
+                <img class="podcast-episode__thumb" src="../../assets/images/podcast-episode-04.jpg" alt="" width="56" height="56" />
+                <span class="podcast-episode__title label-xsm">'The job was too big for him' Chris Sutton reacts to Michael Beale's sacking</span>
+              </a>
+            </div>
+            <div class="carousel__nav carousel__nav--prev"><button type="button" class="btn btn-tertiary-neutral btn--icon-only" aria-label="Previous episodes"><span class="icon icon--arrow-left-light" aria-hidden="true"></span></button></div>
+            <div class="carousel__nav carousel__nav--next"><button type="button" class="btn btn-tertiary-neutral btn--icon-only" aria-label="Next episodes"><span class="icon icon--arrow-right-light" aria-hidden="true"></span></button></div>
+          </div>
+          <div class="podcast-widget__platforms">
+            <span class="podcast-widget__play-on label-sm"><span class="icon icon--ch-podcast" aria-hidden="true"></span>Play on</span>
+            <a class="btn btn-neutral-inverse btn--sm btn--rect" href="#"><img src="../../assets/images/logo-apple-podcasts.svg" alt="" width="16" height="16" />Apple</a>
+            <a class="btn btn-neutral-inverse btn--sm btn--rect" href="#"><img src="../../assets/images/logo-spotify.svg" alt="" width="16" height="16" />Spotify</a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      // Scaffolding only — Episodes filter. ?episodes=off: the episode rows are
+      // removed (an unused part is left out of the HTML, never hidden).
+      (() => {
+        const episodes = new URLSearchParams(location.search).get('episodes') === 'off' ? 'off' : 'on';
+        if (episodes === 'off') document.querySelectorAll('.podcast-widget__episodes').forEach((el) => el.remove());
+
+        const toggle = document.getElementById('demo-episodes');
+        toggle.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.episodes === episodes)));
+        toggle.addEventListener('click', (event) => {
+          const button = event.target.closest('button[data-episodes]');
+          if (!button) return;
+          const url = new URL(location.href);
+          if (button.dataset.episodes === 'off') url.searchParams.set('episodes', 'off');
+          else url.searchParams.delete('episodes');
+          location.href = url;
+        });
+      })();
+    </script>
+
+  </body>
+</html>

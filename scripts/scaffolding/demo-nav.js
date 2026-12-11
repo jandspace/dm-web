@@ -78,6 +78,7 @@
         { name: 'Featured Links', path: 'modules/featured-links/', figma: { 'Featured Links': '6514:79008' } },
         { name: 'Footer', path: 'modules/footer/', figma: { 'Footer': '117:3418' } },
         { name: 'Navigation', path: 'modules/navigation/', figma: { 'Navigation': '59:7193' }, pages: [['Anatomy', 'anatomy.html']] },
+        { name: 'Podcast Widget', path: 'modules/podcast-widget/', figma: { 'Podcast Widget': '9573:24123', 'Button - episode link': '9585:25382', 'Player Platform': '9585:25419' } },
         { name: 'Section Header', path: 'modules/section-header/', figma: { 'Section Header': '7648:22288', 'Section Header - Branded': '6416:109910' } },
         { name: 'Shorts Signpost', path: 'modules/shorts-signpost/', figma: { 'Shorts Signpost': '151:3722' } },
         { name: 'Video Player', path: 'modules/video-player/', figma: { 'Video Player': '198:5783' } },
@@ -199,6 +200,18 @@
     });
 
     document.body.prepend(nav);
+
+    // Bring the current page's link into view, centred in the panel (once the
+    // fonts have loaded, as they change the list's height)
+    const panel = nav.querySelector('.demo-nav__panel');
+    const current = list.querySelector('[aria-current="page"]');
+    if (current) {
+      document.fonts.ready.then(() => {
+        const offset = current.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+        panel.scrollTop += offset - (panel.clientHeight - current.offsetHeight) / 2;
+      });
+    }
+
     loadTooltip();
     document.body.classList.add('demo-has-nav');
   };

@@ -1,0 +1,26 @@
+// ── Podcast Widget demo — SCAFFOLDING ONLY ────────────────────────────────────
+// Layout for modules/podcast-widget/. Never ships to production.
+// Each sample at a column width: the widget takes the width it is given.
+
+.demo-pw {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--spacing-32);
+}
+
+.demo-pw__sample {
+  width: 100%;
+  max-width: var(--demo-pw-width, 664px);
+}
+
+.demo-pw__sample--sm {
+  --demo-pw-width: 390px;
+}
+
+// The SM-XS sample stands for a phone: the episode row has no arrows there
+// (Carousel Row: arrows LG only, by window width), so none on this sample at
+// any window width either.
+.demo-pw__sample--sm .carousel {
+  --carousel-nav: none;
+}
