@@ -1,0 +1,350 @@
+// ── Poll ──────────────────────────────────────────────────────────────────────
+// A question the reader answers with one tap, then sees how others voted.
+// Used in the Article Page Body (insert) and on channel landing pages.
+//
+//   aside.poll[--landscape]                      widget: 16 inset, neutral/lightest, keyline under
+//     div.poll__box                              the tinted box
+//       div.media.media--large.poll__image > img optional (the editor adds it)
+//       h3.h4.article-headline                   Editorial Badge (Feature, md), then the question
+//         span.badge > span.badge__label > span.poll__icon > span × 3   check → bar graph, loops
+//       div.poll__options
+//         button.btn.btn-neutral-inverse.btn--rect.poll__option[data-votes]   answers
+//       p.text-sm.poll__summary                  after a vote: "N votes. X% of others agreed with you."
+//       div.poll__share                          after a vote: "Share this poll" + Share
+//         p.text-sm · button.btn.btn-neutral-inverse.btn--sm
+//       form.poll__newsletter                    optional, after a vote: keyline, newsletter sign-up
+//         h4.h5                                  icon + title (Bold)
+//         div.input.input-group.input--sm        email + Button Primary SM
+//         p.label-xxsm                           legal line, italic, Privacy Policy link
+//
+// Widget: like a card, 16 inset and a keyline under it (16 in from each end),
+// none on the last child of its parent. In the Article Page Body the body's
+// inset does it: no inset, no keyline there (_article-page-body.scss).
+//
+// Spacing: 16 everywhere (image, question, answers, summary, share row, newsletter), 8 between answers.
+// Newsletter: keyline, 16, title, 8, field, 16, legal line.
+// Box: --poll-color (channel subtlest), radius 8. Default News cyan;
+// a channel sets the three variables, e.g. Sport:
+//   .poll { --poll-color: var(--color-background-sport-green-subtlest);
+//           --poll-accent: var(--color-background-sport-green-base);
+//           --poll-border: var(--color-border-sport-green-subtle); }
+//
+// Single (Vertical, default): one column, any width; the image is full-bleed at the top and
+// fades into the box over its last 48 until a vote. Double (Landscape,
+// --landscape): from MD the image sits left, half each, 32 apart, radius 4, no fade; without
+// an image it is the same as Single.
+//
+// Answers (Figma Poll widget - Option): label left, wraps (the button grows from 40).
+// After a vote (scripts/modules/poll.js, data-state on the poll: "voted" animates,
+// "shown" is a poll already answered and lands at once):
+//   every answer  result bar --poll-accent at 25% from the left, as wide as its share
+//                 (grows from 0), share Label MD Bold + person icon and votes
+//                 Label XXSM on the right (mine: person-tick)
+//   box           background/neutral/lighter instead of the channel colour, 1px
+//                 --poll-border (channel subtle) 1px inside
+//   every answer  2px ring outside, border/neutral/lightest
+//   my answer     aria-pressed="true": the ring in --poll-accent, tick-circle before the label
+//   summary, share, newsletter  shown (hidden before a vote)
+// Another answer moves the vote and plays the results again; my answer again
+// takes the vote back and returns the poll to its first state.
+//
+// Icon (Figma ani-ico-bar-graph): a check for 0.8s, then three bars that grow,
+// hold and turn back into the check — 3.2s, looping. Reduced motion: the check.
+//
+// Reference: Figma Web UI Kit › Poll (10225:53976): Poll widget (10114:126577),
+// Poll widget - Option (10218:53239)
+
+@use '../foundation/breakpoints' as bp;
+@use '../components/divider';
+
+.poll {
+  --poll-color: var(--color-background-news-cyan-subtlest);
+  --poll-accent: var(--color-background-news-cyan-base);
+  --poll-border: var(--color-border-news-cyan-subtle);
+
+  position: relative;
+  padding: var(--spacing-16);
+  background-color: var(--color-background-neutral-lightest);
+  color: var(--color-text-neutral-darker);
+
+  &:not(:last-child)::after {
+    @include divider.divider;
+  }
+}
+
+.poll__box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); // fills the box, never as wide as its content (the email field)
+  align-items: start;
+  gap: var(--spacing-16);
+  padding: var(--spacing-16);
+  border-radius: var(--border-radius-8);
+  overflow: hidden; // the full-bleed image takes the corners
+  background-color: var(--poll-color);
+
+  // after a vote the box turns neutral with a channel border (an outline, so it
+  // shows over the image too), and the bars read in the channel colour
+  [data-state] & {
+    background-color: var(--color-background-neutral-lighter);
+    outline: 1px solid var(--poll-border);
+    outline-offset: -1px;
+  }
+
+  > * {
+    margin: 0;
+  }
+}
+
+// Full-bleed: out of the box's 16 padding
+.poll__box > .poll__image {
+  position: static; // the box's outline paints over the image
+  margin: calc(var(--spacing-16) * -1) calc(var(--spacing-16) * -1) 0;
+
+  .poll:not([data-state]) & {
+    mask: linear-gradient(black calc(100% - 48px), transparent);
+  }
+}
+
+.poll__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+// ── After a vote ──
+.poll__summary {
+  text-align: center;
+}
+
+.poll__share {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+
+  p {
+    flex: 1;
+    margin: 0;
+    font-weight: var(--typography-font-weight-semibold);
+  }
+}
+
+.poll__newsletter {
+  position: relative;
+  padding-top: var(--spacing-16);
+
+  &::before {
+    @include divider.divider(horizontal, false);
+
+    top: 0;
+    bottom: auto;
+  }
+
+  h4 {
+    display: flex;
+    gap: var(--spacing-6);
+    margin: 0 0 var(--spacing-8);
+    font-weight: var(--typography-font-weight-bold);
+
+    > .icon {
+      --icon-color: var(--color-icon-neutral-darker);
+
+      margin-top: 1.6px; // centred on the first line
+    }
+  }
+
+  p {
+    margin: var(--spacing-16) 0 0;
+    font-weight: var(--typography-font-weight-regular);
+    font-style: italic;
+    color: var(--color-text-neutral-dark);
+  }
+
+  a {
+    font-weight: var(--typography-font-weight-semibold);
+    color: var(--color-text-interaction-primary-default);
+
+    &:hover {
+      color: var(--color-text-interaction-primary-hover);
+    }
+  }
+}
+
+.poll:not([data-state]) :is(.poll__summary, .poll__share, .poll__newsletter) {
+  display: none;
+}
+
+// Double: image left, the rest right (MD+, only with an image)
+.poll--landscape .poll__box:has(.poll__image) {
+  @include bp.respond-to(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--spacing-32);
+
+    > * {
+      grid-column: 2;
+    }
+
+    > .poll__image {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      margin: 0;
+      border-radius: var(--border-radius-4);
+      mask: none;
+    }
+  }
+}
+
+// ── Answer ──
+.poll__option {
+  isolation: isolate; // the result bar paints under the label
+  overflow: hidden;
+  justify-content: flex-start;
+  gap: var(--spacing-4); // tick ↔ label
+  height: auto;
+  min-height: 40px;
+  padding: var(--spacing-10) var(--spacing-12);
+  white-space: normal;
+  text-align: left;
+
+  [data-state] & {
+    align-items: flex-start;
+    padding-right: var(--spacing-8);
+  }
+
+  // result bar: width set by the script (--poll-share), grows from 0
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: -1;
+    width: var(--poll-share, 0%);
+    background-color: var(--poll-accent);
+    opacity: 0.25;
+
+    [data-state='voted'] & {
+      transition: width 600ms ease-out;
+    }
+  }
+
+  // 2px ring outside (Figma stroke Outside): white on every answer, the
+  // channel colour on mine
+  [data-state] & {
+    box-shadow: 0 0 0 2px var(--color-border-neutral-lightest);
+  }
+
+  [data-state] &[aria-pressed='true'] {
+    box-shadow: 0 0 0 2px var(--poll-accent);
+  }
+
+  // tick-circle: on the first line of a wrapped label
+  > .icon {
+    margin-block: 1.6px;
+  }
+}
+
+// As wide as its numbers, so the label takes the rest of the line
+.poll__result {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: flex-end;
+  align-self: center;
+  min-width: 40px; // holds still while a short % counts up
+  margin-block: -7px; // two lines, yet a one-line answer keeps its height
+  margin-left: auto;
+  padding-left: var(--spacing-4); // + the gap = 8 from the label
+  font-weight: var(--typography-font-weight-bold);
+
+  // votes
+  > span {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    font-size: var(--typography-font-size-label-xxsm);
+    font-weight: var(--typography-font-weight-regular);
+    color: var(--color-text-neutral-grey-dark);
+
+    [aria-pressed='true'] & {
+      font-weight: var(--typography-font-weight-semibold);
+    }
+  }
+
+  .icon {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+// ── Icon in the badge: 12 in a 14 slot, on Figma's 32 grid, placed in % of 32.
+// Bars 2px at 1 / 5 / 9 as whole pixels (Figma's 6/32 = 2.25 renders unevenly)
+.poll__icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  margin-inline: 1px;
+
+  span {
+    position: absolute;
+    height: 2px;
+    border-radius: var(--border-radius-full);
+    background-color: var(--color-icon-neutral-white);
+    transform-origin: 0 0;
+    animation: 3.2s ease-out infinite;
+  }
+
+  span:nth-child(1) {
+    left: 21.875%;
+    top: 75.625%;
+    width: 93.75%;
+    rotate: -45deg;
+    animation-name: poll-bar-1;
+  }
+
+  span:nth-child(2) {
+    left: 0;
+    top: 5px;
+    width: 100%;
+    opacity: 0;
+    animation-name: poll-bar-2;
+  }
+
+  span:nth-child(3) {
+    left: 10%;
+    top: 38.125%;
+    width: 53.125%;
+    rotate: 45deg;
+    animation-name: poll-bar-3;
+  }
+}
+
+// 0–25% check · 34% dots · 53% growing · 72–91% full · 100% check
+@keyframes poll-bar-1 {
+  0%, 25%, 100% { left: 21.875%; top: 75.625%; width: 93.75%; rotate: -45deg; }
+  34% { left: 0; top: 1px; width: 18.75%; rotate: 0deg; }
+  53% { left: 0; top: 1px; width: 28.125%; rotate: 0deg; }
+  72%, 91% { left: 0; top: 1px; width: 78.125%; rotate: 0deg; }
+}
+
+@keyframes poll-bar-2 {
+  0%, 25%, 100% { width: 100%; opacity: 0; }
+  34% { width: 18.75%; opacity: 1; }
+  53% { width: 68.75%; opacity: 1; }
+  72%, 91% { width: 100%; opacity: 1; }
+}
+
+@keyframes poll-bar-3 {
+  0%, 25%, 100% { left: 10%; top: 38.125%; width: 53.125%; rotate: 45deg; }
+  34% { left: 0; top: 9px; width: 18.75%; rotate: 0deg; }
+  53% { left: 0; top: 9px; width: 43.75%; rotate: 0deg; }
+  72%, 91% { left: 0; top: 9px; width: 53.125%; rotate: 0deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poll__icon span {
+    animation: none;
+  }
+
+  [data-state='voted'] .poll__option::before {
+    transition: none;
+  }
+}

@@ -18,12 +18,13 @@
     <script src="../../scripts/modules/article-page-gallery.js" defer></script>
     <script src="../../scripts/modules/article-page-footer.js" defer></script>
     <script src="../../scripts/modules/article-page-factbox.js" defer></script>
+    <script src="../../scripts/modules/poll.js" defer></script>
   </head>
   <body class="demo-page-body demo-page-body--flush">
     <div class="demo-card-page">
       <h1 class="demo-page-h1">Article Page Body</h1>
       <p class="demo-page-intro">
-        The article text under the Article Page Header, built by the editor in the CMS from blocks: paragraph (Default, Large, Small, Disclaimer), heading (H2–H5), bullets, quote and image (one to three photos, caption), and inserts: Read more, Read more Headline Only, Newsletter Signup, Factbox, Author Preview, Shopping Card, Two Columns, Connatix player and Article Ad - MPU.
+        The article text under the Article Page Header, built by the editor in the CMS from blocks: paragraph (Default, Large, Small, Disclaimer), heading (H2–H5), bullets, quote and image (one to three photos, caption), and inserts: Read more, Read more Headline Only, Newsletter Signup, Factbox, Author Preview, Shopping Card, Poll, Two Columns, Page Break, Connatix player and Article Ad - MPU.
         Then the Article Page Footer: topics, the action row and one reader comment.
         Figma: Web UI Kit › Article Page - Body (896:58747). Both sit in Alpha: <code>section.layout-full</code> &gt; <code>.layout-split</code> &gt; <code>.layout-alpha</code> &gt; <code>div.article-page-body</code> + <code>footer.article-page-footer</code>; Beta is empty here.
         Rules: <code>docs/5_Modules__14_Article-Page-Body.md</code>.
@@ -216,6 +217,76 @@
                     </div>
                   </div>
                 </article>
+              </div>
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
+              <aside class="poll poll--landscape">
+                <div class="poll__box">
+                  <div class="media media--large poll__image">
+                    <img src="../../assets/images/article-card-placeholder.jpg" alt="" />
+                  </div>
+                  <h3 class="h4 article-headline">
+                    <span class="badge badge--md badge--feature article-headline__badge" data-theme="light"><span class="badge__label"><span class="poll__icon" aria-hidden="true"><span></span><span></span><span></span></span>Poll</span></span>
+                    What is your biggest frustration with London’s commuter rail network right now?
+                  </h3>
+                  <div class="poll__options">
+                    <button class="btn btn-neutral-inverse btn--rect poll__option" type="button" data-votes="247682">Rising ticket fares</button>
+                    <button class="btn btn-neutral-inverse btn--rect poll__option" type="button" data-votes="555174">Frequent delays, strikes and last-minute cancellations</button>
+                    <button class="btn btn-neutral-inverse btn--rect poll__option" type="button" data-votes="197144">Overcrowding at peak hours</button>
+                  </div>
+                  <p class="text-sm poll__summary"></p>
+                  <div class="poll__share">
+                    <p class="text-sm">Share this poll</p>
+                    <button class="btn btn-neutral-inverse btn--sm" type="button"><span class="icon icon--sharing-general" aria-hidden="true"></span>Share</button>
+                  </div>
+                  <form class="poll__newsletter" onsubmit="return false">
+                    <h4 class="h5"><span class="icon icon--16 icon--envelop-outline" aria-hidden="true"></span>Get the week’s biggest stories in our free newsletter</h4>
+                    <div class="input input-group input--sm">
+                      <input class="input__control" type="email" placeholder="Email address" aria-label="Email address" required />
+                      <button type="submit" class="btn btn-brand btn--sm">Sign up</button>
+                    </div>
+                    <p class="label-xxsm">By signing up, you will receive our newsletter as well as marketing emails with news, offers and updates from the Daily Mail. You can unsubscribe at any time. For more information, see our <a href="#privacy">Privacy Policy</a>.</p>
+                  </form>
+                </div>
+              </aside>
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
+              <hr class="article-page-body__break" />
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
+              <div class="article-page-body__columns">
+                <div>
+                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
+                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl.</p>
+                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet.</p>
+                </div>
+                <aside class="poll">
+                  <div class="poll__box">
+                    <div class="media media--large poll__image">
+                      <img src="../../assets/images/article-card-placeholder.jpg" alt="" />
+                    </div>
+                    <h3 class="h4 article-headline">
+                      <span class="badge badge--md badge--feature article-headline__badge" data-theme="light"><span class="badge__label"><span class="poll__icon" aria-hidden="true"><span></span><span></span><span></span></span>Poll</span></span>
+                      What is your biggest frustration with London’s commuter rail network right now?
+                    </h3>
+                    <div class="poll__options">
+                      <button class="btn btn-neutral-inverse btn--rect poll__option" type="button" data-votes="247682">Rising ticket fares</button>
+                      <button class="btn btn-neutral-inverse btn--rect poll__option" type="button" data-votes="555174">Frequent delays, strikes and last-minute cancellations</button>
+                      <button class="btn btn-neutral-inverse btn--rect poll__option" type="button" data-votes="197144">Overcrowding at peak hours</button>
+                    </div>
+                    <p class="text-sm poll__summary"></p>
+                    <div class="poll__share">
+                      <p class="text-sm">Share this poll</p>
+                      <button class="btn btn-neutral-inverse btn--sm" type="button"><span class="icon icon--sharing-general" aria-hidden="true"></span>Share</button>
+                    </div>
+                    <form class="poll__newsletter" onsubmit="return false">
+                      <h4 class="h5"><span class="icon icon--16 icon--envelop-outline" aria-hidden="true"></span>Get the week’s biggest stories in our free newsletter</h4>
+                      <div class="input input-group input--sm">
+                        <input class="input__control" type="email" placeholder="Email address" aria-label="Email address" required />
+                        <button type="submit" class="btn btn-brand btn--sm">Sign up</button>
+                      </div>
+                      <p class="label-xxsm">By signing up, you will receive our newsletter as well as marketing emails with news, offers and updates from the Daily Mail. You can unsubscribe at any time. For more information, see our <a href="#privacy">Privacy Policy</a>.</p>
+                    </form>
+                  </div>
+                </aside>
               </div>
               <video class="article-page-body__video" src="../../assets/images/connatix-player.mp4" autoplay muted loop playsinline aria-label="Video"></video>
               <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>

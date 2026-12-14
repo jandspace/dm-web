@@ -18,6 +18,7 @@
     <script src="../../scripts/modules/article-page-gallery.js" defer></script>
     <script src="../../scripts/modules/article-page-footer.js" defer></script>
     <script src="../../scripts/modules/article-page-factbox.js" defer></script>
+    <script src="../../scripts/modules/poll.js" defer></script>
   </head>
   <body class="demo-page-body demo-anatomy-page demo-article-page-body-anatomy">
     <h1 class="demo-page-h1">Article Page Body — Anatomy</h1>
@@ -469,6 +470,84 @@
       </div>
     </section>
     <section class="demo-anatomy">
+      <h2 class="demo-section-title">Poll</h2>
+      <p class="demo-anatomy__note">The Poll module (<code>modules/poll/</code>, its own page: also used on channel landing pages) dropped in as an insert. Image optional. Pick an answer to see the results (bars, %, summary, Share this poll and the newsletter sign-up); pick another to move the vote. Double: MD+ image left.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--single">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <aside class="poll">
+                <div class="poll__box">
+                  <div class="media media--large poll__image">
+                    <img src="../../assets/images/article-card-placeholder.jpg" alt="" />
+                  </div>
+                  <h3 class="h4 article-headline">
+                    <span class="badge badge--md badge--feature article-headline__badge" data-theme="light"><span class="badge__label"><span class="poll__icon" aria-hidden="true"><span></span><span></span><span></span></span>Poll</span></span>
+                    What is your biggest frustration with London’s commuter rail network right now?
+                  </h3>
+                  <div class="poll__options">
+                    <button class="btn btn-neutral-inverse btn--rect poll__option" type="button" data-votes="247682">Rising ticket fares</button>
+                    <button class="btn btn-neutral-inverse btn--rect poll__option" type="button" data-votes="555174">Frequent delays, strikes and last-minute cancellations</button>
+                    <button class="btn btn-neutral-inverse btn--rect poll__option" type="button" data-votes="197144">Overcrowding at peak hours</button>
+                  </div>
+                  <p class="text-sm poll__summary"></p>
+                  <div class="poll__share">
+                    <p class="text-sm">Share this poll</p>
+                    <button class="btn btn-neutral-inverse btn--sm" type="button"><span class="icon icon--sharing-general" aria-hidden="true"></span>Share</button>
+                  </div>
+                  <form class="poll__newsletter" onsubmit="return false">
+                    <h4 class="h5"><span class="icon icon--16 icon--envelop-outline" aria-hidden="true"></span>Get the week’s biggest stories in our free newsletter</h4>
+                    <div class="input input-group input--sm">
+                      <input class="input__control" type="email" placeholder="Email address" aria-label="Email address" required />
+                      <button type="submit" class="btn btn-brand btn--sm">Sign up</button>
+                    </div>
+                    <p class="label-xxsm">By signing up, you will receive our newsletter as well as marketing emails with news, offers and updates from the Daily Mail. You can unsubscribe at any time. For more information, see our <a href="#privacy">Privacy Policy</a>.</p>
+                  </form>
+                </div>
+              </aside>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Single</span><code class="demo-anatomy__class">aside.poll</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <aside class="poll poll--landscape">
+                <div class="poll__box">
+                  <div class="media media--large poll__image">
+                    <img src="../../assets/images/article-card-placeholder.jpg" alt="" />
+                  </div>
+                  <h3 class="h4 article-headline">
+                    <span class="badge badge--md badge--feature article-headline__badge" data-theme="light"><span class="badge__label"><span class="poll__icon" aria-hidden="true"><span></span><span></span><span></span></span>Poll</span></span>
+                    What is your biggest frustration with London’s commuter rail network right now?
+                  </h3>
+                  <div class="poll__options">
+                    <button class="btn btn-neutral-inverse btn--rect poll__option" type="button" data-votes="247682">Rising ticket fares</button>
+                    <button class="btn btn-neutral-inverse btn--rect poll__option" type="button" data-votes="555174">Frequent delays, strikes and last-minute cancellations</button>
+                    <button class="btn btn-neutral-inverse btn--rect poll__option" type="button" data-votes="197144">Overcrowding at peak hours</button>
+                  </div>
+                  <p class="text-sm poll__summary"></p>
+                  <div class="poll__share">
+                    <p class="text-sm">Share this poll</p>
+                    <button class="btn btn-neutral-inverse btn--sm" type="button"><span class="icon icon--sharing-general" aria-hidden="true"></span>Share</button>
+                  </div>
+                  <form class="poll__newsletter" onsubmit="return false">
+                    <h4 class="h5"><span class="icon icon--16 icon--envelop-outline" aria-hidden="true"></span>Get the week’s biggest stories in our free newsletter</h4>
+                    <div class="input input-group input--sm">
+                      <input class="input__control" type="email" placeholder="Email address" aria-label="Email address" required />
+                      <button type="submit" class="btn btn-brand btn--sm">Sign up</button>
+                    </div>
+                    <p class="label-xxsm">By signing up, you will receive our newsletter as well as marketing emails with news, offers and updates from the Daily Mail. You can unsubscribe at any time. For more information, see our <a href="#privacy">Privacy Policy</a>.</p>
+                  </form>
+                </div>
+              </aside>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Double</span><code class="demo-anatomy__class">aside.poll.poll--landscape</code></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="demo-anatomy">
       <h2 class="demo-section-title">Two Columns</h2>
       <p class="demo-anatomy__note">Paragraphs left, one Single insert right (MD+, 32 apart). SM-XS: the insert under the text.</p>
       <div class="demo-anatomy__row">
@@ -499,6 +578,22 @@
             </div>
           </div>
           <figcaption><span class="demo-anatomy__name">Two Columns</span><code class="demo-anatomy__class">div.article-page-body__columns</code></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="demo-anatomy">
+      <h2 class="demo-section-title">Page Break</h2>
+      <p class="demo-anatomy__note">A dashed 1px line (<code>border/translucent-dark/subtle</code>) where the article changes topic or time. A thematic break, so <code>hr</code>. 8 more space above.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
+              <hr class="article-page-body__break" />
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Page Break</span><code class="demo-anatomy__class">hr.article-page-body__break</code></figcaption>
         </figure>
       </div>
     </section>

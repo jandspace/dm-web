@@ -59,6 +59,7 @@
 @use 'modules/article-page-factbox';
 @use 'modules/article-page-author';
 @use 'modules/article-page-shopping';
+@use 'modules/poll';
 @use 'modules/masthead';
 @use 'modules/masthead-sheet';
 @use 'modules/masthead-sticky';
@@ -105,6 +106,7 @@
 @use 'scaffolding/article-page-header-demo';
 @use 'scaffolding/article-page-gallery-demo';
 @use 'scaffolding/article-page-body-demo';
+@use 'scaffolding/poll-demo';
 @use 'scaffolding/navigation-demo';
 @use 'scaffolding/breaking-news-alerts-demo';
 @use 'scaffolding/footer-demo';

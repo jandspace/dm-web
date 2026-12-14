@@ -15,11 +15,12 @@
 //         button[data-gallery][data-gallery-index] > img   a photo; opens the gallery at it
 //       figcaption.label-sm                      caption, keyline under it
 //
+//     hr.article-page-body__break                Page Break: dashed line (8 more above)
 //     div.article-page-body__columns             Two Columns: paragraphs + one Single insert
 //     video.article-page-body__video             Connatix player
 //     aside.ad-slot.ad-slot--mpu.article-page-body__ad   MPU band (SM-XS)
 //   Inserts in their own files: Read more (+ Headline Only), Newsletter Signup,
-//   Factbox, Author Preview, Shopping Card (_article-page-*.scss).
+//   Factbox, Author Preview, Shopping Card (_article-page-*.scss); Poll is its own module (_poll.scss).
 //
 // Links in paragraphs and bullets: Semibold, primary blue, underlined.
 // Image: one photo keeps its own ratio; two or three share a row, 276 tall
@@ -56,12 +57,13 @@
       .article-page-related,
       .article-page-newsletter,
       .article-page-factbox,
-      .article-page-author
+      .article-page-author,
+      .poll
     ) {
     margin-top: var(--spacing-16);
   }
 
-  > * + .article-page-body__quote {
+  > * + :is(.article-page-body__quote, .article-page-body__break) {
     margin-top: var(--spacing-8);
   }
 
@@ -75,6 +77,21 @@
       color: var(--color-text-interaction-primary-hover);
     }
   }
+}
+
+// Poll: the body's inset stands in for the widget's own; no keyline between blocks
+.article-page-body .poll {
+  padding: 0;
+
+  &:not(:last-child)::after {
+    content: none;
+  }
+}
+
+// Page Break: a thematic break, so hr (not a keyline). Dashed 1px.
+.article-page-body__break {
+  border: 0;
+  border-top: 1px dashed var(--color-border-translucent-dark-subtle);
 }
 
 .article-page-body__disclaimer {

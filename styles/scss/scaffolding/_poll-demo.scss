@@ -1,0 +1,38 @@
+// ── Poll demo (modules/poll/) ─────────────────────────────────────────────────
+// Samples sit in the real page container (.container > .layout-full), left-
+// aligned with the headings: the box edge lines up with them (layout-inset
+// carries its own 16). In the viewport preview (?frame) the container stays
+// centred as on a real page and the headings take a 16 inset.
+
+@use '../foundation/breakpoints' as bp;
+@use '../components/divider';
+
+.demo-poll:not(.demo-frame) .container {
+  margin-left: calc(var(--spacing-16) * -1);
+}
+
+.demo-frame.demo-poll {
+  padding-inline: 0;
+
+  .demo-section-title,
+  .demo-section-title + p {
+    padding-inline: var(--spacing-16);
+  }
+}
+
+// Single (Beta) comes first, as the default: its keyline moves to the right
+// side by side (LG+), and under it when stacked
+.demo-poll .layout-beta {
+  &::before {
+    left: auto;
+    right: 0;
+  }
+
+  &::after {
+    @include divider.divider;
+
+    @include bp.respond-to(lg) {
+      content: none;
+    }
+  }
+}
