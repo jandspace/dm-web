@@ -2,35 +2,50 @@
 // A DM Audio box around a Spotify episode player, with an optional row of
 // other episodes and links to the podcast apps.
 //
-//   section.podcast-widget[data-theme="light"]
-//     header.podcast-widget__header
-//       img.podcast-widget__logo                 DM Audio, 101 × 20
-//       h2.podcast-widget__title.h3              "Podcast"
-//       a.btn.btn-neutral-inverse.btn--xs        All episodes
-//     iframe.podcast-widget__player              Spotify embed, fills the width, 152 high
-//     .carousel.podcast-widget__episodes         optional — left out when there are none
-//       .carousel__track
-//         a.podcast-episode × n                  254 wide: thumbnail 56 + title (3 lines max)
-//       .carousel__nav--prev / --next
-//     .podcast-widget__platforms                 "Play on" + Apple / Spotify (btn--sm btn--rect)
+//   section.podcast-widget                     16 inset on the page background, keyline below
+//     .podcast-widget__box[data-theme="light"]   the dark rounded box
+//       header.podcast-widget__header
+//         img.podcast-widget__logo               DM Audio, 101 × 20
+//         h2.podcast-widget__title.h3            "Podcast"
+//         a.btn.btn-neutral-inverse.btn--xs      All episodes
+//       iframe.podcast-widget__player            Spotify embed, fills the width, 152 high
+//       .carousel.podcast-widget__episodes       optional — left out when there are none
+//         .carousel__track
+//           a.podcast-episode × n                254 wide: thumbnail 56 + title (3 lines max)
+//         .carousel__nav--prev / --next
+//       .podcast-widget__platforms               "Play on" + Apple / Spotify (btn--sm btn--rect)
 //
-// Takes its column's width; the player and the row follow it. One layout at
+// Takes its column's width; the box, player and row follow it. One layout at
 // every breakpoint — only the h3 size steps up (token).
+// Keyline (Figma boolean Keyline): drawn unless the widget is its parent's
+// last child, like every block (Layout & Grid) — no modifier class.
 // Episodes: a Carousel, Row type (components/_carousel.scss) — the card cut off
 // on the right shows there is more; arrows LG only. Cards are links (no player
 // swap); hover lightens the card (not in Figma).
 //
-// Theme Pinned (light): a fixed dark surface with white text, the same in dark
-// mode — tokens resolve to their light values here.
+// Theme Pinned (light) on the box only: a fixed dark surface with white text,
+// the same in dark mode. The outer inset follows the page theme.
 //
 // Reference: Figma Web UI Kit › Podcasts › Podcast Widget (9573:24123),
 //            Button - episode link (9585:25382), Player Platform (9585:25419)
+
+@use '../components/divider';
 
 .podcast-widget {
   --carousel-gap: var(--spacing-8);
   --carousel-inset: var(--spacing-16);
   --carousel-end: var(--spacing-16);
 
+  position: relative;
+  padding: var(--spacing-16);
+  background-color: var(--color-background-neutral-lightest);
+
+  &:not(:last-child)::after {
+    @include divider.divider;
+  }
+}
+
+.podcast-widget__box {
   display: flex;
   flex-direction: column;
   overflow: clip;
