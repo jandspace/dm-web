@@ -1,15 +1,10 @@
 // ── Poll demo (modules/poll/) ─────────────────────────────────────────────────
 // Samples sit in the real page container (.container > .layout-full), left-
-// aligned with the headings: the box edge lines up with them (layout-inset
-// carries its own 16). In the viewport preview (?frame) the container stays
-// centred as on a real page and the headings take a 16 inset.
+// aligned as on every demo page (_annotation.scss). In the viewport preview
+// (?frame) the headings take a 16 inset.
 
 @use '../foundation/breakpoints' as bp;
 @use '../components/divider';
-
-.demo-poll:not(.demo-frame) .container {
-  margin-left: calc(var(--spacing-16) * -1);
-}
 
 .demo-frame.demo-poll {
   padding-inline: 0;

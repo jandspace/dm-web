@@ -17,6 +17,10 @@
     <script src="../../scripts/modules/tooltip.js" defer></script>
     <script src="../../scripts/modules/toast.js" defer></script>
     <script src="../../scripts/modules/article-page-columnist.js" defer></script>
+    <script src="../../scripts/modules/carousel.js" defer></script>
+    <script src="../../scripts/modules/article-card-media.js" defer></script>
+    <script src="../../scripts/modules/article-page-gallery.js" defer></script>
+    <script src="../../scripts/scaffolding/demo-drag-swipe.js" defer></script>
   </head>
   <body class="demo-page-body demo-page-body--flush">
     <div class="demo-card-page">
@@ -131,8 +135,8 @@
                 <p class="label-xsm article-page-header__date"><b>Published:</b> 23:59, 31 December 2025 <span class="article-page-header__updated"><b>Updated:</b> 23:59, 1 January 2026</span></p>
               </div>
               <figure class="article-page-header__media">
-                <div class="media media--large"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></div>
-                <button type="button" class="btn btn-tertiary-light btn--rect article-page-header__gallery" aria-label="Open gallery, 7 images"><span class="icon icon--photos-three" aria-hidden="true"></span>7</button>
+                <button type="button" class="media media--large" data-gallery="article-gallery" data-gallery-index="0" aria-label="Open gallery at image 1 of 7"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></button>
+                <span class="btn btn-tertiary-light btn--rect article-page-header__gallery" aria-hidden="true"><span class="icon icon--photos-three"></span>7</span>
               </figure>
               <ul class="text-md article-page-header__bullets">
                 <li>First Bullet, lorem ipsum dolor sit amet, consectetur adipiscing elit - <a href="#link">Hyperlink</a></li>
@@ -201,8 +205,8 @@
                 <p class="label-xsm article-page-header__date"><b>Published:</b> 23:59, 31 December 2025 <span class="article-page-header__updated"><b>Updated:</b> 23:59, 1 January 2026</span></p>
               </div>
               <figure class="article-page-header__media">
-                <div class="media media--large"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></div>
-                <button type="button" class="btn btn-tertiary-light btn--rect article-page-header__gallery" aria-label="Open gallery, 7 images"><span class="icon icon--photos-three" aria-hidden="true"></span>7</button>
+                <button type="button" class="media media--large" data-gallery="article-gallery" data-gallery-index="0" aria-label="Open gallery at image 1 of 7"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></button>
+                <span class="btn btn-tertiary-light btn--rect article-page-header__gallery" aria-hidden="true"><span class="icon icon--photos-three"></span>7</span>
               </figure>
               <ul class="text-md article-page-header__bullets">
                 <li>First Bullet, lorem ipsum dolor sit amet, consectetur adipiscing elit - <a href="#link">Hyperlink</a></li>
@@ -359,8 +363,8 @@
                 <span class="text-xxsm article-page-listener__time">00:00</span>
               </div>
               <figure class="article-page-header__media">
-                <div class="media media--large"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></div>
-                <button type="button" class="btn btn-tertiary-light btn--rect article-page-header__gallery" aria-label="Open gallery, 7 images"><span class="icon icon--photos-three" aria-hidden="true"></span>7</button>
+                <button type="button" class="media media--large" data-gallery="article-gallery" data-gallery-index="0" aria-label="Open gallery at image 1 of 7"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></button>
+                <span class="btn btn-tertiary-light btn--rect article-page-header__gallery" aria-hidden="true"><span class="icon icon--photos-three"></span>7</span>
               </figure>
               <ul class="text-md article-page-header__bullets">
                 <li>First Bullet, lorem ipsum dolor sit amet, consectetur adipiscing elit - <a href="#link">Hyperlink</a></li>
@@ -373,6 +377,134 @@
         </div>
       </section>
     </main>
+
+    <!-- Article Page Gallery: opened by the lead photo -->
+    <dialog class="article-page-gallery" id="article-gallery" aria-label="Gallery" tabindex="-1" data-theme="light">
+      <button type="button" class="article-page-gallery__counter btn btn-quaternary-dark btn--lg" title="Thumbnails" aria-expanded="true" aria-controls="article-gallery-thumbs"><span aria-live="polite">1 of 7</span><span class="icon icon--chevron-down" aria-hidden="true"></span></button>
+      <button type="button" class="article-page-gallery__close btn btn-tertiary-light btn--xl btn--icon-only" aria-label="Close gallery"><span class="icon icon--xmark-light" aria-hidden="true"></span></button>
+      <div class="article-page-gallery__carousel carousel carousel--slide">
+        <div class="carousel__track">
+          <figure class="article-page-gallery__slide">
+            <img loading="lazy" class="article-page-gallery__media" style="--gallery-ratio: 1568 / 942" src="../../assets/images/article-card-placeholder.jpg" alt="" width="1568" height="942" />
+            <figcaption class="article-page-gallery__caption text-md">Article page default paragraph in Body 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet.</figcaption>
+          </figure>
+          <figure class="article-page-gallery__slide">
+            <div class="article-page-gallery__media article-card-player" style="--gallery-ratio: 2 / 3" data-theme="light">
+              <video src="../../assets/images/video-sample-vertical.mp4#t=0.1" muted playsinline preload="none"></video>
+              <button type="button" class="article-card-player__surface" aria-label="Play video"></button>
+              <span class="article-card-player__play" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span><span class="video-timer">00:08</span></span>
+              <div class="article-card-player__actions">
+                <button type="button" class="btn btn-tertiary-light btn--icon-only" data-action="expand" aria-label="Full screen"><span class="icon icon--arrows-expand" aria-hidden="true"></span></button>
+                <button type="button" class="btn btn-tertiary-light btn--icon-only" data-action="sound" aria-label="Unmute"><span class="icon icon--speaker-off" aria-hidden="true"></span></button>
+                <button type="button" class="btn btn-tertiary-light btn--icon-only" data-action="share" aria-label="Share"><span class="icon icon--sharing-android" aria-hidden="true"></span></button>
+              </div>
+              <div class="video-progress video-progress--inline">
+                <span class="video-progress__elapsed">00:00</span>
+                <div class="video-progress__track" role="slider" aria-label="Seek" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="video-progress__bar"></div></div>
+                <span class="video-progress__remaining">-00:08</span>
+              </div>
+            </div>
+            <figcaption class="article-page-gallery__caption text-md">A portrait video. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet.</figcaption>
+          </figure>
+          <figure class="article-page-gallery__slide">
+            <img loading="lazy" class="article-page-gallery__media" style="--gallery-ratio: 628 / 942" src="../../assets/images/article-card-placeholder-portrait.jpg" alt="" width="628" height="942" />
+            <figcaption class="article-page-gallery__caption text-md">A portrait image. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</figcaption>
+          </figure>
+          <figure class="article-page-gallery__slide">
+            <img loading="lazy" class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-02.jpg" alt="" width="1024" height="768" />
+            <figcaption class="article-page-gallery__caption text-md">Article page default paragraph in Body 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. Pellentesque nisi orci, placerat nec varius urna, dictum sapien nec suscipit vestibulum.</figcaption>
+          </figure>
+          <figure class="article-page-gallery__slide">
+            <div class="article-page-gallery__media article-card-player" style="--gallery-ratio: 16 / 9" data-theme="light">
+              <video src="../../assets/images/video-sample.mp4#t=0.1" muted playsinline preload="none"></video>
+              <button type="button" class="article-card-player__surface" aria-label="Play video"></button>
+              <span class="article-card-player__play" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span><span class="video-timer">00:30</span></span>
+              <div class="article-card-player__actions">
+                <button type="button" class="btn btn-tertiary-light btn--icon-only" data-action="expand" aria-label="Full screen"><span class="icon icon--arrows-expand" aria-hidden="true"></span></button>
+                <button type="button" class="btn btn-tertiary-light btn--icon-only" data-action="sound" aria-label="Unmute"><span class="icon icon--speaker-off" aria-hidden="true"></span></button>
+                <button type="button" class="btn btn-tertiary-light btn--icon-only" data-action="share" aria-label="Share"><span class="icon icon--sharing-android" aria-hidden="true"></span></button>
+              </div>
+              <div class="video-progress video-progress--inline">
+                <span class="video-progress__elapsed">00:00</span>
+                <div class="video-progress__track" role="slider" aria-label="Seek" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="video-progress__bar"></div></div>
+                <span class="video-progress__remaining">-00:30</span>
+              </div>
+            </div>
+            <figcaption class="article-page-gallery__caption text-md">A landscape video. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</figcaption>
+          </figure>
+          <figure class="article-page-gallery__slide">
+            <img loading="lazy" class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-03.jpg" alt="" width="1024" height="768" />
+            <figcaption class="article-page-gallery__caption text-md">Article page default paragraph in Body 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit.</figcaption>
+          </figure>
+          <figure class="article-page-gallery__slide">
+            <img loading="lazy" class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-04.jpg" alt="" width="1024" height="768" />
+            <figcaption class="article-page-gallery__caption text-md">Article page default paragraph in Body 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl.</figcaption>
+          </figure>
+          <section class="article-page-gallery__slide article-page-gallery__end" data-theme="dark" aria-labelledby="article-gallery-more">
+            <header class="section-header">
+              <h2 class="section-header__title" id="article-gallery-more"><span class="icon icon--photos-three section-header__icon" aria-hidden="true"></span>Popular gallery</h2>
+            </header>
+            <div class="article-page-gallery__more">
+              <section class="article-page-gallery__next">
+                <header class="section-header section-header--sm">
+                  <h2 class="section-header__title"><a class="section-header__link" href="#next-gallery"><span class="section-header__text">Next gallery<span class="section-header__arrow btn btn-quaternary-neutral btn--icon-only" aria-hidden="true"><span class="icon icon--arrow-right-light" aria-hidden="true"></span></span></span></a></h2>
+                </header>
+                <article class="article-card article-card--sm-left article-card--no-keyline">
+                  <div class="article-card__media"><img loading="lazy" src="../../assets/images/article-card-carousel-05.jpg" alt="" /></div>
+                  <div class="article-card__body">
+                    <h3 class="h6 article-headline"><a class="article-card__link" href="#next-gallery">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                  </div>
+                </article>
+              </section>
+              <article class="article-card article-card--no-keyline">
+                <div class="article-page-gallery__preview">
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-03.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-04.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-05.jpg" alt="" />
+                  <span class="btn btn-tertiary-light" data-theme="light"><span class="icon icon--20 icon--photos-three" aria-hidden="true"></span>99</span>
+                </div>
+                <div class="article-card__body">
+                  <h3 class="h5 article-headline"><a class="article-card__link" href="#gallery-1">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                </div>
+              </article>
+              <article class="article-card article-card--no-keyline">
+                <div class="article-page-gallery__preview">
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-02.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-01.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-03.jpg" alt="" />
+                  <span class="btn btn-tertiary-light" data-theme="light"><span class="icon icon--20 icon--photos-three" aria-hidden="true"></span>99</span>
+                </div>
+                <div class="article-card__body">
+                  <h3 class="h5 article-headline"><a class="article-card__link" href="#gallery-2">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                </div>
+              </article>
+              <article class="article-card article-card--no-keyline">
+                <div class="article-page-gallery__preview">
+                  <img loading="lazy" src="../../assets/images/article-card-placeholder.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-04.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-01.jpg" alt="" />
+                  <span class="btn btn-tertiary-light" data-theme="light"><span class="icon icon--20 icon--photos-three" aria-hidden="true"></span>99</span>
+                </div>
+                <div class="article-card__body">
+                  <h3 class="h5 article-headline"><a class="article-card__link" href="#gallery-3">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+        <div class="carousel__nav carousel__nav--prev"><button type="button" class="btn btn-tertiary-neutral btn--icon-only" aria-label="Previous"><span class="icon icon--arrow-left-light" aria-hidden="true"></span></button></div>
+        <div class="carousel__nav carousel__nav--next"><button type="button" class="btn btn-tertiary-neutral btn--icon-only" aria-label="Next"><span class="icon icon--arrow-right-light" aria-hidden="true"></span></button></div>
+      </div>
+      <div class="article-page-gallery__thumbs" id="article-gallery-thumbs">
+        <button type="button" aria-label="Go to image 1 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-lead.jpg" alt="" width="64" height="64" /></button>
+        <button type="button" aria-label="Go to video 2 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-02.jpg" alt="" width="64" height="64" /><span class="video-play" aria-hidden="true"><span class="icon icon--media-play"></span></span></button>
+        <button type="button" aria-label="Go to image 3 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-03.jpg" alt="" width="64" height="64" /></button>
+        <button type="button" aria-label="Go to image 4 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-04.jpg" alt="" width="64" height="64" /></button>
+        <button type="button" aria-label="Go to video 5 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-05.jpg" alt="" width="64" height="64" /><span class="video-play" aria-hidden="true"><span class="icon icon--media-play"></span></span></button>
+        <button type="button" aria-label="Go to image 6 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-06.jpg" alt="" width="64" height="64" /></button>
+        <button type="button" aria-label="Go to image 7 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-07.jpg" alt="" width="64" height="64" /></button>
+      </div>
+    </dialog>
 
     <!-- Fixed-viewport preview: this page rendered in an iframe at the chosen width -->
     <div class="demo-vp-stage" id="demo-vp-stage" hidden></div>

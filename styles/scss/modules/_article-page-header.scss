@@ -9,7 +9,7 @@
 //     div.article-page-header__meta                byline + date
 //       div.article-page-byline                    Article Page Byline
 //       p.label-xsm.article-page-header__date      Published · Updated
-//     figure.article-page-header__media            image + gallery count button (SM-XS full bleed)
+//     figure.article-page-header__media            photo (button.media[data-gallery] when there is a gallery) + count (SM-XS full bleed)
 //     ul.article-page-header__bullets              up to three summary bullets, each
 //                                                  text or "READ MORE: " + linked headline
 //
@@ -98,12 +98,21 @@
   @include bp.respond-to(md) {
     margin: 0;
   }
+
+  > button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+  }
 }
 
 .article-page-header__gallery {
   position: absolute;
   right: var(--spacing-8);
   bottom: var(--spacing-8);
+  pointer-events: none; // an indicator: the click goes to the photo under it
 
   .icon {
     width: 20px;

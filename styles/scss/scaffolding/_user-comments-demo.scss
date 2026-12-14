@@ -1,0 +1,17 @@
+// ── User Comments demo (modules/user-comments/) ───────────────────────────────
+// Demo only. The viewport preview shows the module at the window's edges, as on
+// the article page; the states of a comment sit at the Figma width.
+
+.demo-frame.demo-user-comments {
+  padding: 0;
+
+  .demo-section-title,
+  .demo-section-title + p,
+  .demo-subsection-title {
+    padding-inline: var(--spacing-16);
+  }
+}
+
+.demo-user-comments .user-comments--sample {
+  max-width: 664px;
+}

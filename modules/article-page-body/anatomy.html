@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="../../styles/css/main.css" />
     <script src="../../scripts/scaffolding/demo-nav.js" defer></script>
     <script src="../../scripts/scaffolding/demo-drag-swipe.js" defer></script>
+    <script src="../../scripts/scaffolding/demo-channel.js" defer></script>
     <script src="../../scripts/modules/carousel.js" defer></script>
     <script src="../../scripts/modules/article-card-media.js" defer></script>
     <script src="../../scripts/modules/article-page-gallery.js" defer></script>
@@ -26,8 +27,16 @@
       Every block of the <a href="index.html">Article Page Body</a> on its own, with its class, at Alpha's width (LG).
       Blocks are shown inside <code>div.article-page-body</code> (its 16px inset); the footer and comment on their own.
       For SM-XS and MD, use the viewport preview on the main page.
+      The coloured boxes take the article's channel colour (<code>.channel--{section}</code>); Home blue by default. Pick one below.
       Rules: <code>docs/5_Modules__14_Article-Page-Body.md</code>.
     </p>
+
+    <div class="demo-vp-toolbar demo-vp-toolbar--sticky">
+      <div class="demo-vp-toolbar__row">
+        <label for="demo-channel">Channel</label>
+        <select class="demo-vp-select" id="demo-channel" autocomplete="off"></select>
+      </div>
+    </div>
 
     <section class="demo-anatomy">
       <h2 class="demo-section-title">Paragraph</h2>
@@ -126,7 +135,7 @@
     </section>
     <section class="demo-anatomy">
       <h2 class="demo-section-title">Quote</h2>
-      <p class="demo-anatomy__note">Lora text md on <code>background/news-cyan/subtlest</code>, radius 8; quote mark <code>icon/news-cyan/base</code> 24. 8 more space above.</p>
+      <p class="demo-anatomy__note">Lora text md on the channel colour, radius 8; quote mark <code>icon/{channel}/base</code> 24. 8 more space above.</p>
       <div class="demo-anatomy__row">
         <figure class="demo-anatomy__item demo-anatomy__item--wide">
           <div class="demo-anatomy__specimen">
@@ -194,7 +203,7 @@
     </section>
     <section class="demo-anatomy">
       <h2 class="demo-section-title">Read more</h2>
-      <p class="demo-anatomy__note">One Article Card MD on <code>background/home-blue/subtlest</code>, radius 8, title H4 Bold. Single (Vertical): media on top, also the Two Columns insert. Double (Landscape, <code>--landscape</code>): MD+ media 228 left; SM-XS as Single. 16 more space above, like every insert.</p>
+      <p class="demo-anatomy__note">One Article Card MD on the channel colour, radius 8, title H4 Bold. Single (Vertical): media on top, also the Two Columns insert. Double (Landscape, <code>--landscape</code>): MD+ media 228 left; SM-XS as Single. 16 more space above, like every insert.</p>
       <div class="demo-anatomy__row">
         <figure class="demo-anatomy__item demo-anatomy__item--single">
           <div class="demo-anatomy__specimen">
@@ -262,7 +271,7 @@
     </section>
     <section class="demo-anatomy">
       <h2 class="demo-section-title">Newsletter Signup</h2>
-      <p class="demo-anatomy__note">Channel banner, title H4 Bold, pitch Label SM, Input Group SM (Button Primary), legal line Label XXSM italic. Box in the channel colour (<code>background/health-turquoise/subtlest</code>), square corners as in Figma. Double: MD+ banner 224 wide on the left.</p>
+      <p class="demo-anatomy__note">Channel banner, title H4 Bold, pitch Label SM, Input Group SM (Button Primary), legal line Label XXSM italic. Box in the channel colour, square corners as in Figma. Double: MD+ banner 224 wide on the left.</p>
       <div class="demo-anatomy__row">
         <figure class="demo-anatomy__item demo-anatomy__item--single">
           <div class="demo-anatomy__specimen">
@@ -309,7 +318,7 @@
     </section>
     <section class="demo-anatomy">
       <h2 class="demo-section-title">Factbox</h2>
-      <p class="demo-anatomy__note">A boxed side story made of the body blocks (<code>div.article-page-body</code> inside), then Share. <code>background/lifestyle-azure/subtlest</code>, radius 8; a Read more inside turns to <code>lifestyle-azure/base</code> with light text. SM-XS: cut at 460 with a Read more trigger over a fade until opened (switch the viewport to SM-XS on the main page). Double: the same box across Alpha, its Read more Double.</p>
+      <p class="demo-anatomy__note">A boxed side story made of the body blocks (<code>div.article-page-body</code> inside), then Share. Channel colour, radius 8; a Read more inside turns to the channel's <code>base</code> with light text. SM-XS: cut at 460 with a Read more trigger over a fade until opened (switch the viewport to SM-XS on the main page). Double: the same box across Alpha, its Read more Double.</p>
       <div class="demo-anatomy__row">
         <figure class="demo-anatomy__item demo-anatomy__item--single">
           <div class="demo-anatomy__specimen">
@@ -389,7 +398,7 @@
     </section>
     <section class="demo-anatomy">
       <h2 class="demo-section-title">Author Preview</h2>
-      <p class="demo-anatomy__note">Meet the author (H5 Bold, to the author page), Quote Headline in Lora H4 with Columnist Profile Photo lg, preview Label XSM, newsletter line and Button Primary Neutral SM (tentative). <code>background/money-purple/subtlest</code>, radius 8.</p>
+      <p class="demo-anatomy__note">Meet the author (H5 Bold, to the author page), Quote Headline in Lora H4 with Columnist Profile Photo lg, preview Label XSM, newsletter line and Button Primary Neutral SM (tentative). Channel colour, radius 8.</p>
       <div class="demo-anatomy__row">
         <figure class="demo-anatomy__item demo-anatomy__item--single">
           <div class="demo-anatomy__specimen">
@@ -547,6 +556,54 @@
         </figure>
       </div>
     </section>
+    <section class="demo-anatomy">
+      <h2 class="demo-section-title">Article Group</h2>
+      <p class="demo-anatomy__note">The Article Group module (<code>modules/article-group/</code>, its own page) dropped in as an insert: the body's inset stands in for its own, and the box takes the article's channel colour.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="article-page-body">
+              <section class="article-group" aria-label="More on this story">
+                <div class="article-group__inner">
+                  <header class="section-header section-header--sm">
+                    <h2 class="section-header__title"><span class="icon icon--square-dashed section-header__icon" aria-hidden="true"></span>More on this story</h2>
+                  </header>
+                  <article class="article-card article-card--sm-left">
+                    <div class="article-card__media"><img src="../../assets/images/article-card-carousel-01.jpg" alt="" /></div>
+                    <div class="article-card__body">
+                      <h3 class="h5 article-headline"><a class="article-card__link" href="#article-1-1">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                      <div class="article-card__metadata article-card-metadata">
+                        <a class="article-card-metadata__comments" href="#comments-1-1" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="article-card article-card--sm-left">
+                    <div class="article-card__media"><img src="../../assets/images/article-card-carousel-02.jpg" alt="" /></div>
+                    <div class="article-card__body">
+                      <h3 class="h5 article-headline"><a class="article-card__link" href="#article-1-2">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                      <div class="article-card__metadata article-card-metadata">
+                        <a class="article-card-metadata__comments" href="#comments-1-2" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="article-card article-card--sm-left">
+                    <div class="article-card__media"><img src="../../assets/images/article-card-carousel-03.jpg" alt="" /></div>
+                    <div class="article-card__body">
+                      <h3 class="h5 article-headline"><a class="article-card__link" href="#article-1-3">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                      <div class="article-card__metadata article-card-metadata">
+                        <a class="article-card-metadata__comments" href="#comments-1-3" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </section>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">3 Columns</span><code class="demo-anatomy__class">.article-group</code></figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="demo-anatomy">
       <h2 class="demo-section-title">Two Columns</h2>
       <p class="demo-anatomy__note">Paragraphs left, one Single insert right (MD+, 32 apart). SM-XS: the insert under the text.</p>
@@ -710,12 +767,12 @@
 
     <!-- Article Page Gallery: opened by any image in the body -->
     <dialog class="article-page-gallery" id="article-gallery" aria-label="Gallery" tabindex="-1" data-theme="light">
-      <p class="article-page-gallery__counter label-md" aria-live="polite">1 of 7</p>
+      <button type="button" class="article-page-gallery__counter btn btn-quaternary-dark btn--lg" title="Thumbnails" aria-expanded="true" aria-controls="article-gallery-thumbs"><span aria-live="polite">1 of 7</span><span class="icon icon--chevron-down" aria-hidden="true"></span></button>
       <button type="button" class="article-page-gallery__close btn btn-tertiary-light btn--xl btn--icon-only" aria-label="Close gallery"><span class="icon icon--xmark-light" aria-hidden="true"></span></button>
       <div class="article-page-gallery__carousel carousel carousel--slide">
         <div class="carousel__track">
           <figure class="article-page-gallery__slide">
-            <img class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-01.jpg" alt="" width="1024" height="768" />
+            <img loading="lazy" class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-01.jpg" alt="" width="1024" height="768" />
             <figcaption class="article-page-gallery__caption text-md">Article page default paragraph in Body 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet.</figcaption>
           </figure>
           <figure class="article-page-gallery__slide">
@@ -737,11 +794,11 @@
             <figcaption class="article-page-gallery__caption text-md">A portrait video. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet.</figcaption>
           </figure>
           <figure class="article-page-gallery__slide">
-            <img class="article-page-gallery__media" style="--gallery-ratio: 628 / 942" src="../../assets/images/article-card-placeholder-portrait.jpg" alt="" width="628" height="942" />
+            <img loading="lazy" class="article-page-gallery__media" style="--gallery-ratio: 628 / 942" src="../../assets/images/article-card-placeholder-portrait.jpg" alt="" width="628" height="942" />
             <figcaption class="article-page-gallery__caption text-md">A portrait image. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</figcaption>
           </figure>
           <figure class="article-page-gallery__slide">
-            <img class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-02.jpg" alt="" width="1024" height="768" />
+            <img loading="lazy" class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-02.jpg" alt="" width="1024" height="768" />
             <figcaption class="article-page-gallery__caption text-md">Article page default paragraph in Body 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. Pellentesque nisi orci, placerat nec varius urna, dictum sapien nec suscipit vestibulum.</figcaption>
           </figure>
           <figure class="article-page-gallery__slide">
@@ -763,11 +820,11 @@
             <figcaption class="article-page-gallery__caption text-md">A landscape video. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</figcaption>
           </figure>
           <figure class="article-page-gallery__slide">
-            <img class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-03.jpg" alt="" width="1024" height="768" />
+            <img loading="lazy" class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-03.jpg" alt="" width="1024" height="768" />
             <figcaption class="article-page-gallery__caption text-md">Article page default paragraph in Body 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit.</figcaption>
           </figure>
           <figure class="article-page-gallery__slide">
-            <img class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-04.jpg" alt="" width="1024" height="768" />
+            <img loading="lazy" class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-04.jpg" alt="" width="1024" height="768" />
             <figcaption class="article-page-gallery__caption text-md">Article page default paragraph in Body 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl.</figcaption>
           </figure>
           <section class="article-page-gallery__slide article-page-gallery__end" data-theme="dark" aria-labelledby="article-gallery-more">
@@ -780,7 +837,7 @@
                   <h2 class="section-header__title"><a class="section-header__link" href="#next-gallery"><span class="section-header__text">Next gallery<span class="section-header__arrow btn btn-quaternary-neutral btn--icon-only" aria-hidden="true"><span class="icon icon--arrow-right-light" aria-hidden="true"></span></span></span></a></h2>
                 </header>
                 <article class="article-card article-card--sm-left article-card--no-keyline">
-                  <div class="article-card__media"><img src="../../assets/images/article-card-carousel-05.jpg" alt="" /></div>
+                  <div class="article-card__media"><img loading="lazy" src="../../assets/images/article-card-carousel-05.jpg" alt="" /></div>
                   <div class="article-card__body">
                     <h3 class="h6 article-headline"><a class="article-card__link" href="#next-gallery">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
                   </div>
@@ -788,9 +845,9 @@
               </section>
               <article class="article-card article-card--no-keyline">
                 <div class="article-page-gallery__preview">
-                  <img src="../../assets/images/article-card-carousel-03.jpg" alt="" />
-                  <img src="../../assets/images/article-card-carousel-04.jpg" alt="" />
-                  <img src="../../assets/images/article-card-carousel-05.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-03.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-04.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-05.jpg" alt="" />
                   <span class="btn btn-tertiary-light" data-theme="light"><span class="icon icon--20 icon--photos-three" aria-hidden="true"></span>99</span>
                 </div>
                 <div class="article-card__body">
@@ -799,9 +856,9 @@
               </article>
               <article class="article-card article-card--no-keyline">
                 <div class="article-page-gallery__preview">
-                  <img src="../../assets/images/article-card-carousel-02.jpg" alt="" />
-                  <img src="../../assets/images/article-card-carousel-01.jpg" alt="" />
-                  <img src="../../assets/images/article-card-carousel-03.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-02.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-01.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-03.jpg" alt="" />
                   <span class="btn btn-tertiary-light" data-theme="light"><span class="icon icon--20 icon--photos-three" aria-hidden="true"></span>99</span>
                 </div>
                 <div class="article-card__body">
@@ -810,9 +867,9 @@
               </article>
               <article class="article-card article-card--no-keyline">
                 <div class="article-page-gallery__preview">
-                  <img src="../../assets/images/article-card-placeholder.jpg" alt="" />
-                  <img src="../../assets/images/article-card-carousel-04.jpg" alt="" />
-                  <img src="../../assets/images/article-card-carousel-01.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-placeholder.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-04.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-01.jpg" alt="" />
                   <span class="btn btn-tertiary-light" data-theme="light"><span class="icon icon--20 icon--photos-three" aria-hidden="true"></span>99</span>
                 </div>
                 <div class="article-card__body">
@@ -824,6 +881,15 @@
         </div>
         <div class="carousel__nav carousel__nav--prev"><button type="button" class="btn btn-tertiary-neutral btn--icon-only" aria-label="Previous"><span class="icon icon--arrow-left-light" aria-hidden="true"></span></button></div>
         <div class="carousel__nav carousel__nav--next"><button type="button" class="btn btn-tertiary-neutral btn--icon-only" aria-label="Next"><span class="icon icon--arrow-right-light" aria-hidden="true"></span></button></div>
+      </div>
+      <div class="article-page-gallery__thumbs" id="article-gallery-thumbs">
+        <button type="button" aria-label="Go to image 1 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-01.jpg" alt="" width="64" height="64" /></button>
+        <button type="button" aria-label="Go to video 2 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-02.jpg" alt="" width="64" height="64" /><span class="video-play" aria-hidden="true"><span class="icon icon--media-play"></span></span></button>
+        <button type="button" aria-label="Go to image 3 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-03.jpg" alt="" width="64" height="64" /></button>
+        <button type="button" aria-label="Go to image 4 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-04.jpg" alt="" width="64" height="64" /></button>
+        <button type="button" aria-label="Go to video 5 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-05.jpg" alt="" width="64" height="64" /><span class="video-play" aria-hidden="true"><span class="icon icon--media-play"></span></span></button>
+        <button type="button" aria-label="Go to image 6 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-06.jpg" alt="" width="64" height="64" /></button>
+        <button type="button" aria-label="Go to image 7 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-07.jpg" alt="" width="64" height="64" /></button>
       </div>
     </dialog>
   </body>

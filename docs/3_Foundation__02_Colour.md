@@ -33,6 +33,8 @@ Each of our editorial channels (e.g. Showbiz, Sport or Royals) has its own disti
 
 Each channel has five variants: `base`, `base-darker`, `subtle`, `subtlest` and `deep` (e.g. `--color-text-showbiz-red-base`). The game colours (Quiz green, Sudoku blue, Word orange, Number pink, Brain purple) are not editorial sections.
 
+Modules that follow the page's channel use one class, `.channel--{section}`, on the page or any wrapper (`styles/scss/foundation/_channel.scss`); no class: Home blue.
+
 = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =
 image required
 = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =

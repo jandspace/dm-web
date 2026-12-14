@@ -77,6 +77,7 @@ Cards drop their own background (one surface for the box) and keep their padding
 
 - `{section}`: home · news · showbiz · sport · royals · money · lifestyle · health · tv · travel · shopping · crime · property · podcasts · games · science (map: `foundation/_sections.scss`). Figma shows News (Light) and Royals (Dark) as examples.
 - Box border is `border/translucent-dark/pale` in both tones (Figma), so it does not show on Dark.
+- In the Article Page Body, Light takes the article's channel colour from `.channel--{section}`, no modifier needed, and the body's inset replaces the 16 padding.
 
 ---
 

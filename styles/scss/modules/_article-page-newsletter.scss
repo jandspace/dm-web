@@ -11,7 +11,7 @@
 //
 // Single (Vertical): banner on top — any width, and the Two Columns insert.
 // Double (Landscape, --landscape): MD+ banner 224 wide left of the body; SM-XS as Single.
-// Box: background/health-turquoise/subtlest — the channel's subtlest colour.
+// Box: the channel's subtlest (foundation/_channel.scss).
 // Square corners, as in Figma (other inserts: radius 8).
 //
 // Reference: Figma Web UI Kit › Article page - Newsletter Signup (9931:52009)
@@ -21,7 +21,7 @@
 .article-page-newsletter {
   display: flex;
   flex-direction: column;
-  background-color: var(--color-background-health-turquoise-subtlest);
+  background-color: var(--channel-background-subtlest);
 
   img {
     display: block;

@@ -44,6 +44,16 @@ paths:
 - Row and column labels (`demo-row-label`, `demo-col-header`) and item captions are not headings.
 - Copy: sentence case. Figma names keep their Figma spelling (Primary, Label Only, XL, SM: Left Thumb, Section Header Branded). `·` lists properties (`3 Columns · Dark`), `—` adds a description (`Row — cut off on the right`). No `:` of our own.
 
+### Demo page alignment
+
+- One left edge per page: h1, intro, toolbar, h2, notes and samples all start on it (40 from the side panel). For a sample this is the **outer edge you see**: its surface box or preview stage, or the content itself when there is no box. Never let a box stick out to the left so that the text inside it lines up instead; the module's own 16 inset shows inside the box.
+- Never centre a sample, its container or its stage on the page (`margin-inline: auto`, `justify-content: center` on a wrapper).
+- Sample in the page `.container`: nothing to add, `scaffolding/_annotation.scss` left-aligns it.
+- Flush pages (`demo-page-body--flush`) have no page padding: add `demo-container-start` to the `.container`. Headings inside it go in `.demo-card-section`.
+- Never write a page-specific left margin for this.
+- Modules that run across the window with a centred row (Masthead, Navbar L2, Sticky Navbar): cap the live sample at the container's width (996), so the row does not float away from the edge. Live page previews: 1024 at most.
+- Stays centred: the viewport preview (`?frame`, `.demo-frame`), which reproduces a real page; content the module itself centres (Pagination, Toast, columnist `.layout-split--center`); samples inside the cells of a states grid.
+
 ## Mouse drag = swipe (demo only)
 
 - Every demo and project page with a sideways-scrolling row (Carousel track, Scroll Row: Tabs, Section Header tabs, Navbar L1, Sticky Navbar, Navbar L2) loads `<script src="../../scripts/scaffolding/demo-drag-swipe.js" defer></script>`.

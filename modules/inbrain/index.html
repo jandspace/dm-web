@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InBrain</title>
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../tokens/dm_tokens.css" />
+    <link rel="stylesheet" href="../../tokens/dm_typography_web_tokens.css" />
+    <link rel="stylesheet" href="../../styles/css/main.css" />
+    <script src="../../scripts/scaffolding/demo-nav.js" defer></script>
+  </head>
+  <body class="demo-page-body demo-page-body--flush demo-inbrain">
+    <div class="demo-card-page">
+      <h1 class="demo-page-h1">InBrain</h1>
+      <p class="demo-page-intro">
+        A feed of our own articles at the end of every article page, under the title “More stories”. It replaces the third-party Outbrain widget, so the layout is ours to change.
+        Figma: Web UI Kit › InBrain (10243:70749).
+        Three sets of eight Article Cards with an ad between them. MD+: two leads, then two rows of three. SM-XS: a lead and three SM: Left Thumb cards, twice.
+        A Fullwidth section of its own, after the article’s Alpha and Beta. Rules: <code>docs/5_Modules__17_InBrain.md</code>.
+      </p>
+    </div>
+
+    <div class="demo-vp-toolbar demo-vp-toolbar--sticky demo-vp-toolbar--page">
+      <div class="demo-vp-toolbar__row">
+        <span id="demo-vp-switch-label">Viewport</span>
+        <div class="demo-vp-toggle" role="group" aria-labelledby="demo-vp-switch-label" id="demo-vp-switch">
+          <button type="button" data-vp="live" aria-pressed="true">Live</button>
+          <button type="button" data-vp="xl" aria-pressed="false" hidden>XL ≥1580</button> <!-- XL-ON-HOLD -->
+          <button type="button" data-vp="lg" aria-pressed="false">LG ≥1024</button>
+          <button type="button" data-vp="md" aria-pressed="false">MD ≥768</button>
+          <button type="button" data-vp="sm" aria-pressed="false">SM-XS &lt;768</button>
+        </div>
+        <span class="demo-vp-status" id="demo-vp-status"></span>
+      </div>
+    </div>
+
+    <!-- InBrain: a Fullwidth section in the page container.
+         Structure:
+           section.layout-full.inbrain
+             header.section-header         More stories
+             .inbrain__set                 8 cards in desktop order: 2 × --md (leads), 6 × --sm-left
+             aside.ad-slot--in-page        MPU · MD 728×90 · LG 970×250, between sets -->
+    <main class="container demo-container-start" id="demo-groups">
+      <section class="layout-full inbrain" aria-labelledby="inbrain-title">
+        <header class="section-header">
+          <h2 class="section-header__title" id="inbrain-title">More stories</h2>
+        </header>
+        <div class="inbrain__set">
+          <article class="article-card article-card--md">
+            <div class="article-card__media">
+              <img src="../../assets/images/inbrain-01.jpg" alt="" />
+              <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
+            </div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-1">ANDREW NEIL: Healey was too busy boasting to explain how he'll pay up</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                <a class="article-card-metadata__comments" href="#comments-1" aria-label="819 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>819<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--md">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-02.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-2">'I can't lose you now': Katie Price begs her terminally ill mother to 'find the strength to stay'</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <span class="article-card-metadata__label">Ad Feature</span>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-03.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-3"><span class="badge badge--sm badge--highlight article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /><span class="badge__label">Exclusive</span></span> Fury as Ingham family share video in Auschwitz and break filming rules</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                <a class="article-card-metadata__comments" href="#comments-3" aria-label="616 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>616<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media">
+              <img src="../../assets/images/inbrain-04.jpg" alt="" />
+              <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
+            </div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-4">BBC chief: Put our news bulletins on Netflix to justify household fee</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                <a class="article-card-metadata__comments" href="#comments-4" aria-label="246 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>246<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-05.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-5">Here's what we're shopping from the new Heal's autumn homeware edit</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__affiliate" href="#affiliate" rel="sponsored noopener" target="_blank"><span class="article-card-metadata__affiliate-text">Affiliate Content</span><span class="icon icon--square-arrow-up-right article-card-metadata__affiliate-icon" aria-hidden="true"></span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-06.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-6"><span class="badge badge--sm article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /></span> How Putin's war has led to growth of 'Little Russia' on a Thai isle</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                <a class="article-card-metadata__comments" href="#comments-6" aria-label="191 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>191<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-07.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-7">What gives the BBC the right to censor Horrible Histories?</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                <a class="article-card-metadata__comments" href="#comments-7" aria-label="26 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>26<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-08.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-8">Helping families rise: The baking bus bringing families together</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <span class="article-card-metadata__label">Ad Feature</span>
+                <a class="article-card-metadata__comments" href="#comments-8" aria-label="3 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>3<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <aside class="ad-slot ad-slot--mpu ad-slot--in-page" aria-label="Advertisement">
+          <picture>
+            <source media="(min-width: 1024px)" srcset="../../assets/images/ad-placeholder-970x250.jpg" />
+            <source media="(min-width: 768px)" srcset="../../assets/images/ad-placeholder-728x90.jpg" />
+            <img src="../../assets/images/ad-placeholder-300x250.jpg" alt="" />
+          </picture>
+        </aside>
+        <div class="inbrain__set">
+          <article class="article-card article-card--md">
+            <div class="article-card__media">
+              <img src="../../assets/images/inbrain-09.jpg" alt="" />
+              <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
+            </div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-9"><span class="badge badge--sm article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /></span> NADINE DORRIES: Lessons we must learn from Sir Ranulph's ordeal</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                <a class="article-card-metadata__comments" href="#comments-9" aria-label="60 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>60<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--md">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-10.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-10"><span class="badge badge--sm badge--highlight article-headline__badge" data-theme="light"><span class="badge__label">Exclusive</span></span> Half of a semi-detached is illegally demolished by neighbour next door</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                <a class="article-card-metadata__comments" href="#comments-10" aria-label="1.4k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>1.4k<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-11.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-11"><span class="badge badge--sm article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /></span> DAVID PATRIKARAKOS: Iran's waging a shadow war against Britain</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-12.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-12">Labour figures pile pressure piles on PM to reverse Brexit immediately</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                <a class="article-card-metadata__comments" href="#comments-12" aria-label="2.2k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>2.2k<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-13.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-13">Disney On Ice returns next spring for an unforgettable live experience</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <span class="article-card-metadata__label">Ad Feature</span>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-14.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-14">Top 10 travel ideas to put on your radar now</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <span class="article-card-metadata__label">Ad Feature</span>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-15.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-15"><span class="badge badge--sm article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /></span> Paul Costelloe's son on being trained by the best</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-16.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-16">Ukraine uses 'zombie cars' to decimate Russian frontline positions</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                <a class="article-card-metadata__comments" href="#comments-16" aria-label="240 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>240<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <aside class="ad-slot ad-slot--mpu ad-slot--in-page" aria-label="Advertisement">
+          <picture>
+            <source media="(min-width: 1024px)" srcset="../../assets/images/ad-placeholder-970x250.jpg" />
+            <source media="(min-width: 768px)" srcset="../../assets/images/ad-placeholder-728x90.jpg" />
+            <img src="../../assets/images/ad-placeholder-300x250.jpg" alt="" />
+          </picture>
+        </aside>
+        <div class="inbrain__set">
+          <article class="article-card article-card--md">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-17.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-17">Cindy Crawford praised 'warrior' son Presley Gerber as family rallied around him before death at 27</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#showbiz"><span class="article-card-metadata__channel-text">Showbiz</span></a>
+                <a class="article-card-metadata__comments" href="#comments-17" aria-label="215 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>215<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--md">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-18.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-18">Harry's 'respect' for William following late Queen's death shows not all hope is lost, says expert</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#royals"><span class="article-card-metadata__channel-text">Royals</span></a>
+                <a class="article-card-metadata__comments" href="#comments-18" aria-label="690 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>690<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-19.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-19"><span class="badge badge--sm article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /></span> US Open viewers praise ESPN director for 'absolute cinema' moment with Pierce Brosnan</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#sport"><span class="article-card-metadata__channel-text">Sport</span></a>
+                <a class="article-card-metadata__comments" href="#comments-19" aria-label="102 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>102<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media">
+              <img src="../../assets/images/inbrain-20.jpg" alt="" />
+              <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
+            </div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-20">Trump slams Zelensky for war tactic claiming Ukrainian leader is 'hurting the world'</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                <a class="article-card-metadata__comments" href="#comments-20" aria-label="1.5k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>1.5k<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-21.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-21">Muddy autumn walks and red wine spills? This on-sale Hoover carpet cleaner could save your carpets</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__affiliate" href="#affiliate" rel="sponsored noopener" target="_blank"><span class="article-card-metadata__affiliate-text">Affiliate Content</span><span class="icon icon--square-arrow-up-right article-card-metadata__affiliate-icon" aria-hidden="true"></span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-22.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-22">The award-winning body oil that promises younger-looking limbs has been dubbed 'confidence in a bottle' - and it's on sale</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <span class="article-card-metadata__label">Ad Feature</span>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-23.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-23"><span class="badge badge--sm article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /></span> NIGEL FARAGE: The State pension is not a handout. To break the contract with retirees now is a betrayal</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                <a class="article-card-metadata__comments" href="#comments-23" aria-label="423 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>423<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media">
+              <img src="../../assets/images/inbrain-24.jpg" alt="" />
+              <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
+            </div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-24">Dakota Johnson appears to run out of patience as Anne Hathaway takes charge on Verity red carpet</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#showbiz"><span class="article-card-metadata__channel-text">Showbiz</span></a>
+                <a class="article-card-metadata__comments" href="#comments-24" aria-label="251 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>251<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Fixed-viewport preview: this page rendered in an iframe at the chosen width -->
+    <div class="demo-vp-stage" id="demo-vp-stage" hidden></div>
+
+    <script>
+      // Scaffolding only — viewport preview.
+      //   ?frame          page without chrome (rendered inside the viewport stage)
+      //   ?vp=xl|lg|md|sm preview at a fixed viewport width
+      (() => {
+        const params = new URLSearchParams(location.search);
+        if (params.has('frame')) {
+          document.body.classList.add('demo-frame');
+          return;
+        }
+
+        const VIEWPORTS = {
+          xl: { label: 'XL ≥1580', width: 1600 }, // XL-ON-HOLD
+          lg: { label: 'LG ≥1024', width: 1024 },
+          md: { label: 'MD ≥768', width: 768 },
+          sm: { label: 'SM-XS <768', width: 390 },
+        };
+
+        const toggle = document.getElementById('demo-vp-switch');
+        const status = document.getElementById('demo-vp-status');
+        const groups = document.getElementById('demo-groups');
+        const stage = document.getElementById('demo-vp-stage');
+        let iframe = null;
+        let width = 0;
+
+        const fit = () => {
+          if (!iframe || !iframe.contentDocument) return;
+          const scale = Math.min(1, (stage.parentElement.clientWidth - 32) / width);
+          const height = iframe.contentDocument.documentElement.scrollHeight;
+          iframe.height = height;
+          iframe.style.transform = `scale(${scale})`;
+          stage.style.width = `${width * scale}px`;
+          stage.style.height = `${height * scale}px`;
+          status.textContent = `${width}px preview · ${Math.round(scale * 100)}%`;
+        };
+
+        const select = (key) => {
+          const vp = VIEWPORTS[key];
+          toggle.querySelectorAll('button').forEach((b) => {
+            b.setAttribute('aria-pressed', String(b.dataset.vp === (vp ? key : 'live')));
+          });
+          const url = new URL(location.href);
+          if (vp) url.searchParams.set('vp', key);
+          else url.searchParams.delete('vp');
+          history.replaceState(null, '', url);
+
+          if (!vp) {
+            stage.hidden = true;
+            stage.replaceChildren();
+            iframe = null;
+            groups.hidden = false;
+            status.textContent = '';
+            return;
+          }
+
+          width = vp.width;
+          groups.hidden = true;
+          stage.hidden = false;
+          status.textContent = 'Loading…';
+          iframe = document.createElement('iframe');
+          iframe.src = 'index.html?frame';
+          iframe.width = width;
+          iframe.title = `InBrain at ${vp.label}`;
+          iframe.addEventListener('load', async () => {
+            await iframe.contentDocument.fonts.ready;
+            fit();
+            iframe.contentDocument.querySelectorAll('img').forEach((img) => img.addEventListener('load', fit));
+          });
+          stage.replaceChildren(iframe);
+        };
+
+        toggle.addEventListener('click', (event) => {
+          const button = event.target.closest('button[data-vp]');
+          if (button) select(button.dataset.vp);
+        });
+        window.addEventListener('resize', fit);
+        select(params.get('vp') || 'live');
+      })();
+    </script>
+  </body>
+</html>

@@ -15,6 +15,7 @@
 
 @use '../foundation/breakpoints' as bp;
 @use '../components/divider';
+@use 'video-player' as vpc;
 
 // ── Hover surface ─────────────────────────────────────────────────────────────
 // Figma "Article Card - Hover effect" — background/neutral/black, inset 8px
@@ -61,6 +62,36 @@
         opacity: $opacity;
         transform: scale(1);
       }
+    }
+  }
+}
+
+// ── Stacked SM card ───────────────────────────────────────────────────────────
+// A SM: Left Thumb card set as a stacked MD card: media 358:215 on top, 12px
+// between rows, play icon md. For modules whose list turns into columns from
+// MD (Article Group, InBrain).
+//   .module .article-card--sm-left { @include bp.respond-to(md) { @include article-card.stacked; } }
+
+@mixin stacked {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--spacing-12);
+
+  .article-card__body {
+    gap: var(--spacing-12);
+  }
+
+  .article-card__media {
+    width: auto;
+    aspect-ratio: 358 / 215;
+  }
+
+  .article-card__video {
+    bottom: var(--spacing-8);
+    left: var(--spacing-8);
+
+    .video-play {
+      @include vpc.play-size(md);
     }
   }
 }

@@ -1,0 +1,34 @@
+// ── Channel colour ────────────────────────────────────────────────────────────
+// One class sets the channel for everything inside it:
+//
+//   <html class="channel--sport">        or the article's own wrapper
+//
+// Default (no class): Home blue. Parts that follow it: Quote, Read more,
+// Newsletter Signup, Factbox, Author Preview, Poll, and an Article Group in the
+// Article Page Body. They use the variables, never a channel's token:
+//   --channel-background-subtlest   the tinted box
+//   --channel-background-base       accent: Read more in a Factbox, Poll bars and my ring
+//   --channel-border-subtle         Poll's border after a vote
+//   --channel-icon-base             the quote mark
+//
+// With data-theme, put the class on the same element or inside it (the colours
+// are worked out where the class is).
+
+@use 'sections';
+
+@mixin colours($colour) {
+  --channel-background-subtlest: var(--color-background-#{$colour}-subtlest);
+  --channel-background-base: var(--color-background-#{$colour}-base);
+  --channel-border-subtle: var(--color-border-#{$colour}-subtle);
+  --channel-icon-base: var(--color-icon-#{$colour}-base);
+}
+
+:root {
+  @include colours(home-blue);
+}
+
+@each $section, $colour in sections.$sections {
+  .channel--#{$section} {
+    @include colours($colour);
+  }
+}

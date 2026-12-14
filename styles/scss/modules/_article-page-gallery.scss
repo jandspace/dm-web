@@ -4,7 +4,8 @@
 //
 //   dialog.article-page-gallery[data-theme="light"]   Theme Pinned: scrim and
 //                                       controls keep their look in dark mode
-//     p.article-page-gallery__counter   "1 of 7", top centre (aria-live). Hidden on the end slide
+//     button.article-page-gallery__counter.btn   "1 of 7" (aria-live) + chevron, top centre:
+//                                       shows and hides the thumbnails. Hidden on the end slide
 //     button.article-page-gallery__close   Button Tertiary Light XL, icon only, top right
 //     .article-page-gallery__carousel.carousel.carousel--slide
 //       .carousel__track
@@ -16,15 +17,18 @@
 //         section.article-page-gallery__slide.article-page-gallery__end[data-theme="dark"]
 //           header.section-header                    "Popular gallery"
 //           .article-page-gallery__more              Next gallery + 3 gallery cards
-//       .carousel__nav--prev / --next                from Carousel — arrows only
+//       .carousel__nav--prev / --next                from Carousel — arrows only (MD+)
+//     .article-page-gallery__thumbs                  thumbnails along the bottom ([hidden]: put away)
+//       button[aria-current] > img (+ .video-play)   one per item: SM-XS 80 · MD+ 64, the one in view 80
 //
 // Carousel: only the arrows, swipe and stepping are borrowed. No dots, no
 // autoplay — the counter says where the reader is.
 //
-// Media box (the hard part): image + caption sit in the middle of the slide
-// and never leave it. The slide keeps 88px at the top (Figma: 32 + the 48px
-// "Empty field" + 8 — the 84px header, close button and counter, stays clear),
-// 32px at the bottom and the side padding below. Inside that, the media fills
+// Media box (the hard part): image + caption sit in the middle
+// of the screen and never leave it. The slide keeps at least 88px at the top
+// (Figma: 32 + the 48px "Empty field" + 8 — the 84px header, close button and
+// counter, stays clear), 32px at the bottom (112 with thumbnails: the row's
+// height) and the side padding below. Inside that, the media fills
 // as much as it can — larger than its file too — up to 1280 × 1280, and gives
 // up height to the caption.
 //   --gallery-ratio (width / height, set on the media from the CMS size; video
@@ -33,7 +37,7 @@
 //   caption leaves (flex shrink); aspect-ratio gives the width. Same rule for
 //   image and video.
 //
-// Side padding: SM-XS 0 (full bleed; arrows over the media, as Figma) · MD 32
+// Side padding: SM-XS 0 (full bleed; no arrows: swipe) · MD 32
 // · LG 64 (clear of the arrows: 8 + 40 + 16).
 //
 // End slide: "Popular gallery" — three gallery cards and Next gallery.
@@ -44,10 +48,13 @@
 // Reference: Figma Web UI Kit › Article Page - Media Gallery (9964:135193)
 
 @use '../foundation/breakpoints' as bp;
+@use '../components/scroll-row';
+@use 'video-player' as vpc;
 
 .article-page-gallery {
   --gallery-side: 0px;
   --gallery-top: 88px; // 32 + Figma "Empty field" 48 + 8: clear of the 84px header
+  --gallery-bottom: var(--spacing-32);
   --gallery-max: 1280px;
 
   width: 100%;
@@ -77,30 +84,59 @@
   }
 }
 
+.article-page-gallery:has(.article-page-gallery__thumbs:not([hidden])) {
+  --gallery-bottom: 112px; // the row
+}
+
 // Page under the open gallery does not scroll
 html:has(.article-page-gallery[open]) {
   overflow: hidden;
+}
+
+// ── Open and close ────────────────────────────────────────────────────────────
+// The article's photo grows into the gallery and shrinks back (the script names
+// it gallery-photo); everything else cross-fades (browser default, 250ms).
+// Only the gallery's picture is drawn, cropped to the moving box: a cropped
+// photo in the article opens up with no jump.
+
+::view-transition-group(gallery-photo) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+::view-transition-old(gallery-photo),
+::view-transition-new(gallery-photo) {
+  height: 100%;
+  overflow: clip;
+  object-fit: cover;
+  animation: none;
+}
+
+html:has(.article-page-gallery[open])::view-transition-old(gallery-photo),
+html:not(:has(.article-page-gallery[open]))::view-transition-new(gallery-photo) {
+  display: none;
 }
 
 // ── Header ────────────────────────────────────────────────────────────────────
 
 .article-page-gallery__counter {
   position: absolute;
-  top: var(--spacing-16);
+  top: 19px; // centred on the close button
   left: 50%;
   z-index: 1;
-  display: flex;
-  align-items: center;
-  height: 52px; // centred on the close button
-  margin: 0;
   transform: translateX(-50%);
-  font-weight: var(--typography-font-weight-semibold);
-  color: var(--color-text-neutral-grey-light);
-  white-space: nowrap;
 
-  .article-page-gallery[data-end] & {
-    visibility: hidden;
+  .icon {
+    transition: rotate 250ms ease;
   }
+
+  &[aria-expanded='true'] .icon {
+    rotate: 180deg;
+  }
+}
+
+.article-page-gallery[data-end] :is(.article-page-gallery__counter, .article-page-gallery__thumbs) {
+  visibility: hidden;
 }
 
 .article-page-gallery__close {
@@ -113,7 +149,13 @@ html:has(.article-page-gallery[open]) {
 // ── Carousel ──────────────────────────────────────────────────────────────────
 
 .article-page-gallery__carousel {
+  --carousel-nav: none; // SM-XS: swipe or thumbnails
+
   height: 100%;
+
+  @include bp.respond-to(md) {
+    --carousel-nav: block;
+  }
 }
 
 .article-page-gallery__slide {
@@ -125,7 +167,24 @@ html:has(.article-page-gallery[open]) {
   gap: var(--spacing-8);
   height: 100%;
   margin: 0;
-  padding: var(--gallery-top) var(--gallery-side) var(--spacing-32);
+  padding: 0 var(--gallery-side);
+
+  // The room above and below: equal, so the block is centred on the screen,
+  // until one side is down to its minimum (8 less here: the flex gap)
+  &::before,
+  &::after {
+    content: '';
+    flex: 1 0 0;
+  }
+
+  &::before {
+    min-height: calc(var(--gallery-top) - var(--spacing-8));
+  }
+
+  &::after {
+    min-height: calc(var(--gallery-bottom) - var(--spacing-8));
+    transition: min-height 250ms ease; // the picture makes room as the row slides
+  }
 }
 
 .article-page-gallery__media {
@@ -165,6 +224,75 @@ img.article-page-gallery__media {
   text-align: center;
 }
 
+// ── Thumbnails ────────────────────────────────────────────────────────────────
+// Centred; a row that does not fit scrolls from its start. It slides up from the
+// bottom edge and back down; [hidden] waits for the slide to end.
+
+.article-page-gallery__thumbs {
+  @include scroll-row.row;
+
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  gap: var(--spacing-8);
+  height: 112px;
+  padding: var(--spacing-16);
+  transition:
+    translate 250ms ease,
+    display 250ms allow-discrete;
+
+  &[hidden] {
+    display: none;
+    translate: 0 100%;
+  }
+
+  @starting-style {
+    translate: 0 100%;
+  }
+
+  > button {
+    position: relative;
+    flex: none;
+    width: 80px;
+    height: 80px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+
+    @include bp.respond-to(md) {
+      &:not([aria-current]) {
+        width: 64px;
+        height: 64px;
+      }
+    }
+
+    &[aria-current] {
+      box-shadow: 0 0 0 2px var(--color-border-neutral-lightest);
+    }
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .video-play {
+    @include vpc.play-size(xs);
+
+    position: absolute;
+    inset: 0;
+    margin: auto;
+  }
+}
+
 // ── End slide ─────────────────────────────────────────────────────────────────
 // Theme Pinned dark. Card surface: Figma effect/translucent-dark/subtle (black
 // 20%) — in dark mode that token turns white, so background/shade/pale (black
@@ -172,9 +300,15 @@ img.article-page-gallery__media {
 
 .article-page-gallery__end {
   justify-content: safe center;
+  padding-block: var(--gallery-top) var(--spacing-32);
   overflow-y: auto;
   overscroll-behavior: contain;
   color: var(--color-text-neutral-darker); // resolved here, so the cards take the dark value
+
+  &::before,
+  &::after {
+    content: none;
+  }
 
   > * {
     width: min(100%, 1024px); // Figma Modal Content max width
@@ -245,6 +379,12 @@ img.article-page-gallery__media {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .article-page-gallery__thumbs,
+  .article-page-gallery__slide::after,
+  .article-page-gallery__counter .icon {
+    transition: none;
+  }
+
   .article-page-gallery::backdrop {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;

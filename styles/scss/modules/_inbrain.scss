@@ -1,0 +1,88 @@
+// ── InBrain ───────────────────────────────────────────────────────────────────
+// "More stories": a feed of our own articles at the end of every article page.
+// Replaces the third-party Outbrain widget. Built from library parts only:
+//
+//   section.layout-full.inbrain         a Fullwidth section of its own, after the
+//                                        article's Alpha + Beta
+//     header.section-header             "More stories"
+//     .inbrain__set                     8 cards, in desktop order:
+//       article.article-card--md          × 2   leads (cards 1-2)
+//       article.article-card--sm-left     × 6   cards 3-8
+//     aside.ad-slot--mpu.ad-slot--in-page       between sets
+//     .inbrain__set …
+//
+// Layout of a set:
+//   SM-XS  one column: lead, three SM: Left Thumb cards, lead, three more
+//   MD+    three rows: 2 leads · 3 cards · 3 cards (stacked, media on top)
+//
+// Headlines H5 at every breakpoint.
+//
+// Reference: Figma Web UI Kit › InBrain (10243:70749)
+
+@use '../foundation/breakpoints' as bp;
+@use '../components/divider';
+@use 'article-card';
+
+.inbrain {
+  background-color: var(--color-background-neutral-lightest);
+}
+
+.inbrain__set {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  // Closes the set above an ad (the last card has no keyline of its own)
+  &:not(:last-child)::after {
+    @include divider.divider;
+
+    z-index: 1; // above the cards reordered at SM-XS
+  }
+
+  @include bp.respond-to(md) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  // SM-XS: the second lead follows the first three cards. The HTML keeps the
+  // desktop order, where the keyboard is used.
+  > :nth-child(2),
+  > :nth-child(n + 6) {
+    order: 1;
+
+    @include bp.respond-to(md) {
+      order: 0;
+    }
+  }
+
+  > .article-card--md {
+    @include bp.respond-to(md) {
+      grid-column: span 3;
+    }
+  }
+
+  > .article-card--sm-left {
+    @include bp.respond-to(md) {
+      @include article-card.stacked;
+
+      grid-column: span 2;
+    }
+  }
+
+  // MD+: one keyline across each row, drawn by the row's last card (it paints
+  // over its neighbours) and stretched left over the cards before it
+  @include bp.respond-to(md) {
+    > .article-card::after {
+      display: none;
+    }
+
+    > :nth-child(2)::after {
+      display: block;
+      left: calc(-100% + var(--spacing-16));
+    }
+
+    > :nth-child(5)::after {
+      display: block;
+      left: calc(-200% + var(--spacing-16));
+    }
+  }
+}

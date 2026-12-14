@@ -45,7 +45,7 @@ Code: `styles/scss/modules/_poll.scss` · behaviour `scripts/modules/poll.js` ·
 | Part | Markup | Style |
 |---|---|---|
 | Widget | `aside.poll` | 16 inset, `background/neutral/lightest`, keyline under it (16 in from each end), none on the last child of its parent — like a card. In the Article Page Body: no inset, no keyline (the body's inset does it) |
-| Box | `div.poll__box` | `--poll-color` (channel `subtlest`), radius 8, padding 16 |
+| Box | `div.poll__box` | `background/{channel}/subtlest`, radius 8, padding 16 |
 | Image | `div.media.media--large.poll__image` | Optional. Article Card XL crop (358:215). Single: full-bleed at the top; its last 48 fades into the box until a vote. Double: 16 in, radius 4, no fade |
 | Question | `h3.h4.article-headline` | H4 Semibold, starting with the Editorial Badge |
 | Badge | `span.badge.badge--md.badge--feature.article-headline__badge` | Editorial Badge Feature MD, "Poll" after the icon |
@@ -62,17 +62,13 @@ Code: `styles/scss/modules/_poll.scss` · behaviour `scripts/modules/poll.js` ·
 
 ## 2. Channel colour
 
-Three variables, default News cyan (as Figma):
+`.channel--{section}` on the poll or anything above it (`foundation/_channel.scss`); no class: Home blue. Figma draws News cyan as its example.
 
-```scss
-.poll {
-  --poll-color: var(--color-background-sport-green-subtlest);
-  --poll-accent: var(--color-background-sport-green-base);
-  --poll-border: var(--color-border-sport-green-subtle);
-}
-```
-
-`--poll-accent` draws the result bar and the ring round my answer (Figma `border/news-cyan/base`, the same colour).
+| | Token |
+|---|---|
+| Box | `background/{channel}/subtlest` |
+| Result bar, ring round my answer | `background/{channel}/base` |
+| Box border after a vote | `border/{channel}/subtle` |
 
 ## 3. Voting
 
@@ -81,11 +77,11 @@ Three variables, default News cyan (as Figma):
 - A tap on an answer counts it (+1 to its `data-votes`) and shows the results, the summary, the share row and the newsletter form.
 - **Change of mind:** a tap on another answer moves the vote (-1 from the old answer, +1 to the new), moves the ring and tick, and plays the results again from 0, numbers and summary updated. 
 - **Undo:** a tap on my own answer takes the vote back (-1) and returns the poll to its first state: no results, summary, share row and newsletter hidden, nothing marked.
-- **Every answer:** a result bar from the left, `--poll-accent` at 25% opacity, as wide as its share, under the label. On the right, 8 in: share Label MD Bold, under it `ico-person-outline` 12 (my answer: `ico-person-tick`) and the votes, Label XXSM `text/neutral/grey-dark` (my answer Semibold). They take only the width they need; the label gets the rest, 8 apart (Figma keeps a fixed 96 on the right).
+- **Every answer:** a result bar from the left, the channel's `base` at 25% opacity, as wide as its share, under the label. On the right, 8 in: share Label MD Bold, under it `ico-person-outline` 12 (my answer: `ico-person-tick`) and the votes, Label XXSM `text/neutral/grey-dark` (my answer Semibold). They take only the width they need; the label gets the rest, 8 apart (Figma keeps a fixed 96 on the right).
 - **Shares** are whole numbers that always add up to 100: rounded down, then the points left over go to the largest remainders (247,682 / 555,174 / 197,144 = 25 / 55 / 20, not 25 / 56 / 20).
-- **Box:** turns `background/neutral/lighter` with a 1px border inside in `--poll-border` (channel `border/{channel}/subtle`); the channel colour stays in the border, the bars and my ring.
+- **Box:** turns `background/neutral/lighter` with a 1px border inside in `border/{channel}/subtle`; the channel colour stays in the border, the bars and my ring.
 - **Every answer:** 2px ring outside the button (Figma stroke Outside), `border/neutral/lightest`.
-- **My answer** (`aria-pressed="true"`): the ring in `--poll-accent`, `ico-tick-circle` 16 before the label (4 apart, on the first line).
+- **My answer** (`aria-pressed="true"`): the ring in the channel's `base`, `ico-tick-circle` 16 before the label (4 apart, on the first line).
 - **Animation:** the bars grow from 0 to their share (600ms, ease-out) while each % counts up from 0 over the same time. Reduced motion: both land at once.
 - A poll already answered (an answer with `aria-pressed="true"` in the HTML) opens on its results, without the animation.
 

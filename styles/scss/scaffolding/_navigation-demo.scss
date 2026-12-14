@@ -7,6 +7,13 @@
   margin-bottom: var(--spacing-48);
 }
 
+// Live bars at the container's width (LG): on the site they run across the
+// window with the row centred, which here would leave the content floating away
+// from the headings' left edge
+.demo-nav-page:not(.demo-frame) :is(.masthead, .navbar-l2, .masthead-sticky) {
+  max-width: 996px;
+}
+
 // Inside the viewport stage (?frame): the masthead only, edge to edge, on the
 // page surface (lightest) as on the site
 .demo-frame.demo-nav-page {
@@ -35,7 +42,7 @@
   }
 
   &[data-vp='xl'] .masthead-sticky { width: 1600px; } // XL-ON-HOLD
-  &[data-vp='lg'] .masthead-sticky { width: 1024px; }
+  &[data-vp='lg'] .masthead-sticky { width: 1024px; max-width: 100%; }
   &[data-vp='md'] .masthead-sticky { width: 768px; }
   &[data-vp='xs'] .masthead-sticky { display: none; }
 }

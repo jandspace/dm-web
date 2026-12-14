@@ -13,7 +13,7 @@
 //       h2.h4                                    "Read more" (Bold)
 //       ul > li > span.icon.icon--arrow-right-light + a.h5   badge allowed in the link
 //
-// Box: background/home-blue/subtlest, radius 8. In a Factbox it turns to the
+// Box: the channel's subtlest (foundation/_channel.scss), radius 8. In a Factbox it turns to the
 // Factbox accent (see _article-page-factbox.scss).
 //
 // Reference: Figma Web UI Kit › Article page - Read more (1096:41286),
@@ -25,7 +25,7 @@
 .article-page-read-more {
   overflow: hidden;
   border-radius: var(--border-radius-8);
-  background-color: var(--color-background-home-blue-subtlest);
+  background-color: var(--channel-background-subtlest);
   color: var(--color-text-neutral-darker); // resolved here, so data-theme="dark" flips it
 
   h2 {

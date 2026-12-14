@@ -72,6 +72,7 @@ Every Foundation, Component and Module demo page looks the same around its sampl
 - Never add a page-specific heading class (`demo-<page>__set`, `__title`, `__group`) or copy heading styles into a page's SCSS. Fix spacing quirks (grid gaps, wrappers) in that page's scaffolding SCSS so the visible gap stays 56 / 40.
 - Module group titles are Lora H2 too, not small grey labels. Row / column labels and item captions are not headings.
 - **Heading copy:** sentence case; Figma names keep their Figma spelling (Primary, Label Only, XL, SM: Left Thumb). `·` lists properties, `—` adds a description, no `:` of our own.
+- **Samples are left-aligned**, never centred on the page: the outer edge you see (surface box, stage, or the content when there is no box) starts on the h1's left edge. `.container` is already handled (`.claude/rules/html.md` › Demo page alignment).
 - **Side panel links** (`scaffolding/_demo-nav.scss`): text `--color-text-neutral-grey-dark`; hover background `--color-background-neutral-lighter`; current page (`aria-current="page"`) background `--color-background-neutral-light`, text `--color-text-neutral-darker`.
 
 ---

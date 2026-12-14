@@ -24,9 +24,9 @@
   <body class="demo-page-body">
     <h1 class="demo-page-h1">Article Page Gallery</h1>
     <p class="demo-page-intro">
-      The article's images and videos, full screen over the page. On the article page it opens from the gallery count on
-      the lead image or from an image in the body, at that item. Arrows, swipe or ← / → move between items; Esc or the
-      close button closes it. After the last item: Popular gallery (three gallery cards) and Next gallery.
+      The article's images and videos, full screen over the page. On the article page it opens from the lead image
+      or from an image in the body, at that item. Arrows, swipe or ← / → move between items; the counter shows and hides
+      the thumbnails; Esc or the close button closes it. After the last item: Popular gallery (three gallery cards) and Next gallery.
       Figma: Web UI Kit › Article Page - Media Gallery (<code>9964:135193</code>). Doc:
       <code>docs/5_Modules__13_Article-Page-Gallery.md</code>.
     </p>
@@ -64,6 +64,13 @@
             </div>
             <span class="demo-vp-status" id="demo-vp-status"></span>
           </div>
+          <div class="demo-vp-toolbar__row">
+            <span id="demo-thumbs-label">Thumbnails</span>
+            <div class="demo-vp-toggle" role="group" aria-labelledby="demo-thumbs-label" id="demo-thumbs">
+              <button type="button" data-thumbs="on" aria-pressed="true">On</button>
+              <button type="button" data-thumbs="off" aria-pressed="false">Off</button>
+            </div>
+          </div>
         </div>
         <h3 class="demo-subsection-title">Image</h3>
         <div class="demo-vp-stage" data-slide="0"></div>
@@ -75,12 +82,12 @@
     </main>
 
     <dialog class="article-page-gallery" id="gallery-demo" aria-label="Gallery" tabindex="-1" data-theme="light">
-      <p class="article-page-gallery__counter label-md" aria-live="polite">1 of 7</p>
+      <button type="button" class="article-page-gallery__counter btn btn-quaternary-dark btn--lg" title="Thumbnails" aria-expanded="true" aria-controls="gallery-demo-thumbs"><span aria-live="polite">1 of 7</span><span class="icon icon--chevron-down" aria-hidden="true"></span></button>
       <button type="button" class="article-page-gallery__close btn btn-tertiary-light btn--xl btn--icon-only" aria-label="Close gallery"><span class="icon icon--xmark-light" aria-hidden="true"></span></button>
       <div class="article-page-gallery__carousel carousel carousel--slide">
         <div class="carousel__track">
           <figure class="article-page-gallery__slide">
-            <img class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-01.jpg" alt="" width="1024" height="768" />
+            <img loading="lazy" class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-01.jpg" alt="" width="1024" height="768" />
             <figcaption class="article-page-gallery__caption text-md">Article page default paragraph in Body 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet.</figcaption>
           </figure>
           <figure class="article-page-gallery__slide">
@@ -102,11 +109,11 @@
             <figcaption class="article-page-gallery__caption text-md">A portrait video. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet.</figcaption>
           </figure>
           <figure class="article-page-gallery__slide">
-            <img class="article-page-gallery__media" style="--gallery-ratio: 628 / 942" src="../../assets/images/article-card-placeholder-portrait.jpg" alt="" width="628" height="942" />
+            <img loading="lazy" class="article-page-gallery__media" style="--gallery-ratio: 628 / 942" src="../../assets/images/article-card-placeholder-portrait.jpg" alt="" width="628" height="942" />
             <figcaption class="article-page-gallery__caption text-md">A portrait image. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</figcaption>
           </figure>
           <figure class="article-page-gallery__slide">
-            <img class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-02.jpg" alt="" width="1024" height="768" />
+            <img loading="lazy" class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-02.jpg" alt="" width="1024" height="768" />
             <figcaption class="article-page-gallery__caption text-md">Article page default paragraph in Body 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. Pellentesque nisi orci, placerat nec varius urna, dictum sapien nec suscipit vestibulum.</figcaption>
           </figure>
           <figure class="article-page-gallery__slide">
@@ -128,11 +135,11 @@
             <figcaption class="article-page-gallery__caption text-md">A landscape video. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</figcaption>
           </figure>
           <figure class="article-page-gallery__slide">
-            <img class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-03.jpg" alt="" width="1024" height="768" />
+            <img loading="lazy" class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-03.jpg" alt="" width="1024" height="768" />
             <figcaption class="article-page-gallery__caption text-md">Article page default paragraph in Body 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit.</figcaption>
           </figure>
           <figure class="article-page-gallery__slide">
-            <img class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-04.jpg" alt="" width="1024" height="768" />
+            <img loading="lazy" class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-04.jpg" alt="" width="1024" height="768" />
             <figcaption class="article-page-gallery__caption text-md">Article page default paragraph in Body 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl.</figcaption>
           </figure>
           <section class="article-page-gallery__slide article-page-gallery__end" data-theme="dark" aria-labelledby="gallery-demo-more">
@@ -145,7 +152,7 @@
                   <h2 class="section-header__title"><a class="section-header__link" href="#next-gallery"><span class="section-header__text">Next gallery<span class="section-header__arrow btn btn-quaternary-neutral btn--icon-only" aria-hidden="true"><span class="icon icon--arrow-right-light" aria-hidden="true"></span></span></span></a></h2>
                 </header>
                 <article class="article-card article-card--sm-left article-card--no-keyline">
-                  <div class="article-card__media"><img src="../../assets/images/article-card-carousel-05.jpg" alt="" /></div>
+                  <div class="article-card__media"><img loading="lazy" src="../../assets/images/article-card-carousel-05.jpg" alt="" /></div>
                   <div class="article-card__body">
                     <h3 class="h6 article-headline"><a class="article-card__link" href="#next-gallery">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
                   </div>
@@ -153,9 +160,9 @@
               </section>
               <article class="article-card article-card--no-keyline">
                 <div class="article-page-gallery__preview">
-                  <img src="../../assets/images/article-card-carousel-03.jpg" alt="" />
-                  <img src="../../assets/images/article-card-carousel-04.jpg" alt="" />
-                  <img src="../../assets/images/article-card-carousel-05.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-03.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-04.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-05.jpg" alt="" />
                   <span class="btn btn-tertiary-light" data-theme="light"><span class="icon icon--20 icon--photos-three" aria-hidden="true"></span>99</span>
                 </div>
                 <div class="article-card__body">
@@ -164,9 +171,9 @@
               </article>
               <article class="article-card article-card--no-keyline">
                 <div class="article-page-gallery__preview">
-                  <img src="../../assets/images/article-card-carousel-02.jpg" alt="" />
-                  <img src="../../assets/images/article-card-carousel-01.jpg" alt="" />
-                  <img src="../../assets/images/article-card-carousel-03.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-02.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-01.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-03.jpg" alt="" />
                   <span class="btn btn-tertiary-light" data-theme="light"><span class="icon icon--20 icon--photos-three" aria-hidden="true"></span>99</span>
                 </div>
                 <div class="article-card__body">
@@ -175,9 +182,9 @@
               </article>
               <article class="article-card article-card--no-keyline">
                 <div class="article-page-gallery__preview">
-                  <img src="../../assets/images/article-card-placeholder.jpg" alt="" />
-                  <img src="../../assets/images/article-card-carousel-04.jpg" alt="" />
-                  <img src="../../assets/images/article-card-carousel-01.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-placeholder.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-04.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-01.jpg" alt="" />
                   <span class="btn btn-tertiary-light" data-theme="light"><span class="icon icon--20 icon--photos-three" aria-hidden="true"></span>99</span>
                 </div>
                 <div class="article-card__body">
@@ -190,6 +197,15 @@
         <div class="carousel__nav carousel__nav--prev"><button type="button" class="btn btn-tertiary-neutral btn--icon-only" aria-label="Previous"><span class="icon icon--arrow-left-light" aria-hidden="true"></span></button></div>
         <div class="carousel__nav carousel__nav--next"><button type="button" class="btn btn-tertiary-neutral btn--icon-only" aria-label="Next"><span class="icon icon--arrow-right-light" aria-hidden="true"></span></button></div>
       </div>
+      <div class="article-page-gallery__thumbs" id="gallery-demo-thumbs">
+        <button type="button" aria-label="Go to image 1 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-01.jpg" alt="" width="64" height="64" /></button>
+        <button type="button" aria-label="Go to video 2 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-02.jpg" alt="" width="64" height="64" /><span class="video-play" aria-hidden="true"><span class="icon icon--media-play"></span></span></button>
+        <button type="button" aria-label="Go to image 3 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-03.jpg" alt="" width="64" height="64" /></button>
+        <button type="button" aria-label="Go to image 4 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-04.jpg" alt="" width="64" height="64" /></button>
+        <button type="button" aria-label="Go to video 5 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-05.jpg" alt="" width="64" height="64" /><span class="video-play" aria-hidden="true"><span class="icon icon--media-play"></span></span></button>
+        <button type="button" aria-label="Go to image 6 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-06.jpg" alt="" width="64" height="64" /></button>
+        <button type="button" aria-label="Go to image 7 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-07.jpg" alt="" width="64" height="64" /></button>
+      </div>
     </dialog>
 
     <script>
@@ -199,7 +215,10 @@
       if (params.has('frame')) {
         const open = document.querySelector('[data-gallery]');
         open.dataset.galleryIndex = params.get('slide') || 0;
-        addEventListener('load', () => open.click());
+        addEventListener('load', () => {
+          open.click();
+          if (params.get('thumbs') === 'off') document.querySelector('.article-page-gallery__counter').click();
+        });
       } else {
         const VIEWPORTS = {
           xl: { label: 'XL ≥1580', width: 1600, height: 900 }, // XL-ON-HOLD
@@ -210,7 +229,9 @@
         const toggle = document.getElementById('demo-vp-switch');
         const status = document.getElementById('demo-vp-status');
         const stages = [...document.querySelectorAll('.demo-vp-stage')];
+        const thumbsToggle = document.getElementById('demo-thumbs');
         let vpKey = 'lg';
+        let thumbs = 'on';
 
         const fit = () => {
           const { width, height } = VIEWPORTS[vpKey];
@@ -227,9 +248,10 @@
         const show = () => {
           const vp = VIEWPORTS[vpKey];
           toggle.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vp === vpKey)));
+          thumbsToggle.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.thumbs === thumbs)));
           stages.forEach((stage) => {
             const iframe = document.createElement('iframe');
-            iframe.src = `index.html?frame&slide=${stage.dataset.slide}`;
+            iframe.src = `index.html?frame&slide=${stage.dataset.slide}&thumbs=${thumbs}`;
             iframe.width = vp.width;
             iframe.height = vp.height;
             iframe.title = `Gallery at ${vp.label}`;
@@ -242,6 +264,12 @@
           const button = event.target.closest('[data-vp]');
           if (!button) return;
           vpKey = button.dataset.vp;
+          show();
+        });
+        thumbsToggle.addEventListener('click', (event) => {
+          const button = event.target.closest('[data-thumbs]');
+          if (!button) return;
+          thumbs = button.dataset.thumbs;
           show();
         });
         new ResizeObserver(fit).observe(stages[0].parentElement);

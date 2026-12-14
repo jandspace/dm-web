@@ -12,7 +12,7 @@
 //
 // Single (Vertical): button full width — any width, and the Two Columns insert.
 // Double (Landscape, --landscape): button at its Figma width (224), left.
-// Box: background/money-purple/subtlest, radius 8.
+// Box: the channel's subtlest (foundation/_channel.scss), radius 8.
 //
 // Reference: Figma Web UI Kit › Article page - Author Preview (10061:63465)
 
@@ -22,7 +22,7 @@
   gap: var(--spacing-8);
   padding: var(--spacing-16);
   border-radius: var(--border-radius-8);
-  background-color: var(--color-background-money-purple-subtlest);
+  background-color: var(--channel-background-subtlest);
 
   > * {
     margin: 0;

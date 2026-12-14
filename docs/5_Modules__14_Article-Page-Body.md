@@ -64,7 +64,7 @@ Both sit in Alpha, after `header.article-page-header`. Each carries its own 16px
 | Paragraph — Disclaimer | `p.text-xxsm.article-page-body__disclaimer` | Text XXSM (12) italic, `text/neutral/dark` (commercial notes) |
 | Heading | `h2.h2` … `h5.h5` | Utility classes (Semibold, 1.2) |
 | Bullets | `ul.article-page-body__bullets` | Text md, `text/neutral/dark`; 8px dot `icon/neutral/grey-dark`; 12 between items |
-| Quote | `blockquote.article-page-body__quote` | Lora text md on `background/news-cyan/subtlest`, radius 8, padding 12 12 16; mark `icon/news-cyan/base` 24; text 24 in |
+| Quote | `blockquote.article-page-body__quote` | Lora text md on the channel colour (§ Channel colour), radius 8, padding 12 12 16; mark `icon/{channel}/base` 24; text 24 in |
 | Image | `figure.article-page-body__image` | See below |
 
 - Links in paragraphs and bullets: Semibold, `text/interaction-primary/default` (hover `-hover`), underlined.
@@ -75,7 +75,7 @@ Both sit in Alpha, after `header.article-page-header`. Each carries its own 16px
 
 - One photo keeps its own ratio (CMS crop). Two or three share one row, 8 apart, 276 tall (MD+ 448), cropped to fill (`object-fit: cover`).
 - Each photo is a button: a click opens the Article Page Gallery (`data-gallery`) at that photo (`data-gallery-index`, its slide in the gallery, 0-based). The button's `aria-label` names it ("Open gallery at image 4 of 7"), so the photo takes `alt=""`.
-- Gallery count: an indicator, not a control — `span` drawn as Button Tertiary Light rect, 8 in from the bottom right of the photos, hidden from screen readers (the label says it).
+- Gallery count: an indicator, not a control — `span` drawn as Button Tertiary Light rect, 8 in from the bottom right of the photos, hidden from screen readers (the label says it). A click on it goes to the photo under it.
 - Caption: Label SM Semibold, `text/neutral/darker`, 8 above and below, keyline (`border/translucent-dark/pale`) under it.
 - SM-XS: photos full bleed, caption keeps the 16 inset.
 
@@ -85,19 +85,33 @@ Boxes the editor drops between blocks. Each gets 16 more space above (32), like 
 
 | Insert | Markup | Style |
 |---|---|---|
-| Read more | `aside.article-page-read-more[--landscape]` > `h2.h4` + `article.article-card.article-card--md` | `background/home-blue/subtlest`, radius 8; title H4 Bold; the card transparent, no keyline. Double: MD+ media 228 left |
+| Read more | `aside.article-page-read-more[--landscape]` > `h2.h4` + `article.article-card.article-card--md` | Channel colour, radius 8; title H4 Bold; the card transparent, no keyline. Double: MD+ media 228 left |
 | Read more Headline Only | `section.article-page-related` > `h2.h4` + `ul > li` (arrow icon + `a.h5`) | Keyline above and below (end to end); H5 links, 16 apart; M+ badge allowed |
-| Newsletter Signup | `aside.article-page-newsletter[--landscape]` > banner `img` + `__body` (h2.h4, p, `form.input.input-group.input--sm`, `p.__legal`) | Channel colour `background/health-turquoise/subtlest`, square corners on purpose (decided 2026-12-10). Button "Sign up", sentence case like other buttons (Figma reads "Sign Up"). Double: MD+ banner 224 wide on the left (`picture` swaps in the square crop) |
-| Factbox | `aside.article-page-factbox` > `div.article-page-body` + `__actions` (Share) + `button.__more` | Body blocks inside; the channel's `subtlest` background (`--factbox-color`, default `--color-background-lifestyle-azure-subtlest`), radius 8. A Read more inside: the channel's `base` (`--factbox-accent`), lightest text. SM-XS: 460 tall with "Read more" over a fade until opened (script sets `data-state`); MD+ always open |
-| Author Preview | `aside.article-page-author[--landscape]` | Meet the author H5 Bold link; Quote Headline in Lora H4 + Columnist Profile Photo lg; preview Label XSM; newsletter line Label SM; Button Primary Neutral SM (`btn-neutral`, tentative). `background/money-purple/subtlest`, radius 8. Double: button 224 min, left |
+| Newsletter Signup | `aside.article-page-newsletter[--landscape]` > banner `img` + `__body` (h2.h4, p, `form.input.input-group.input--sm`, `p.__legal`) | Channel colour, square corners on purpose (decided 2026-12-10). Button "Sign up", sentence case like other buttons (Figma reads "Sign Up"). Double: MD+ banner 224 wide on the left (`picture` swaps in the square crop) |
+| Factbox | `aside.article-page-factbox` > `div.article-page-body` + `__actions` (Share) + `button.__more` | Body blocks inside; channel colour, radius 8. A Read more inside: the channel's `base`, lightest text, which keeps its colour on hover; in a Double factbox (across Alpha) it is `--landscape`, in a Single one it is not; the hover surface is white at 10%, as Banner Story's Secondary Stories. SM-XS: 460 tall with "Read more" over a fade until opened (script sets `data-state`); MD+ always open |
+| Author Preview | `aside.article-page-author[--landscape]` | Meet the author H5 Bold link; Quote Headline in Lora H4 + Columnist Profile Photo lg; preview Label XSM; newsletter line Label SM; Button Primary Neutral SM (`btn-neutral`, tentative). Channel colour, radius 8. Double: button 224 min, left |
 | Shopping Card | `article.article-card.article-page-shopping[--landscape]` | Article Card (hover, keyline, whole card links) pulled out 16 each side so the text lines up. Image at its own ratio; text Label XSM at every breakpoint; price row: now price `span.h3`, then free text by the editor (`<s>RRP</s>`, "Save £10.00"); Shop now Button Primary SM. Double: MD+ square image left |
 | Poll | `aside.poll[.poll--landscape]` | The Poll module (`docs/5_Modules__16_Poll.md`), also used on channel landing pages. Image optional; Double: MD+ image left. The body gives it 32 above like the other inserts |
+| Article Group | `section.article-group` | The Article Group module (`docs/5_Modules__11_Article-Group.md`). The body's inset stands in for its own 16; Light takes the channel colour, Dark (`--dark`) keeps its own. 3 Columns from MD, a list at SM-XS |
 | Two Columns | `div.article-page-body__columns` > `div` (paragraphs) + one Single insert | MD+ two equal columns, 32 apart; SM-XS stacked |
 | Page Break | `hr.article-page-body__break` | Dashed 1px `border/translucent-dark/subtle`, 8 more space above (24), 16 below. A thematic break, so `hr` (keylines are pseudo-elements; this is not a keyline) |
 | Connatix player | `video.article-page-body__video` | 1200:676 on `background/neutral/lighter` |
 | Article Ad - MPU | `aside.ad-slot.ad-slot--mpu.article-page-body__ad` | SM-XS only, full-bleed `background/neutral/lighter` band; MD+ hidden (the MPU sits in Beta) |
 
 - Lora in Author Preview and other author / columnist quotes is the default, like Article Card, the body headline and Quote (decided 2026-12-10).
+
+### Channel colour
+
+Quote, Read more, Newsletter Signup, Factbox, Author Preview, Poll and Article Group all take the article's channel colour (Figma draws each in a different one, as examples). One class, `.channel--{section}`, on the article or above it sets them together; no class: Home blue (decided 2026-12-14). Sections: `foundation/_sections.scss`; variables: `foundation/_channel.scss`.
+
+| | Token |
+|---|---|
+| Box | `background/{channel}/subtlest` |
+| Accent (Read more in a Factbox, Poll bars and ring) | `background/{channel}/base` |
+| Poll border after a vote | `border/{channel}/subtle` |
+| Quote mark | `icon/{channel}/base` |
+
+With `data-theme`, put the class on the same element or inside it.
 
 ---
 
@@ -112,6 +126,7 @@ Boxes the editor drops between blocks. Each gets 16 more space above (32), like 
 - Spacing: 32 above and below, 20 between parts (the tail sits in the gap above the comment), 32 under the topics.
 - **Rotation:** Best rated and Most replied take turns every 3 seconds, fading (300ms) in one place. The one out of view is `inert` (no focus, not read). Paused while the pointer is over it or it has focus; reduced motion swaps without the fade. Only one comment: no wrapper needed, nothing rotates.
 - Topics and the comment are left out when the article has none. No comments yet: the button reads "Comment".
+- After the footer, in a Fullwidth section of its own below Alpha and Beta: InBrain, "More stories" (`docs/5_Modules__17_InBrain.md`), then User Comments, `#comments`, in another (`docs/5_Modules__18_User-Comments.md`).
 - User Comment Rep: Best rated (default) — arrow-up 12, `semantic-success/base`, "5.8k liked"; Most replied (`--replied`) — arrow-turn-up-left 14, `semantic-info/base`, "78 replied". Then the User Comment Avatar: the reader's initials (Label XSM Semibold, `text/neutral/white`) on a 32 disc, `effect/translucent-dark/moderate`. Beside it the name Bold, location `text/neutral/grey-dark` (Label XSM); comment Text SM, two lines at SM-XS and one from MD, cut with an ellipsis.
 
 ---
@@ -122,4 +137,4 @@ Boxes the editor drops between blocks. Each gets 16 more space above (32), like 
 - **Image Height "Smaller than 200":** only "Larger than 200" is in Figma so far.
 - **Video play icon on Image:** the layer is hidden in Figma; video in the body is the Connatix player (next phase).
 - **Author Preview button:** Primary Neutral is not confirmed yet.
-- **Next phases:** User Comments, then Live Blog.
+- **Next phase:** Live Blog.

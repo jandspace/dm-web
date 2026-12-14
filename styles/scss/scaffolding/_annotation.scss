@@ -13,6 +13,13 @@
   background-color: var(--color-background-neutral-lighter);
 }
 
+// Samples are left-aligned: the page container (.container, centred on the site)
+// starts on the headings' left edge. The viewport preview (.demo-frame) keeps it
+// centred, as on a real page. :where() keeps it easy to override.
+:where(.demo-page-body:not(.demo-frame)) .container {
+  margin-left: 0;
+}
+
 // ── Demo page h1 ─────────────────────────────────────────────────────────────
 
 .demo-page-h1 {

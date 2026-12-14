@@ -10,6 +10,7 @@
 @use 'foundation/border-radius';
 @use 'foundation/elevation';
 @use 'foundation/icon';
+@use 'foundation/channel';
 @use 'foundation/layout';
 
 // Components — base UI elements (Figma "DM Web ::: Components")
@@ -60,6 +61,8 @@
 @use 'modules/article-page-author';
 @use 'modules/article-page-shopping';
 @use 'modules/poll';
+@use 'modules/inbrain';
+@use 'modules/user-comments';
 @use 'modules/masthead';
 @use 'modules/masthead-sheet';
 @use 'modules/masthead-sticky';
@@ -107,6 +110,8 @@
 @use 'scaffolding/article-page-gallery-demo';
 @use 'scaffolding/article-page-body-demo';
 @use 'scaffolding/poll-demo';
+@use 'scaffolding/inbrain-demo';
+@use 'scaffolding/user-comments-demo';
 @use 'scaffolding/navigation-demo';
 @use 'scaffolding/breaking-news-alerts-demo';
 @use 'scaffolding/footer-demo';

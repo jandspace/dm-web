@@ -1,0 +1,499 @@
+// ── User Comments ─────────────────────────────────────────────────────────────
+// The readers' comments on an article: a Fullwidth section of its own, after
+// InBrain. The Article Page Footer's comments button and bubble link to it
+// (#comments).
+//
+//   section.layout-full.user-comments#comments
+//     header.user-comments__header        h2.h4 (icon, count in <b>, "comments") + Share, Login
+//     form.user-comments__form            avatar, Input, Comment button, rules line (p.text-xsm)
+//     div.user-comments__sort             Newest, Best rated, Worst rated, Oldest (Button SM,
+//                                         aria-pressed); scrolls sideways when it does not fit
+//     ul.user-comments__list > li.user-comment
+//     button.btn.btn-brand.btn--sm.user-comments__more
+//     p.text-xsm                          disclaimer
+//     p.text-xsm.user-comments__links     Terms, Privacy, Feedback
+//
+//   li.user-comment[--mine]
+//     span.user-comment__avatar           initials, or icon--person (anonymous)
+//     p.label-xsm.user-comment__name      <b>User Name</b>, Location
+//     button.btn…user-comment__menu       dots-vertical
+//     p.text-sm.user-comment__text
+//       span.text-xsm.user-comment__pending   optional, my comment under review
+//     div.text-xsm.user-comment__actions  time, Reply, div.user-comment__vote (up, down:
+//                                         aria-pressed; outline arrow, filled once voted)
+//     ul.user-comment__replies            replies: li.user-comment, one level. A long thread ends with
+//       li > button.label-xsm.user-comment__view       "View 97 more replies", after 2 replies
+//
+// Behaviour: scripts/modules/user-comments.js
+//
+// Share, Login and Comment show the icon only below MD (the aria-label names them).
+//
+// Reference: Figma Web UI Kit › User Comments (149:3077): Comment Preview
+// (10114:94123), Comment items (4505:25621), User Comment Avatar (4505:25526)
+
+@use '../foundation/breakpoints' as bp;
+@use '../foundation/icon';
+@use '../components/divider';
+@use '../components/scroll-row';
+@use 'article-page-footer';
+
+.user-comments {
+  padding-inline: var(--spacing-16);
+  background-color: var(--color-background-neutral-lightest);
+  color: var(--color-text-neutral-darker);
+
+  a {
+    color: var(--color-text-interaction-primary-default);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-text-interaction-primary-hover);
+      text-decoration: underline;
+    }
+  }
+
+  ul {
+    list-style: none;
+  }
+}
+
+// Below MD: icon-only buttons
+.user-comments__label {
+  display: none;
+
+  @include bp.respond-to(md) {
+    display: inline;
+  }
+}
+
+.user-comments .btn:has(> .user-comments__label) {
+  aspect-ratio: 1;
+  padding: 0;
+
+  @include bp.respond-to(md) {
+    aspect-ratio: auto;
+    padding-inline: var(--spacing-12);
+  }
+}
+
+// ── Header ──
+
+.user-comments__header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding-block: var(--spacing-16) var(--spacing-8);
+
+  &::after {
+    @include divider.divider(horizontal, false);
+  }
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-6);
+    margin-right: auto;
+    font-weight: var(--typography-font-weight-regular);
+  }
+
+  h2 .icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+// ── Comment form ──
+
+.user-comments__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding-block: var(--spacing-16) var(--spacing-8);
+
+  .input {
+    --input-height: 44px; // the avatar's
+
+    flex: 1;
+    min-width: 0; // stays on the avatar's row
+  }
+
+  p {
+    width: 100%;
+  }
+
+  a {
+    font-weight: var(--typography-font-weight-semibold);
+  }
+}
+
+// ── Sort ── runs to the module's edges while it scrolls
+
+.user-comments__sort {
+  @include scroll-row.row;
+
+  display: flex;
+  gap: var(--spacing-6);
+  margin-inline: calc(-1 * var(--spacing-16));
+  padding: 0 var(--spacing-16) var(--spacing-16);
+
+  .btn {
+    flex-shrink: 0;
+  }
+}
+
+// ── List ──
+
+.user-comments__list {
+  position: relative;
+
+  // Keyline above the first comment, under the sort buttons
+  &::before {
+    @include divider.divider(horizontal, false);
+
+    top: 0;
+    bottom: auto;
+  }
+
+  > .user-comment::after {
+    @include divider.divider(horizontal, false);
+  }
+}
+
+.user-comments__more {
+  display: flex;
+  width: 100%;
+  max-width: 480px;
+  margin: var(--spacing-16) auto;
+}
+
+.user-comments__links {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-block: var(--spacing-8) var(--spacing-16);
+
+  a + a {
+    position: relative;
+    padding-left: 10px;
+
+    &::before {
+      @include divider.divider(vertical, false);
+    }
+  }
+}
+
+// ── Comment ───────────────────────────────────────────────────────────────────
+// Avatar | name, text, actions | menu. The replies take the whole width below.
+
+.user-comment {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 34px;
+  row-gap: var(--spacing-8);
+  padding-block: var(--spacing-8);
+
+  // Thread line: from the avatar down to the first reply
+  &:has(> .user-comment__replies) {
+    padding-bottom: 0;
+
+    &::before {
+      content: '';
+      grid-area: 1 / 1 / span 3;
+      width: 1px;
+      margin: 34px 0 calc(-1 * var(--spacing-8)) var(--spacing-16);
+      background-color: var(--color-border-translucent-dark-pale);
+    }
+  }
+}
+
+// The Article Page Footer's avatar (initials on a 32 disc), in solid grey
+.user-comment__avatar {
+  @extend .article-page-footer__avatar;
+
+  grid-area: 1 / 1 / span 2;
+  background-color: var(--color-background-neutral-grey-light);
+
+  // Anonymous
+  .icon {
+    --icon-color: currentColor;
+
+    width: 14px;
+    height: 14px;
+  }
+}
+
+// LG: the reader's own, in the form
+.user-comment__avatar--lg {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  font-size: var(--typography-font-size-label-lg);
+
+  .icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.user-comment__name {
+  grid-area: 1 / 2;
+  padding-top: var(--spacing-8);
+  font-weight: var(--typography-font-weight-regular);
+  color: var(--color-text-neutral-grey-dark);
+
+  b {
+    color: var(--color-text-neutral-darker);
+  }
+}
+
+.user-comment__menu {
+  grid-area: 1 / 3 / span 2;
+}
+
+.user-comment__text {
+  grid-area: 2 / 2;
+  overflow-wrap: anywhere;
+}
+
+// My comment under review: a line above the text
+.user-comment__pending {
+  --icon-color: currentColor;
+
+  display: block;
+  margin-bottom: var(--spacing-8);
+  color: var(--color-text-interaction-primary-default);
+
+  .icon {
+    width: 14px;
+    height: 14px;
+    vertical-align: -2px;
+  }
+}
+
+.user-comment__actions {
+  grid-area: 3 / 2 / auto / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6);
+  white-space: nowrap;
+
+  time {
+    margin-right: clamp(var(--spacing-6), 26vw - 75px, 26px); // 32 to Reply; closer on phones under 390
+  }
+
+  button {
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+  }
+}
+
+.user-comment__actions .user-comment__reply {
+  font-weight: var(--typography-font-weight-bold);
+  color: var(--color-text-interaction-primary-default);
+
+  &:hover {
+    color: var(--color-text-interaction-primary-hover);
+  }
+}
+
+// Vote: up | down, 149 wide, narrower when the row is short of room
+.user-comment__vote {
+  flex: 0 1 149px;
+  display: flex;
+  height: 26px;
+  margin-left: auto;
+  border: 1px solid var(--color-border-translucent-dark-pale);
+  border-radius: var(--border-radius-full);
+
+  button {
+    --icon-color: currentColor;
+    --vote-direction: -1; // up; the arrow moves the way it points
+
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding-inline: var(--spacing-8);
+    font-weight: var(--typography-font-weight-semibold);
+    line-height: var(--typography-line-height-narrow);
+    color: var(--color-text-interaction-positive-default);
+
+    &:hover {
+      color: var(--color-text-interaction-positive-hover);
+    }
+
+    // My vote
+    &[aria-pressed='true'] {
+      border-radius: var(--border-radius-full) 0 0 var(--border-radius-full);
+      background-color: var(--color-background-semantic-success-subtlest);
+    }
+  }
+
+  button + button {
+    --vote-direction: 1;
+
+    color: var(--color-text-interaction-negative-default);
+
+    &:hover {
+      color: var(--color-text-interaction-negative-hover);
+    }
+
+    &[aria-pressed='true'] {
+      border-radius: 0 var(--border-radius-full) var(--border-radius-full) 0;
+      background-color: var(--color-background-semantic-error-subtlest);
+    }
+
+    &::before {
+      @include divider.divider(vertical, false);
+    }
+  }
+
+  .icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  span:last-child {
+    flex: 1;
+    text-align: center;
+  }
+}
+
+// Voting: the arrow crouches, jumps the way it points and lands; from the top of
+// the jump a second arrow flies on, growing as it fades. The new number slides in
+.user-comment__vote button[data-voting]::after {
+  content: '';
+  position: absolute;
+  z-index: 1; // over the next comment too
+  top: calc(50% - 7px);
+  left: var(--spacing-8);
+  width: 14px;
+  height: 14px;
+  background-color: currentColor;
+  -webkit-mask: var(--icon-file) center / contain no-repeat; // Chrome < 120
+  mask: var(--icon-file) center / contain no-repeat;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.user-comment__vote button:first-child::after {
+  @extend .icon--arrow-up;
+}
+
+.user-comment__vote button:last-child::after {
+  @extend .icon--arrow-down;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .user-comment__vote .icon {
+    transition: transform 150ms ease;
+  }
+
+  .user-comment__vote button[data-voting] {
+    .icon {
+      animation: user-comment-vote 500ms ease-out;
+    }
+
+    span:last-child {
+      animation: user-comment-vote-count 300ms ease-out;
+    }
+
+    &::after {
+      animation: user-comment-vote-echo 550ms 200ms ease-out;
+    }
+  }
+}
+
+// An invitation to vote: the arrow leans the way it points
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .user-comment__vote button:hover .icon {
+    transform: translateY(calc(var(--vote-direction) * 2px));
+  }
+}
+
+@keyframes user-comment-vote {
+  20% { transform: translateY(calc(var(--vote-direction) * -3px)) scale(1.15, 0.75); }
+  50% { transform: translateY(calc(var(--vote-direction) * 8px)) scale(1.5); }
+  75% { transform: translateY(calc(var(--vote-direction) * -1px)) scale(0.95); }
+}
+
+@keyframes user-comment-vote-count {
+  from { transform: translateY(calc(var(--vote-direction) * -10px)); opacity: 0; }
+}
+
+@keyframes user-comment-vote-echo {
+  from { transform: translateY(calc(var(--vote-direction) * 8px)) scale(1.5); opacity: 0.5; }
+  to { transform: translateY(calc(var(--vote-direction) * 20px)) scale(4); opacity: 0; }
+}
+
+// My comment
+.user-comment--mine {
+  padding-left: var(--spacing-12); // 16 with the bar
+  border-left: 4px solid var(--color-border-home-blue-base);
+  background-color: var(--color-background-home-blue-subtlest);
+}
+
+// ── Replies ───────────────────────────────────────────────────────────────────
+
+.user-comment__replies {
+  grid-column: 1 / -1;
+
+  > li {
+    position: relative;
+    padding-left: 40px;
+    outline: none; // the script moves focus to the first new reply; not a control
+
+    // Elbow: from the thread line, stops 4 before the avatar
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: var(--spacing-16);
+      width: 20px;
+      height: 26px;
+      border: solid var(--color-border-translucent-dark-pale);
+      border-width: 0 0 1px 1px;
+      border-bottom-left-radius: var(--border-radius-16);
+    }
+  }
+
+  // The thread line goes on to the next item, from where the elbow bends
+  > li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    bottom: 0;
+    left: var(--spacing-16);
+    width: 1px;
+    background-color: var(--color-border-translucent-dark-pale);
+  }
+}
+
+// "View 97 more replies"
+.user-comment__view {
+  --icon-color: currentColor;
+
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: var(--typography-font-weight-bold);
+  color: var(--color-text-interaction-primary-default);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-text-interaction-primary-hover);
+  }
+
+  .icon {
+    width: 14px;
+    height: 14px;
+  }
+}

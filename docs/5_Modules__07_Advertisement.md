@@ -19,6 +19,7 @@ Sizes are the IAB standard units.
 | **MPU** | 300×250 (Medium Rectangle) | Beta (332 at LG = 300 + 16 each side); on mobile in the page, between content blocks | All (Beta stacks below LG) |
 | **MPU · sticky** | 300×250 in a 300×600 space | Beta | All |
 | **DMPU** | 300×600 (Half Page) | Beta | All |
+| **In-page** | 300×250 · MD 728×90 · LG 970×250 | Between blocks of cards in a full-width section (InBrain) | All |
 | **Mobile** | 320×50 (Mobile Leaderboard) up to 320×100 (Large Mobile Banner) | A bar fixed to the bottom — the only mobile-size slot; in the page mobile shows MPUs | SM-XS <768 |
 
 No billboard below MD; no bottom bar from MD.
@@ -54,6 +55,7 @@ No billboard below MD; no bottom bar from MD.
 | `.ad-billboard` | `background/neutral/lighter` band (Figma: light — changed to lighter), full window width; 8 top · 16 sides · 16 bottom. Label at the ad's left |
 | `.ad-skin` · `.ad-rail` | Each rail runs the container's height, 8px outside it. The slot sticks at `--ad-sticky-top` (default 16; a page with the sticky masthead sets 48 + 16) and stops at the end of the container. `body:has(.ad-skin)` gets `overflow-x: clip`, so rails past the window edge never add a sideways scroll (clip, not hidden — sticky keeps working) |
 | `.ad-slot--mpu` | 16px padding (none at the sides inside a Channel Puff, whose 16px inset already holds it); card keyline below unless last child. The creative keeps its IAB size — never scaled to the container |
+| `.ad-slot--in-page` | With `.ad-slot--mpu`. Label centred at every size. SM-XS as the MPU; MD+: no keyline below; LG: 32px above and below, no side padding (970 in the 996 container) |
 | `.ad-slot--sticky` | Keeps a 300×600 space; the 300×250 ad sticks at `--ad-sticky-top` within it |
 | `.ad-sticky-bottom` | Fixed to the bottom: `effect/translucent-light/moderate` + 16px blur, 1px `border/translucent-dark/pale` on top, 4 × 16 padding. The page keeps room for it at its end |
 

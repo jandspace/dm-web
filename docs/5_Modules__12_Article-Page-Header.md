@@ -41,8 +41,8 @@ Three blocks, placed with the layout classes (Layout & Grid). Each carries its o
     <p class="label-xsm article-page-header__date"><b>Published:</b> 23:59, 31 December 2025 <span class="article-page-header__updated"><b>Updated:</b> 23:59, 1 January 2026</span></p>
   </div>
   <figure class="article-page-header__media">
-    <div class="media media--large"><img src="…" alt="" /></div>
-    <button type="button" class="btn btn-tertiary-light btn--rect article-page-header__gallery" aria-label="Open gallery, 7 images"><span class="icon icon--photos-three" aria-hidden="true"></span>7</button>
+    <button type="button" class="media media--large" data-gallery="article-gallery" data-gallery-index="0" aria-label="Open gallery at image 1 of 7"><img src="…" alt="" /></button>
+    <span class="btn btn-tertiary-light btn--rect article-page-header__gallery" aria-hidden="true"><span class="icon icon--photos-three"></span>7</span>
   </figure>
   <ul class="text-md article-page-header__bullets">
     <li>… <a href="…">Hyperlink</a></li>
@@ -112,7 +112,8 @@ More versions are planned in Figma; build them when they land.
 | Byline | Avatars left, stacked: Article page - Author Avatar Medium (34) — Columnist Profile Photo SM circle (32) in a 1px `border/translucent-dark/pale` ring on `background/neutral/grey-light`, or the initial (Label SM Semibold `text/neutral/dark`) on that grey; each overlaps the one before by 8px, first on top (up to five). Author text Text XSM: name Semibold `text/interaction-primary/default`, ", role" Regular `text/neutral/grey-dark`; social icons 16, `icon/neutral/grey-dark`. All inline text: the spaces in the markup are the gaps, and a long byline wraps anywhere, even between a name and its role. Authors after the first open with a 12px `border/translucent-dark/pale` keyline |
 | Byline hover | Name and role underline in `text/interaction-primary/hover`; a social icon turns `icon/interaction-primary/hover` on its own hover and shows a Tooltip naming it ("First Author on X", "Email First Author"; the same words as its `aria-label`) |
 | Date | Label XSM `text/neutral/grey-dark`, labels Semibold. Updated after a 12px keyline, 8px either side; Updated wraps as a whole, keyline first |
-| Gallery count | Button Tertiary Light, rect, MD; icon `photos-three` 20; 8px from the bottom-right corner |
+| Lead photo with a gallery | `button.media` with `data-gallery`: a click opens the Article Page Gallery at the first item. No gallery: `div.media` |
+| Gallery count | An indicator, not a control: `span` drawn as Button Tertiary Light, rect, MD; icon `photos-three` 20; 8px from the bottom-right corner. A click goes to the photo under it |
 | Bullets | Text MD Semibold `text/neutral/darker`, 12px apart; 8px dot `icon/neutral/grey-dark`, text 16px in; links `text/interaction-primary/default`, underlined (thickness and position from the font). A bullet is plain text with a link inside, or "READ MORE: " (plain) followed by the linked story headline |
 
 ## 5. Open points

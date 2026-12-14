@@ -1,8 +1,10 @@
 // ── Breaking News Alerts demo — SCAFFOLDING ONLY ──────────────────────────────
 // Layout for modules/breaking-news-alerts/. Never ships to production.
 
+// Live preview no wider than LG: a wider one only adds empty page on both sides
+// of the centred container
 .demo-bna {
-  max-width: 1224px;
+  max-width: 1024px;
 }
 
 // Alert-only frame (?frame): in place, on the page surface

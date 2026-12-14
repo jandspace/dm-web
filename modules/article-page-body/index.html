@@ -13,21 +13,24 @@
     <link rel="stylesheet" href="../../styles/css/main.css" />
     <script src="../../scripts/scaffolding/demo-nav.js" defer></script>
     <script src="../../scripts/scaffolding/demo-drag-swipe.js" defer></script>
+    <script src="../../scripts/scaffolding/demo-channel.js" defer></script>
     <script src="../../scripts/modules/carousel.js" defer></script>
     <script src="../../scripts/modules/article-card-media.js" defer></script>
     <script src="../../scripts/modules/article-page-gallery.js" defer></script>
     <script src="../../scripts/modules/article-page-footer.js" defer></script>
     <script src="../../scripts/modules/article-page-factbox.js" defer></script>
     <script src="../../scripts/modules/poll.js" defer></script>
+    <script src="../../scripts/modules/user-comments.js" defer></script>
   </head>
   <body class="demo-page-body demo-page-body--flush">
     <div class="demo-card-page">
       <h1 class="demo-page-h1">Article Page Body</h1>
       <p class="demo-page-intro">
         The article text under the Article Page Header, built by the editor in the CMS from blocks: paragraph (Default, Large, Small, Disclaimer), heading (H2–H5), bullets, quote and image (one to three photos, caption), and inserts: Read more, Read more Headline Only, Newsletter Signup, Factbox, Author Preview, Shopping Card, Poll, Two Columns, Page Break, Connatix player and Article Ad - MPU.
-        Then the Article Page Footer: topics, the action row and one reader comment.
+        Then the Article Page Footer: topics, the action row and one reader comment. Below Alpha and Beta: <a href="../inbrain/">InBrain</a> (More stories), then <a href="../user-comments/">User Comments</a>.
         Figma: Web UI Kit › Article Page - Body (896:58747). Both sit in Alpha: <code>section.layout-full</code> &gt; <code>.layout-split</code> &gt; <code>.layout-alpha</code> &gt; <code>div.article-page-body</code> + <code>footer.article-page-footer</code>; Beta is empty here.
         Rules: <code>docs/5_Modules__14_Article-Page-Body.md</code>.
+        The coloured boxes take the article's channel colour: one class, <code>.channel--{section}</code>, on the article or above it; Home blue by default. Pick one in the toolbar.
         Every block on its own: <a href="anatomy.html">Article Page Body Anatomy</a>.
       </p>
     </div>
@@ -42,6 +45,9 @@
           <button type="button" data-vp="md" aria-pressed="false">MD ≥768</button>
           <button type="button" data-vp="sm" aria-pressed="false">SM-XS &lt;768</button>
         </div>
+        <span class="demo-vp-toolbar__divider" aria-hidden="true"></span>
+        <label for="demo-channel">Channel</label>
+        <select class="demo-vp-select" id="demo-channel" autocomplete="off"></select>
         <span class="demo-vp-status" id="demo-vp-status"></span>
       </div>
     </div>
@@ -148,7 +154,7 @@
                   </figure>
                   <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
                   <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
-                  <aside class="article-page-read-more">
+                  <aside class="article-page-read-more article-page-read-more--landscape">
                     <h2 class="h4">Read more</h2>
                     <article class="article-card article-card--md">
                       <div class="article-card__media">
@@ -290,6 +296,41 @@
               </div>
               <video class="article-page-body__video" src="../../assets/images/connatix-player.mp4" autoplay muted loop playsinline aria-label="Video"></video>
               <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
+              <section class="article-group" aria-label="More on this story">
+                <div class="article-group__inner">
+                  <header class="section-header section-header--sm">
+                    <h2 class="section-header__title"><span class="icon icon--square-dashed section-header__icon" aria-hidden="true"></span>More on this story</h2>
+                  </header>
+                  <article class="article-card article-card--sm-left">
+                    <div class="article-card__media"><img src="../../assets/images/article-card-carousel-01.jpg" alt="" /></div>
+                    <div class="article-card__body">
+                      <h3 class="h5 article-headline"><a class="article-card__link" href="#article-1-1">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                      <div class="article-card__metadata article-card-metadata">
+                        <a class="article-card-metadata__comments" href="#comments-1-1" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="article-card article-card--sm-left">
+                    <div class="article-card__media"><img src="../../assets/images/article-card-carousel-02.jpg" alt="" /></div>
+                    <div class="article-card__body">
+                      <h3 class="h5 article-headline"><a class="article-card__link" href="#article-1-2">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                      <div class="article-card__metadata article-card-metadata">
+                        <a class="article-card-metadata__comments" href="#comments-1-2" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="article-card article-card--sm-left">
+                    <div class="article-card__media"><img src="../../assets/images/article-card-carousel-03.jpg" alt="" /></div>
+                    <div class="article-card__body">
+                      <h3 class="h5 article-headline"><a class="article-card__link" href="#article-1-3">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                      <div class="article-card__metadata article-card-metadata">
+                        <a class="article-card-metadata__comments" href="#comments-1-3" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </section>
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
               <section class="article-page-related">
                 <h2 class="h4">Read more</h2>
                 <ul>
@@ -346,16 +387,407 @@
           <aside class="layout-beta"></aside>
         </div>
       </section>
+
+      <!-- InBrain: its own Fullwidth section after Alpha + Beta (modules/inbrain/) -->
+      <section class="layout-full inbrain" aria-labelledby="inbrain-title">
+        <header class="section-header">
+          <h2 class="section-header__title" id="inbrain-title">More stories</h2>
+        </header>
+        <div class="inbrain__set">
+          <article class="article-card article-card--md">
+            <div class="article-card__media">
+              <img src="../../assets/images/inbrain-01.jpg" alt="" />
+              <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
+            </div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-1">ANDREW NEIL: Healey was too busy boasting to explain how he'll pay up</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                <a class="article-card-metadata__comments" href="#comments-1" aria-label="819 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>819<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--md">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-02.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-2">'I can't lose you now': Katie Price begs her terminally ill mother to 'find the strength to stay'</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <span class="article-card-metadata__label">Ad Feature</span>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-03.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-3"><span class="badge badge--sm badge--highlight article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /><span class="badge__label">Exclusive</span></span> Fury as Ingham family share video in Auschwitz and break filming rules</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                <a class="article-card-metadata__comments" href="#comments-3" aria-label="616 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>616<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media">
+              <img src="../../assets/images/inbrain-04.jpg" alt="" />
+              <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
+            </div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-4">BBC chief: Put our news bulletins on Netflix to justify household fee</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                <a class="article-card-metadata__comments" href="#comments-4" aria-label="246 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>246<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-05.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-5">Here's what we're shopping from the new Heal's autumn homeware edit</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__affiliate" href="#affiliate" rel="sponsored noopener" target="_blank"><span class="article-card-metadata__affiliate-text">Affiliate Content</span><span class="icon icon--square-arrow-up-right article-card-metadata__affiliate-icon" aria-hidden="true"></span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-06.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-6"><span class="badge badge--sm article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /></span> How Putin's war has led to growth of 'Little Russia' on a Thai isle</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                <a class="article-card-metadata__comments" href="#comments-6" aria-label="191 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>191<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-07.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-7">What gives the BBC the right to censor Horrible Histories?</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                <a class="article-card-metadata__comments" href="#comments-7" aria-label="26 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>26<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-08.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-8">Helping families rise: The baking bus bringing families together</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <span class="article-card-metadata__label">Ad Feature</span>
+                <a class="article-card-metadata__comments" href="#comments-8" aria-label="3 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>3<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <aside class="ad-slot ad-slot--mpu ad-slot--in-page" aria-label="Advertisement">
+          <picture>
+            <source media="(min-width: 1024px)" srcset="../../assets/images/ad-placeholder-970x250.jpg" />
+            <source media="(min-width: 768px)" srcset="../../assets/images/ad-placeholder-728x90.jpg" />
+            <img src="../../assets/images/ad-placeholder-300x250.jpg" alt="" />
+          </picture>
+        </aside>
+        <div class="inbrain__set">
+          <article class="article-card article-card--md">
+            <div class="article-card__media">
+              <img src="../../assets/images/inbrain-09.jpg" alt="" />
+              <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
+            </div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-9"><span class="badge badge--sm article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /></span> NADINE DORRIES: Lessons we must learn from Sir Ranulph's ordeal</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                <a class="article-card-metadata__comments" href="#comments-9" aria-label="60 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>60<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--md">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-10.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-10"><span class="badge badge--sm badge--highlight article-headline__badge" data-theme="light"><span class="badge__label">Exclusive</span></span> Half of a semi-detached is illegally demolished by neighbour next door</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                <a class="article-card-metadata__comments" href="#comments-10" aria-label="1.4k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>1.4k<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-11.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-11"><span class="badge badge--sm article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /></span> DAVID PATRIKARAKOS: Iran's waging a shadow war against Britain</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-12.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-12">Labour figures pile pressure piles on PM to reverse Brexit immediately</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                <a class="article-card-metadata__comments" href="#comments-12" aria-label="2.2k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>2.2k<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-13.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-13">Disney On Ice returns next spring for an unforgettable live experience</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <span class="article-card-metadata__label">Ad Feature</span>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-14.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-14">Top 10 travel ideas to put on your radar now</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <span class="article-card-metadata__label">Ad Feature</span>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-15.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-15"><span class="badge badge--sm article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /></span> Paul Costelloe's son on being trained by the best</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-16.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-16">Ukraine uses 'zombie cars' to decimate Russian frontline positions</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                <a class="article-card-metadata__comments" href="#comments-16" aria-label="240 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>240<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <aside class="ad-slot ad-slot--mpu ad-slot--in-page" aria-label="Advertisement">
+          <picture>
+            <source media="(min-width: 1024px)" srcset="../../assets/images/ad-placeholder-970x250.jpg" />
+            <source media="(min-width: 768px)" srcset="../../assets/images/ad-placeholder-728x90.jpg" />
+            <img src="../../assets/images/ad-placeholder-300x250.jpg" alt="" />
+          </picture>
+        </aside>
+        <div class="inbrain__set">
+          <article class="article-card article-card--md">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-17.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-17">Cindy Crawford praised 'warrior' son Presley Gerber as family rallied around him before death at 27</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#showbiz"><span class="article-card-metadata__channel-text">Showbiz</span></a>
+                <a class="article-card-metadata__comments" href="#comments-17" aria-label="215 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>215<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--md">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-18.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-18">Harry's 'respect' for William following late Queen's death shows not all hope is lost, says expert</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#royals"><span class="article-card-metadata__channel-text">Royals</span></a>
+                <a class="article-card-metadata__comments" href="#comments-18" aria-label="690 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>690<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-19.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-19"><span class="badge badge--sm article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /></span> US Open viewers praise ESPN director for 'absolute cinema' moment with Pierce Brosnan</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#sport"><span class="article-card-metadata__channel-text">Sport</span></a>
+                <a class="article-card-metadata__comments" href="#comments-19" aria-label="102 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>102<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media">
+              <img src="../../assets/images/inbrain-20.jpg" alt="" />
+              <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
+            </div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-20">Trump slams Zelensky for war tactic claiming Ukrainian leader is 'hurting the world'</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                <a class="article-card-metadata__comments" href="#comments-20" aria-label="1.5k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>1.5k<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-21.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-21">Muddy autumn walks and red wine spills? This on-sale Hoover carpet cleaner could save your carpets</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__affiliate" href="#affiliate" rel="sponsored noopener" target="_blank"><span class="article-card-metadata__affiliate-text">Affiliate Content</span><span class="icon icon--square-arrow-up-right article-card-metadata__affiliate-icon" aria-hidden="true"></span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-22.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-22">The award-winning body oil that promises younger-looking limbs has been dubbed 'confidence in a bottle' - and it's on sale</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <span class="article-card-metadata__label">Ad Feature</span>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media"><img src="../../assets/images/inbrain-23.jpg" alt="" /></div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-23"><span class="badge badge--sm article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /></span> NIGEL FARAGE: The State pension is not a handout. To break the contract with retirees now is a betrayal</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                <a class="article-card-metadata__comments" href="#comments-23" aria-label="423 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>423<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="article-card article-card--sm-left">
+            <div class="article-card__media">
+              <img src="../../assets/images/inbrain-24.jpg" alt="" />
+              <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
+            </div>
+            <div class="article-card__body">
+              <h3 class="h5 article-headline"><a class="article-card__link" href="#article-24">Dakota Johnson appears to run out of patience as Anne Hathaway takes charge on Verity red carpet</a></h3>
+              <div class="article-card__metadata article-card-metadata">
+                <a class="article-card-metadata__channel" href="#showbiz"><span class="article-card-metadata__channel-text">Showbiz</span></a>
+                <a class="article-card-metadata__comments" href="#comments-24" aria-label="251 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>251<span class="article-card-metadata__comments-word">comments</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- User Comments: the last Fullwidth section, after InBrain (modules/user-comments/) -->
+      <section class="layout-full user-comments" id="comments" aria-labelledby="comments-title">
+        <header class="user-comments__header">
+          <h2 class="h4" id="comments-title"><span class="icon icon--speechbubble-ellipsis" aria-hidden="true"></span><span><b>1,934</b> comments</span></h2>
+          <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="user-comments__label">Share</span></button>
+          <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Login"><span class="icon icon--person" aria-hidden="true"></span><span class="user-comments__label">Login</span></button>
+        </header>
+        <form class="user-comments__form" onsubmit="return false">
+          <span class="user-comment__avatar user-comment__avatar--lg" aria-hidden="true">ME</span>
+          <div class="input">
+            <input class="input__control" type="text" placeholder="Share your thoughts…" aria-label="Your comment" />
+          </div>
+          <button type="submit" class="btn btn-brand" aria-label="Comment" disabled><span class="icon icon--paper-plane-outline" aria-hidden="true"></span><span class="user-comments__label">Comment</span></button>
+          <p class="text-xsm">Comments are subject to our <a href="#house-rules">House rules</a> and <a href="#terms">Terms</a></p>
+        </form>
+        <div class="user-comments__sort" role="group" aria-label="Sort comments">
+          <button type="button" class="btn btn-neutral btn--sm" aria-pressed="true">Newest</button>
+          <button type="button" class="btn btn-tertiary-neutral btn--sm" aria-pressed="false">Best rated</button>
+          <button type="button" class="btn btn-tertiary-neutral btn--sm" aria-pressed="false">Worst rated</button>
+          <button type="button" class="btn btn-tertiary-neutral btn--sm" aria-pressed="false">Oldest</button>
+        </div>
+        <ul class="user-comments__list">
+          <li class="user-comment">
+            <span class="user-comment__avatar" aria-hidden="true">UN</span>
+            <p class="label-xsm user-comment__name"><b>User Name</b>, Location</p>
+            <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
+            <p class="text-sm user-comment__text">Lorem ipsum dolor sit amet.<br />Consectetur adipiscing elit. Quisque ut rutrum velit, quis fermentum elit. Vivamus mi purus, posuere in nunc vel, porta dignissim enim.</p>
+            <div class="text-xsm user-comment__actions">
+              <time>1m ago</time>
+              <button type="button" class="user-comment__reply">Reply</button>
+              <div class="user-comment__vote">
+                <button type="button" aria-pressed="false" aria-label="Vote up, 999"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>999</span></button>
+                <button type="button" aria-pressed="false" aria-label="Vote down, 1"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>1</span></button>
+              </div>
+            </div>
+          </li>
+          <li class="user-comment">
+            <span class="user-comment__avatar" aria-hidden="true">UN</span>
+            <p class="label-xsm user-comment__name"><b>User Name</b>, Location</p>
+            <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
+            <p class="text-sm user-comment__text">Consectetur adipiscing elit. Quisque ut rutrum velit, quis fermentum elit. Vivamus mi purus, posuere in nunc vel, porta dignissim enim.</p>
+            <div class="text-xsm user-comment__actions">
+              <time>7h ago</time>
+              <button type="button" class="user-comment__reply">Reply</button>
+              <div class="user-comment__vote">
+                <button type="button" aria-pressed="false" aria-label="Vote up, 10"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>10</span></button>
+                <button type="button" aria-pressed="false" aria-label="Vote down, 10"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>10</span></button>
+              </div>
+            </div>
+            <ul class="user-comment__replies">
+              <li class="user-comment">
+                <span class="user-comment__avatar" aria-hidden="true">UN</span>
+                <p class="label-xsm user-comment__name"><b>User Name</b>, Location</p>
+                <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
+                <p class="text-sm user-comment__text">Aliquam vulputate auctor sem</p>
+                <div class="text-xsm user-comment__actions">
+                  <time>45m ago</time>
+                  <button type="button" class="user-comment__reply">Reply</button>
+                  <div class="user-comment__vote">
+                    <button type="button" aria-pressed="false" aria-label="Vote up, 12"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>12</span></button>
+                    <button type="button" aria-pressed="false" aria-label="Vote down, 3"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>3</span></button>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </li>
+          <li class="user-comment">
+            <span class="user-comment__avatar" aria-hidden="true">UN</span>
+            <p class="label-xsm user-comment__name"><b>User Name</b>, Location</p>
+            <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
+            <p class="text-sm user-comment__text">Consectetur adipiscing elit. Quisque ut rutrum velit, quis fermentum elit. Vivamus mi purus, posuere in nunc vel, porta dignissim enim.</p>
+            <div class="text-xsm user-comment__actions">
+              <time>8h ago</time>
+              <button type="button" class="user-comment__reply">Reply</button>
+              <div class="user-comment__vote">
+                <button type="button" aria-pressed="false" aria-label="Vote up, 86"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>86</span></button>
+                <button type="button" aria-pressed="false" aria-label="Vote down, 4"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>4</span></button>
+              </div>
+            </div>
+            <ul class="user-comment__replies" data-replies="99">
+              <li class="user-comment">
+                <span class="user-comment__avatar" aria-hidden="true">UN</span>
+                <p class="label-xsm user-comment__name"><b>User Name</b>, Location</p>
+                <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
+                <p class="text-sm user-comment__text">Aliquam vulputate auctor sem</p>
+                <div class="text-xsm user-comment__actions">
+                  <time>45m ago</time>
+                  <button type="button" class="user-comment__reply">Reply</button>
+                  <div class="user-comment__vote">
+                    <button type="button" aria-pressed="false" aria-label="Vote up, 12"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>12</span></button>
+                    <button type="button" aria-pressed="false" aria-label="Vote down, 3"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>3</span></button>
+                  </div>
+                </div>
+              </li>
+              <li class="user-comment">
+                <span class="user-comment__avatar" aria-hidden="true">R</span>
+                <p class="label-xsm user-comment__name"><b>Reader_2</b>, Location</p>
+                <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
+                <p class="text-sm user-comment__text">Quisque ut rutrum velit, quis fermentum elit.</p>
+                <div class="text-xsm user-comment__actions">
+                  <time>30m ago</time>
+                  <button type="button" class="user-comment__reply">Reply</button>
+                  <div class="user-comment__vote">
+                    <button type="button" aria-pressed="false" aria-label="Vote up, 4"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>4</span></button>
+                    <button type="button" aria-pressed="false" aria-label="Vote down, 0"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>0</span></button>
+                  </div>
+                </div>
+              </li>
+              <li><button type="button" class="label-xsm user-comment__view"><span>View 97 more replies</span><span class="icon icon--chevron-down" aria-hidden="true"></span></button></li>
+            </ul>
+          </li>
+        </ul>
+        <button type="button" class="btn btn-brand btn--sm user-comments__more">Show 1,231 more comments</button>
+        <p class="text-xsm">The opinions and views expressed in the comments section are solely those of the individual users and do not represent or reflect the opinions, views, or positions of Daily Mail. Daily Mail does not endorse, support, or verify the accuracy of any user-generated content.</p>
+        <p class="text-xsm user-comments__links"><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#feedback">Feedback</a></p>
+      </section>
     </main>
 
     <!-- Article Page Gallery: opened by any image in the body -->
     <dialog class="article-page-gallery" id="article-gallery" aria-label="Gallery" tabindex="-1" data-theme="light">
-      <p class="article-page-gallery__counter label-md" aria-live="polite">1 of 7</p>
+      <button type="button" class="article-page-gallery__counter btn btn-quaternary-dark btn--lg" title="Thumbnails" aria-expanded="true" aria-controls="article-gallery-thumbs"><span aria-live="polite">1 of 7</span><span class="icon icon--chevron-down" aria-hidden="true"></span></button>
       <button type="button" class="article-page-gallery__close btn btn-tertiary-light btn--xl btn--icon-only" aria-label="Close gallery"><span class="icon icon--xmark-light" aria-hidden="true"></span></button>
       <div class="article-page-gallery__carousel carousel carousel--slide">
         <div class="carousel__track">
           <figure class="article-page-gallery__slide">
-            <img class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-01.jpg" alt="" width="1024" height="768" />
+            <img loading="lazy" class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-01.jpg" alt="" width="1024" height="768" />
             <figcaption class="article-page-gallery__caption text-md">Article page default paragraph in Body 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet.</figcaption>
           </figure>
           <figure class="article-page-gallery__slide">
@@ -377,11 +809,11 @@
             <figcaption class="article-page-gallery__caption text-md">A portrait video. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet.</figcaption>
           </figure>
           <figure class="article-page-gallery__slide">
-            <img class="article-page-gallery__media" style="--gallery-ratio: 628 / 942" src="../../assets/images/article-card-placeholder-portrait.jpg" alt="" width="628" height="942" />
+            <img loading="lazy" class="article-page-gallery__media" style="--gallery-ratio: 628 / 942" src="../../assets/images/article-card-placeholder-portrait.jpg" alt="" width="628" height="942" />
             <figcaption class="article-page-gallery__caption text-md">A portrait image. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</figcaption>
           </figure>
           <figure class="article-page-gallery__slide">
-            <img class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-02.jpg" alt="" width="1024" height="768" />
+            <img loading="lazy" class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-02.jpg" alt="" width="1024" height="768" />
             <figcaption class="article-page-gallery__caption text-md">Article page default paragraph in Body 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. Pellentesque nisi orci, placerat nec varius urna, dictum sapien nec suscipit vestibulum.</figcaption>
           </figure>
           <figure class="article-page-gallery__slide">
@@ -403,11 +835,11 @@
             <figcaption class="article-page-gallery__caption text-md">A landscape video. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</figcaption>
           </figure>
           <figure class="article-page-gallery__slide">
-            <img class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-03.jpg" alt="" width="1024" height="768" />
+            <img loading="lazy" class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-03.jpg" alt="" width="1024" height="768" />
             <figcaption class="article-page-gallery__caption text-md">Article page default paragraph in Body 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit.</figcaption>
           </figure>
           <figure class="article-page-gallery__slide">
-            <img class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-04.jpg" alt="" width="1024" height="768" />
+            <img loading="lazy" class="article-page-gallery__media" style="--gallery-ratio: 1024 / 768" src="../../assets/images/article-card-carousel-04.jpg" alt="" width="1024" height="768" />
             <figcaption class="article-page-gallery__caption text-md">Article page default paragraph in Body 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl.</figcaption>
           </figure>
           <section class="article-page-gallery__slide article-page-gallery__end" data-theme="dark" aria-labelledby="article-gallery-more">
@@ -420,7 +852,7 @@
                   <h2 class="section-header__title"><a class="section-header__link" href="#next-gallery"><span class="section-header__text">Next gallery<span class="section-header__arrow btn btn-quaternary-neutral btn--icon-only" aria-hidden="true"><span class="icon icon--arrow-right-light" aria-hidden="true"></span></span></span></a></h2>
                 </header>
                 <article class="article-card article-card--sm-left article-card--no-keyline">
-                  <div class="article-card__media"><img src="../../assets/images/article-card-carousel-05.jpg" alt="" /></div>
+                  <div class="article-card__media"><img loading="lazy" src="../../assets/images/article-card-carousel-05.jpg" alt="" /></div>
                   <div class="article-card__body">
                     <h3 class="h6 article-headline"><a class="article-card__link" href="#next-gallery">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
                   </div>
@@ -428,9 +860,9 @@
               </section>
               <article class="article-card article-card--no-keyline">
                 <div class="article-page-gallery__preview">
-                  <img src="../../assets/images/article-card-carousel-03.jpg" alt="" />
-                  <img src="../../assets/images/article-card-carousel-04.jpg" alt="" />
-                  <img src="../../assets/images/article-card-carousel-05.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-03.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-04.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-05.jpg" alt="" />
                   <span class="btn btn-tertiary-light" data-theme="light"><span class="icon icon--20 icon--photos-three" aria-hidden="true"></span>99</span>
                 </div>
                 <div class="article-card__body">
@@ -439,9 +871,9 @@
               </article>
               <article class="article-card article-card--no-keyline">
                 <div class="article-page-gallery__preview">
-                  <img src="../../assets/images/article-card-carousel-02.jpg" alt="" />
-                  <img src="../../assets/images/article-card-carousel-01.jpg" alt="" />
-                  <img src="../../assets/images/article-card-carousel-03.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-02.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-01.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-03.jpg" alt="" />
                   <span class="btn btn-tertiary-light" data-theme="light"><span class="icon icon--20 icon--photos-three" aria-hidden="true"></span>99</span>
                 </div>
                 <div class="article-card__body">
@@ -450,9 +882,9 @@
               </article>
               <article class="article-card article-card--no-keyline">
                 <div class="article-page-gallery__preview">
-                  <img src="../../assets/images/article-card-placeholder.jpg" alt="" />
-                  <img src="../../assets/images/article-card-carousel-04.jpg" alt="" />
-                  <img src="../../assets/images/article-card-carousel-01.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-placeholder.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-04.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/article-card-carousel-01.jpg" alt="" />
                   <span class="btn btn-tertiary-light" data-theme="light"><span class="icon icon--20 icon--photos-three" aria-hidden="true"></span>99</span>
                 </div>
                 <div class="article-card__body">
@@ -464,6 +896,15 @@
         </div>
         <div class="carousel__nav carousel__nav--prev"><button type="button" class="btn btn-tertiary-neutral btn--icon-only" aria-label="Previous"><span class="icon icon--arrow-left-light" aria-hidden="true"></span></button></div>
         <div class="carousel__nav carousel__nav--next"><button type="button" class="btn btn-tertiary-neutral btn--icon-only" aria-label="Next"><span class="icon icon--arrow-right-light" aria-hidden="true"></span></button></div>
+      </div>
+      <div class="article-page-gallery__thumbs" id="article-gallery-thumbs">
+        <button type="button" aria-label="Go to image 1 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-01.jpg" alt="" width="64" height="64" /></button>
+        <button type="button" aria-label="Go to video 2 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-02.jpg" alt="" width="64" height="64" /><span class="video-play" aria-hidden="true"><span class="icon icon--media-play"></span></span></button>
+        <button type="button" aria-label="Go to image 3 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-03.jpg" alt="" width="64" height="64" /></button>
+        <button type="button" aria-label="Go to image 4 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-04.jpg" alt="" width="64" height="64" /></button>
+        <button type="button" aria-label="Go to video 5 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-05.jpg" alt="" width="64" height="64" /><span class="video-play" aria-hidden="true"><span class="icon icon--media-play"></span></span></button>
+        <button type="button" aria-label="Go to image 6 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-06.jpg" alt="" width="64" height="64" /></button>
+        <button type="button" aria-label="Go to image 7 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-07.jpg" alt="" width="64" height="64" /></button>
       </div>
     </dialog>
 

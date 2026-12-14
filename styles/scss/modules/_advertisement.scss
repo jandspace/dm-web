@@ -15,6 +15,8 @@
 //              narrower: cut at the window edge, no sideways scroll)
 //   MPU        .ad-slot.ad-slot--mpu (+ --sticky · --dmpu)   in Beta, 300 wide;
 //              on mobile in the page, between content blocks
+//   In-page    .ad-slot.ad-slot--mpu.ad-slot--in-page   full-width sections, between
+//              blocks of cards: MPU · MD 728×90 · LG 970×250
 //   Mobile     .ad-sticky-bottom > .ad-slot.ad-slot--mobile  bar fixed to the bottom, <MD
 //
 // Sizes follow the IAB standard units: Billboard 970×250, Leaderboard 728×90,
@@ -179,6 +181,28 @@ body:has(.ad-skin) {
   > * {
     position: sticky;
     top: var(--ad-sticky-top, var(--spacing-16));
+  }
+}
+
+// ── In-page ───────────────────────────────────────────────────────────────────
+// Between blocks of cards in a full-width section (InBrain): the MPU on mobile,
+// a Leaderboard from MD, a Billboard from LG. No keyline below from MD.
+
+.ad-slot--in-page {
+  @include bp.respond-to(md) {
+    --ad-width: 728px;
+    --ad-height: 90px;
+
+    &:not(:last-child)::after {
+      display: none;
+    }
+  }
+
+  @include bp.respond-to(lg) {
+    --ad-width: 970px;
+    --ad-height: 250px;
+
+    padding: var(--spacing-32) 0; // 970 in the 996 container: no side padding
   }
 }
 

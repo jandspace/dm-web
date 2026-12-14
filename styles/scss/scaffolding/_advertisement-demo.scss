@@ -79,3 +79,10 @@
   --ad-width: 728px;
   --ad-height: 90px;
 }
+
+// In-page placeholder (also on InBrain and Article Page Body): the picture is the creative, the image fills it
+.ad-slot--in-page picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

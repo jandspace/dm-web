@@ -9,31 +9,26 @@
 //     button.article-page-factbox__more      SM-XS: "Read more ⌄" over a fade
 //
 // Single (Vertical) at any width, and the Two Columns insert; Double (Landscape)
-// is the same box across Alpha — no modifier.
+// is the same box across Alpha — no modifier; its Read more takes --landscape.
 // SM-XS (Expandable): 460 tall until the reader opens it, the button over a fade
 // at the bottom. The script sets data-state (collapsed only when the box is
 // taller). MD+: always open, no button.
 // Box: the article channel's subtlest background, radius 8; a Read more inside
 // turns to the channel's base (the accent) with lightest text and icons.
-// Channel = two variables, e.g. Sport:
-//   --factbox-color: var(--color-background-sport-green-subtlest);
-//   --factbox-accent: var(--color-background-sport-green-base);
-// Default (and the Figma sample) is Lifestyle azure.
+// Channel: foundation/_channel.scss.
 //
 // Behaviour: scripts/modules/article-page-factbox.js
 // Reference: Figma Web UI Kit › Article page - Factbox (9967:148141)
 
 @use '../foundation/breakpoints' as bp;
 @use '../components/divider';
+@use 'article-card';
 
 .article-page-factbox {
-  --factbox-color: var(--color-background-lifestyle-azure-subtlest);
-  --factbox-accent: var(--color-background-lifestyle-azure-base);
-
   position: relative;
   overflow: hidden;
   border-radius: var(--border-radius-8);
-  background-color: var(--factbox-color);
+  background-color: var(--channel-background-subtlest);
 
   // Its blocks sit 16 apart; only a Read more keeps 16 more above it
   .article-page-body > .article-page-body__image {
@@ -46,15 +41,29 @@
 
   // Read more inside: the accent box, every text and icon lightest
   .article-page-read-more {
-    background-color: var(--factbox-accent);
+    background-color: var(--channel-background-base);
     color: var(--color-text-neutral-lightest);
 
-    :is(.article-card-metadata__channel, .article-card-metadata__comments) {
+    // on hover too: the card's hover blue does not read on the accent
+    :is(.article-card .article-headline, .article-card-metadata__channel, .article-card-metadata__comments) {
       color: inherit;
     }
 
     .article-card-metadata__comments-icon {
       --icon-color: var(--color-icon-neutral-lightest);
+    }
+
+    // Hover as Banner Story's Secondary Stories: white at 10%, light line
+    .article-card::before {
+      background-color: var(--color-background-neutral-white);
+    }
+
+    .article-card:has(a:hover, .article-card__link:focus-visible) {
+      @include article-card.hover-surface-on(0.1);
+    }
+
+    :is(.article-card-metadata__channel, .article-card-metadata__comments)::before {
+      background: var(--color-effect-translucent-light-deep);
     }
   }
 }
@@ -91,7 +100,7 @@
   justify-content: center;
   padding: var(--spacing-64) var(--spacing-16) var(--spacing-16);
   border: 0;
-  background: linear-gradient(transparent, var(--factbox-color) 60%);
+  background: linear-gradient(transparent, var(--channel-background-subtlest) 60%);
   cursor: pointer;
 
   [data-state='collapsed'] > & {

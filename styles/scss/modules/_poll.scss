@@ -23,11 +23,7 @@
 //
 // Spacing: 16 everywhere (image, question, answers, summary, share row, newsletter), 8 between answers.
 // Newsletter: keyline, 16, title, 8, field, 16, legal line.
-// Box: --poll-color (channel subtlest), radius 8. Default News cyan;
-// a channel sets the three variables, e.g. Sport:
-//   .poll { --poll-color: var(--color-background-sport-green-subtlest);
-//           --poll-accent: var(--color-background-sport-green-base);
-//           --poll-border: var(--color-border-sport-green-subtle); }
+// Box: the channel's subtlest, radius 8. Channel: foundation/_channel.scss.
 //
 // Single (Vertical, default): one column, any width; the image is full-bleed at the top and
 // fades into the box over its last 48 until a vote. Double (Landscape,
@@ -37,13 +33,13 @@
 // Answers (Figma Poll widget - Option): label left, wraps (the button grows from 40).
 // After a vote (scripts/modules/poll.js, data-state on the poll: "voted" animates,
 // "shown" is a poll already answered and lands at once):
-//   every answer  result bar --poll-accent at 25% from the left, as wide as its share
+//   every answer  result bar the channel's base at 25% from the left, as wide as its share
 //                 (grows from 0), share Label MD Bold + person icon and votes
 //                 Label XXSM on the right (mine: person-tick)
 //   box           background/neutral/lighter instead of the channel colour, 1px
-//                 --poll-border (channel subtle) 1px inside
+//                 the channel's border 1px inside
 //   every answer  2px ring outside, border/neutral/lightest
-//   my answer     aria-pressed="true": the ring in --poll-accent, tick-circle before the label
+//   my answer     aria-pressed="true": the ring in the channel's base, tick-circle before the label
 //   summary, share, newsletter  shown (hidden before a vote)
 // Another answer moves the vote and plays the results again; my answer again
 // takes the vote back and returns the poll to its first state.
@@ -58,10 +54,6 @@
 @use '../components/divider';
 
 .poll {
-  --poll-color: var(--color-background-news-cyan-subtlest);
-  --poll-accent: var(--color-background-news-cyan-base);
-  --poll-border: var(--color-border-news-cyan-subtle);
-
   position: relative;
   padding: var(--spacing-16);
   background-color: var(--color-background-neutral-lightest);
@@ -80,13 +72,13 @@
   padding: var(--spacing-16);
   border-radius: var(--border-radius-8);
   overflow: hidden; // the full-bleed image takes the corners
-  background-color: var(--poll-color);
+  background-color: var(--channel-background-subtlest);
 
   // after a vote the box turns neutral with a channel border (an outline, so it
   // shows over the image too), and the bars read in the channel colour
   [data-state] & {
     background-color: var(--color-background-neutral-lighter);
-    outline: 1px solid var(--poll-border);
+    outline: 1px solid var(--channel-border-subtle);
     outline-offset: -1px;
   }
 
@@ -217,7 +209,7 @@
     inset: 0 auto 0 0;
     z-index: -1;
     width: var(--poll-share, 0%);
-    background-color: var(--poll-accent);
+    background-color: var(--channel-background-base);
     opacity: 0.25;
 
     [data-state='voted'] & {
@@ -232,7 +224,7 @@
   }
 
   [data-state] &[aria-pressed='true'] {
-    box-shadow: 0 0 0 2px var(--poll-accent);
+    box-shadow: 0 0 0 2px var(--channel-background-base);
   }
 
   // tick-circle: on the first line of a wrapped label

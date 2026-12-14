@@ -303,15 +303,26 @@ $demo-card-gap: 24px;
   }
 }
 
-// Page container left-aligned on the demo page (Banner Story). Inside a
-// viewport preview frame the real, centred .container is kept.
+// Page container left-aligned on flush pages, which have no page padding (the
+// padded pages: _annotation.scss). Inside a viewport preview frame the real,
+// centred .container is kept.
 body:not(.demo-frame) .demo-container-start {
   width: auto;
   margin-inline: 0;
 
   @include bp.respond-to(md) {
-    margin-left: calc(40px - var(--spacing-16)); // banner carries its own 16px inset
+    margin-left: 40px;
+
+    .demo-card-section {
+      padding-inline: 0;
+    }
   }
+}
+
+// Headings inside it: 16 inset where the container fills the window (below MD,
+// and in the viewport preview)
+.demo-container-start .demo-card-section {
+  padding-inline: var(--spacing-16);
 }
 
 .demo-vp-toolbar__divider {

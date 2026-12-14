@@ -58,6 +58,7 @@
       .article-page-newsletter,
       .article-page-factbox,
       .article-page-author,
+      .article-group,
       .poll
     ) {
     margin-top: var(--spacing-16);
@@ -85,6 +86,15 @@
 
   &:not(:last-child)::after {
     content: none;
+  }
+}
+
+// Article Group: the same inset rule; Light takes the article's channel colour
+.article-page-body .article-group {
+  padding: 0;
+
+  &:not(.article-group--dark) {
+    --article-group-color: var(--channel-background-subtlest);
   }
 }
 
@@ -125,17 +135,17 @@
   }
 }
 
-// ── Quote: serif text on a cyan box, quote mark above it ──
+// ── Quote: serif text on the channel's box, quote mark above it ──
 .article-page-body__quote {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-4);
   padding: var(--spacing-12) var(--spacing-12) var(--spacing-16);
   border-radius: var(--border-radius-8);
-  background-color: var(--color-background-news-cyan-subtlest);
+  background-color: var(--channel-background-subtlest);
 
   .icon {
-    --icon-color: var(--color-icon-news-cyan-base);
+    --icon-color: var(--channel-icon-base);
 
     width: 24px;
     height: 24px;
@@ -197,6 +207,7 @@
     position: absolute;
     right: var(--spacing-8);
     bottom: var(--spacing-8);
+    pointer-events: none; // an indicator: the click goes to the photo under it
 
     .icon {
       width: 20px;

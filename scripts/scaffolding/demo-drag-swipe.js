@@ -4,7 +4,7 @@
 // site a mouse uses the arrows / chevron edges (and a trackpad scrolls).
 //
 //   rows     ROWS below — Carousel tracks and every Scroll Row (Tabs, Section
-//            Header tabs, Navbar L1, Sticky Navbar, Navbar L2). Only while the
+//            Header tabs, Navbar L1, Sticky Navbar, Navbar L2, User Comments sort). Only while the
 //            row overflows ([data-drag-ready] on hover: grab cursor)
 //   drag     the row follows the pointer ([data-dragging]: snap and smooth
 //            scroll off — styles/scss/scaffolding/_demo-drag-swipe.scss)
@@ -25,6 +25,8 @@
     '.masthead-nav__list',
     '.masthead-sticky__list',
     '.navbar-l2__list',
+    '.user-comments__sort',
+    '.article-page-gallery__thumbs',
   ].join(', ');
   const MOVE_PX = 5; // less than this is a click
   const FLICK_PX = 40; // more than this moves at least one item on
