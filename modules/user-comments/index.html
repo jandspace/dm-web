@@ -20,7 +20,7 @@
     <h1 class="demo-page-h1">User Comments</h1>
     <p class="demo-page-intro">
       Figma: Web UI Kit › User Comments (149:3077). The readers' comments under an article, in a Fullwidth section of their own after <a href="../inbrain/">InBrain</a>; on the page: <a href="../article-page-body/">Article Page Body</a>.
-      Sorting, posting, login and the comment menu do nothing yet. Voting works from MD: on mobile, readers take part in a modal only (not built yet). A long thread opens with 2 replies; View more replies fills it up to 20, then 20 more each time.
+      Sorting, posting, login and the comment menu do nothing yet. Voting works from MD, or in the modal. A link to #comments opens the modal: over the Alpha column from MD (on this page, over the section's container), full screen below MD, where the page keeps no section. A long thread opens with 2 replies; View more replies fills it up to 20, then 20 more each time.
       Doc: <code>docs/5_Modules__18_User-Comments.md</code>.
     </p>
 
@@ -40,14 +40,19 @@
 
     <div id="demo-groups">
       <h2 class="demo-section-title">Article page</h2>
-      <p>Fullwidth: the container's whole width (996 at LG). Below MD, Share, Login and Comment show the icon only and the sort buttons scroll sideways.</p>
+      <p>Fullwidth: the container's whole width (996 at LG). The comments link opens it in a modal with Close and the article's image and headline; the top stays and the comments scroll. Below MD it is full screen, with the form at the bottom. <a class="btn btn-brand btn--sm" href="#comments"><span class="icon icon--speechbubble-ellipsis-outline" aria-hidden="true"></span>1.2k comments</a></p>
       <div class="container">
         <section class="layout-full user-comments" id="comments" aria-labelledby="comments-title">
           <header class="user-comments__header">
             <h2 class="h4" id="comments-title"><span class="icon icon--speechbubble-ellipsis" aria-hidden="true"></span><span><b>1,234</b> comments</span></h2>
             <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="user-comments__label">Share</span></button>
             <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Login"><span class="icon icon--person" aria-hidden="true"></span><span class="user-comments__label">Login</span></button>
+            <button type="button" class="btn btn-secondary-neutral btn--sm btn--icon-only user-comments__close" aria-label="Close"><span class="icon icon--xmark-light" aria-hidden="true"></span></button>
           </header>
+          <div class="user-comments__article">
+            <img src="../../assets/images/article-card-placeholder.jpg" alt="" width="72" height="54" />
+            <p class="h6 article-headline">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
+          </div>
           <form class="user-comments__form" onsubmit="return false">
             <span class="user-comment__avatar user-comment__avatar--lg" aria-hidden="true">ME</span>
             <div class="input">
@@ -62,100 +67,102 @@
             <button type="button" class="btn btn-tertiary-neutral btn--sm" aria-pressed="false">Worst rated</button>
             <button type="button" class="btn btn-tertiary-neutral btn--sm" aria-pressed="false">Oldest</button>
           </div>
-          <ul class="user-comments__list">
-            <li class="user-comment">
-              <span class="user-comment__avatar" aria-hidden="true">UN</span>
-              <p class="label-xsm user-comment__name"><b>User Name</b>, Location</p>
-              <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
-              <p class="text-sm user-comment__text">Lorem ipsum dolor sit amet.<br />Consectetur adipiscing elit. Quisque ut rutrum velit, quis fermentum elit. Vivamus mi purus, posuere in nunc vel, porta dignissim enim.</p>
-              <div class="text-xsm user-comment__actions">
-                <time>1m ago</time>
-                <button type="button" class="user-comment__reply">Reply</button>
-                <div class="user-comment__vote">
-                  <button type="button" aria-pressed="false" aria-label="Vote up, 999"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>999</span></button>
-                  <button type="button" aria-pressed="false" aria-label="Vote down, 1"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>1</span></button>
-                </div>
-              </div>
-            </li>
-            <li class="user-comment">
-              <span class="user-comment__avatar" aria-hidden="true">UN</span>
-              <p class="label-xsm user-comment__name"><b>User Name</b>, Location</p>
-              <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
-              <p class="text-sm user-comment__text">Consectetur adipiscing elit. Quisque ut rutrum velit, quis fermentum elit. Vivamus mi purus, posuere in nunc vel, porta dignissim enim.</p>
-              <div class="text-xsm user-comment__actions">
-                <time>7h ago</time>
-                <button type="button" class="user-comment__reply">Reply</button>
-                <div class="user-comment__vote">
-                  <button type="button" aria-pressed="false" aria-label="Vote up, 10"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>10</span></button>
-                  <button type="button" aria-pressed="false" aria-label="Vote down, 10"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>10</span></button>
-                </div>
-              </div>
-              <ul class="user-comment__replies">
-                <li class="user-comment">
-                  <span class="user-comment__avatar" aria-hidden="true">UN</span>
-                  <p class="label-xsm user-comment__name"><b>User Name</b>, Location</p>
-                  <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
-                  <p class="text-sm user-comment__text">Aliquam vulputate auctor sem</p>
-                  <div class="text-xsm user-comment__actions">
-                    <time>45m ago</time>
-                    <button type="button" class="user-comment__reply">Reply</button>
-                    <div class="user-comment__vote">
-                      <button type="button" aria-pressed="false" aria-label="Vote up, 12"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>12</span></button>
-                      <button type="button" aria-pressed="false" aria-label="Vote down, 3"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>3</span></button>
-                    </div>
+          <div class="user-comments__body">
+            <ul class="user-comments__list">
+              <li class="user-comment">
+                <span class="user-comment__avatar" aria-hidden="true">UN</span>
+                <p class="label-xsm user-comment__name"><b>User Name</b>, Location</p>
+                <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
+                <p class="text-sm user-comment__text">Lorem ipsum dolor sit amet.<br />Consectetur adipiscing elit. Quisque ut rutrum velit, quis fermentum elit. Vivamus mi purus, posuere in nunc vel, porta dignissim enim.</p>
+                <div class="text-xsm user-comment__actions">
+                  <time>1m ago</time>
+                  <button type="button" class="user-comment__reply">Reply</button>
+                  <div class="user-comment__vote">
+                    <button type="button" aria-pressed="false" aria-label="Vote up, 999"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>999</span></button>
+                    <button type="button" aria-pressed="false" aria-label="Vote down, 1"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>1</span></button>
                   </div>
-                </li>
-              </ul>
-            </li>
-            <li class="user-comment">
-              <span class="user-comment__avatar" aria-hidden="true">UN</span>
-              <p class="label-xsm user-comment__name"><b>User Name</b>, Location</p>
-              <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
-              <p class="text-sm user-comment__text">Consectetur adipiscing elit. Quisque ut rutrum velit, quis fermentum elit. Vivamus mi purus, posuere in nunc vel, porta dignissim enim.</p>
-              <div class="text-xsm user-comment__actions">
-                <time>8h ago</time>
-                <button type="button" class="user-comment__reply">Reply</button>
-                <div class="user-comment__vote">
-                  <button type="button" aria-pressed="false" aria-label="Vote up, 86"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>86</span></button>
-                  <button type="button" aria-pressed="false" aria-label="Vote down, 4"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>4</span></button>
                 </div>
-              </div>
-              <ul class="user-comment__replies" data-replies="99">
-                <li class="user-comment">
-                  <span class="user-comment__avatar" aria-hidden="true">UN</span>
-                  <p class="label-xsm user-comment__name"><b>User Name</b>, Location</p>
-                  <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
-                  <p class="text-sm user-comment__text">Aliquam vulputate auctor sem</p>
-                  <div class="text-xsm user-comment__actions">
-                    <time>45m ago</time>
-                    <button type="button" class="user-comment__reply">Reply</button>
-                    <div class="user-comment__vote">
-                      <button type="button" aria-pressed="false" aria-label="Vote up, 12"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>12</span></button>
-                      <button type="button" aria-pressed="false" aria-label="Vote down, 3"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>3</span></button>
-                    </div>
+              </li>
+              <li class="user-comment">
+                <span class="user-comment__avatar" aria-hidden="true">UN</span>
+                <p class="label-xsm user-comment__name"><b>User Name</b>, Location</p>
+                <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
+                <p class="text-sm user-comment__text">Consectetur adipiscing elit. Quisque ut rutrum velit, quis fermentum elit. Vivamus mi purus, posuere in nunc vel, porta dignissim enim.</p>
+                <div class="text-xsm user-comment__actions">
+                  <time>7h ago</time>
+                  <button type="button" class="user-comment__reply">Reply</button>
+                  <div class="user-comment__vote">
+                    <button type="button" aria-pressed="false" aria-label="Vote up, 10"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>10</span></button>
+                    <button type="button" aria-pressed="false" aria-label="Vote down, 10"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>10</span></button>
                   </div>
-                </li>
-                <li class="user-comment">
-                  <span class="user-comment__avatar" aria-hidden="true">R</span>
-                  <p class="label-xsm user-comment__name"><b>Reader_2</b>, Location</p>
-                  <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
-                  <p class="text-sm user-comment__text">Quisque ut rutrum velit, quis fermentum elit.</p>
-                  <div class="text-xsm user-comment__actions">
-                    <time>30m ago</time>
-                    <button type="button" class="user-comment__reply">Reply</button>
-                    <div class="user-comment__vote">
-                      <button type="button" aria-pressed="false" aria-label="Vote up, 4"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>4</span></button>
-                      <button type="button" aria-pressed="false" aria-label="Vote down, 0"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>0</span></button>
+                </div>
+                <ul class="user-comment__replies">
+                  <li class="user-comment">
+                    <span class="user-comment__avatar" aria-hidden="true">UN</span>
+                    <p class="label-xsm user-comment__name"><b>User Name</b>, Location</p>
+                    <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
+                    <p class="text-sm user-comment__text">Aliquam vulputate auctor sem</p>
+                    <div class="text-xsm user-comment__actions">
+                      <time>45m ago</time>
+                      <button type="button" class="user-comment__reply">Reply</button>
+                      <div class="user-comment__vote">
+                        <button type="button" aria-pressed="false" aria-label="Vote up, 12"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>12</span></button>
+                        <button type="button" aria-pressed="false" aria-label="Vote down, 3"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>3</span></button>
+                      </div>
                     </div>
+                  </li>
+                </ul>
+              </li>
+              <li class="user-comment">
+                <span class="user-comment__avatar" aria-hidden="true">UN</span>
+                <p class="label-xsm user-comment__name"><b>User Name</b>, Location</p>
+                <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
+                <p class="text-sm user-comment__text">Consectetur adipiscing elit. Quisque ut rutrum velit, quis fermentum elit. Vivamus mi purus, posuere in nunc vel, porta dignissim enim.</p>
+                <div class="text-xsm user-comment__actions">
+                  <time>8h ago</time>
+                  <button type="button" class="user-comment__reply">Reply</button>
+                  <div class="user-comment__vote">
+                    <button type="button" aria-pressed="false" aria-label="Vote up, 86"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>86</span></button>
+                    <button type="button" aria-pressed="false" aria-label="Vote down, 4"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>4</span></button>
                   </div>
-                </li>
-                <li><button type="button" class="label-xsm user-comment__view"><span>View 97 more replies</span><span class="icon icon--chevron-down" aria-hidden="true"></span></button></li>
-              </ul>
-            </li>
-          </ul>
-          <button type="button" class="btn btn-brand btn--sm user-comments__more">Show 1,231 more comments</button>
-          <p class="text-xsm">The opinions and views expressed in the comments section are solely those of the individual users and do not represent or reflect the opinions, views, or positions of Daily Mail. Daily Mail does not endorse, support, or verify the accuracy of any user-generated content.</p>
-          <p class="text-xsm user-comments__links"><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#feedback">Feedback</a></p>
+                </div>
+                <ul class="user-comment__replies" data-replies="99">
+                  <li class="user-comment">
+                    <span class="user-comment__avatar" aria-hidden="true">UN</span>
+                    <p class="label-xsm user-comment__name"><b>User Name</b>, Location</p>
+                    <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
+                    <p class="text-sm user-comment__text">Aliquam vulputate auctor sem</p>
+                    <div class="text-xsm user-comment__actions">
+                      <time>45m ago</time>
+                      <button type="button" class="user-comment__reply">Reply</button>
+                      <div class="user-comment__vote">
+                        <button type="button" aria-pressed="false" aria-label="Vote up, 12"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>12</span></button>
+                        <button type="button" aria-pressed="false" aria-label="Vote down, 3"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>3</span></button>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="user-comment">
+                    <span class="user-comment__avatar" aria-hidden="true">R</span>
+                    <p class="label-xsm user-comment__name"><b>Reader_2</b>, Location</p>
+                    <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
+                    <p class="text-sm user-comment__text">Quisque ut rutrum velit, quis fermentum elit.</p>
+                    <div class="text-xsm user-comment__actions">
+                      <time>30m ago</time>
+                      <button type="button" class="user-comment__reply">Reply</button>
+                      <div class="user-comment__vote">
+                        <button type="button" aria-pressed="false" aria-label="Vote up, 4"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>4</span></button>
+                        <button type="button" aria-pressed="false" aria-label="Vote down, 0"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>0</span></button>
+                      </div>
+                    </div>
+                  </li>
+                  <li><button type="button" class="label-xsm user-comment__view"><span>View 97 more replies</span><span class="icon icon--chevron-down" aria-hidden="true"></span></button></li>
+                </ul>
+              </li>
+            </ul>
+            <button type="button" class="btn btn-brand btn--sm user-comments__more">Show 1,231 more comments</button>
+            <p class="text-xsm">The opinions and views expressed in the comments section are solely those of the individual users and do not represent or reflect the opinions, views, or positions of Daily Mail. Daily Mail does not endorse, support, or verify the accuracy of any user-generated content.</p>
+            <p class="text-xsm user-comments__links"><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#feedback">Feedback</a></p>
+          </div>
         </section>
       </div>
 

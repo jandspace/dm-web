@@ -152,7 +152,7 @@
 // ── Body ──
 
 // Ads between the blocks: SM-XS the MPU (library), MD the 728×90, none from LG
-// (Beta has them). The one inside Two Columns stays SM-XS only
+// (Beta has them)
 .article-page .article-page-body > .article-page-body__ad {
   @include bp.respond-to(md) {
     --ad-width: 728px;
@@ -179,7 +179,7 @@
 }
 
 // SM-XS: no Read more beside the text
-.article-page .article-page-body__columns > .article-page-read-more {
+.article-page .article-page-body > .article-page-read-more.article-page-body__float {
   display: none;
 
   @include bp.respond-to(md) {
@@ -273,7 +273,7 @@
     .layout-alpha > *,
     .layout-beta :is(.section-header, .article-card, .ad-slot),
     .inbrain :is(.section-header, .article-card, .ad-slot),
-    .user-comments {
+    main .user-comments { // not in the modal
       padding-inline: 0;
 
       &::after {
@@ -371,6 +371,10 @@
   background-color: var(--color-background-news-cyan-base);
   color: var(--color-text-neutral-white);
   fill: currentColor;
+
+  &[data-light] {
+    color: var(--color-text-neutral-darker); // on a light theme-color
+  }
 }
 
 .device-iphone__time {

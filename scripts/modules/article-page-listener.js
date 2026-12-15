@@ -53,7 +53,7 @@
     '.article-page-headline',
     '.article-page-byline__author',
     '.article-page-header__bullets li',
-    `${BODY} p:not(.article-page-body__disclaimer), ${BODY} .article-page-body__bullets > li, ${BODY} .article-page-body__columns > div > p`,
+    `${BODY} p:not(.article-page-body__disclaimer), ${BODY} .article-page-body__bullets > li`,
   ];
 
   const articleBlocks = (player) => {

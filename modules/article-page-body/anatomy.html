@@ -204,7 +204,7 @@
     </section>
     <section class="demo-anatomy">
       <h2 class="demo-section-title">Read more</h2>
-      <p class="demo-anatomy__note">One Article Card MD on the channel colour, radius 8, title H4 Bold. Single (Vertical): media on top, also the Two Columns insert. Double (Landscape, <code>--landscape</code>): MD+ media 228 left; SM-XS as Single. 16 more space above, like every insert.</p>
+      <p class="demo-anatomy__note">One Article Card MD on the channel colour, radius 8, title H4 Bold. Single (Vertical): media on top, also the one that can float. Double (Landscape, <code>--landscape</code>): MD+ media 228 left; SM-XS as Single. 16 more space above, like every insert.</p>
       <div class="demo-anatomy__row">
         <figure class="demo-anatomy__item demo-anatomy__item--single">
           <div class="demo-anatomy__specimen">
@@ -606,36 +606,32 @@
     </section>
 
     <section class="demo-anatomy">
-      <h2 class="demo-section-title">Two Columns</h2>
-      <p class="demo-anatomy__note">Paragraphs left, one Single insert right (MD+, 32 apart). SM-XS: the insert under the text.</p>
+      <h2 class="demo-section-title">Float</h2>
+      <p class="demo-anatomy__note">One Single insert with <code>__float</code>, before the paragraphs: MD+ on the right, half the width, 32 from the text, and the text wraps round it. A paragraph that starts below it takes the full width. SM-XS: in the flow like any insert.</p>
       <div class="demo-anatomy__row">
         <figure class="demo-anatomy__item demo-anatomy__item--wide">
           <div class="demo-anatomy__specimen">
             <div class="article-page-body">
-              <div class="article-page-body__columns">
-                <div>
-                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
-                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl.</p>
-                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet.</p>
-                </div>
-                <aside class="article-page-read-more">
-                  <h2 class="h4">Read more</h2>
-                  <article class="article-card article-card--md">
-                    <div class="article-card__media">
-                      <img src="../../assets/images/article-card-placeholder.jpg" alt="" />
-                      <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
-                    </div>
-                    <div class="article-card__body">
-                      <h3 class="h5 article-headline"><a class="article-card__link" href="#article">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
-                      <div class="article-card__metadata article-card-metadata"><a class="article-card-metadata__channel" href="#channel"><span class="article-card-metadata__channel-text">Channel</span></a><a class="article-card-metadata__comments" href="#comments" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a></div>
-                    </div>
-                  </article>
-                </aside>
-              </div>
+              <aside class="article-page-body__float article-page-read-more">
+                <h2 class="h4">Read more</h2>
+                <article class="article-card article-card--md">
+                  <div class="article-card__media">
+                    <img src="../../assets/images/article-card-placeholder.jpg" alt="" />
+                    <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
+                  </div>
+                  <div class="article-card__body">
+                    <h3 class="h5 article-headline"><a class="article-card__link" href="#article">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                    <div class="article-card__metadata article-card-metadata"><a class="article-card-metadata__channel" href="#channel"><span class="article-card-metadata__channel-text">Channel</span></a><a class="article-card-metadata__comments" href="#comments" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a></div>
+                  </div>
+                </article>
+              </aside>
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl.</p>
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet.</p>
             </div>
           </div>
-          <figcaption><span class="demo-anatomy__name">Two Columns</span><code class="demo-anatomy__class">div.article-page-body__columns</code></figcaption>
+          <figcaption><span class="demo-anatomy__name">Float</span><code class="demo-anatomy__class">.article-page-body__float</code></figcaption>
         </figure>
       </div>
     </section>

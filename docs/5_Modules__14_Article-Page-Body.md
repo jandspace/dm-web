@@ -2,7 +2,7 @@
 
 The article text under the Article Page Header, then the Article Page Footer. The editor builds the body in the CMS from blocks, in any order. Article page only, so the parts carry the `article-page-` prefix.
 
-Figma: Web UI Kit › Article Page - Body (`896:58747`): Paragraph (`896:58755`), Heading (`4511:15718`), Bullets (`1339:8186`), Quote (`1334:43556`), Image (`1027:33475`), Read more (`1096:41286`), Read more Headline Only (`9937:68696`), Newsletter Signup (`9931:52009`), Factbox (`9967:148141`), Author Preview (`10061:63465`), Shopping Card (`10055:49447`), Poll (module, `10225:53976`), Two Columns (`9797:141597`), Page Break (`10181:191117`), Connatix player (`9734:130736`), Article Ad - MPU (`9567:22254`), Article item - Footer (`1045:47729`), Footer CTA (`4535:69665`), User Comment Rep (`9676:126334`).
+Figma: Web UI Kit › Article Page - Body (`896:58747`): Paragraph (`896:58755`), Heading (`4511:15718`), Bullets (`1339:8186`), Quote (`1334:43556`), Image (`1027:33475`), Read more (`1096:41286`), Read more Headline Only (`9937:68696`), Newsletter Signup (`9931:52009`), Factbox (`9967:148141`), Author Preview (`10061:63465`), Shopping Card (`10055:49447`), Poll (module, `10225:53976`), Two Columns (`9797:141597`, built as Float), Page Break (`10181:191117`), Connatix player (`9734:130736`), Article Ad - MPU (`9567:22254`), Article item - Footer (`1045:47729`), Footer CTA (`4535:69665`), User Comment Rep (`9676:126334`).
 Code: `styles/scss/modules/_article-page-body.scss`, `_article-page-read-more.scss`, `_article-page-newsletter.scss`, `_article-page-factbox.scss`, `_article-page-author.scss`, `_article-page-shopping.scss`, `_article-page-footer.scss` · scripts `scripts/modules/article-page-factbox.js`, `article-page-footer.js` · demo `modules/article-page-body/` (blocks on their own: `anatomy.html`).
 
 ---
@@ -81,7 +81,7 @@ Both sit in Alpha, after `header.article-page-header`. Each carries its own 16px
 
 ### Inserts
 
-Boxes the editor drops between blocks. Each gets 16 more space above (32), like headings. Single (Vertical) works at any width and is the Two Columns insert; Double (Landscape) spans Alpha and changes layout from MD (SM-XS falls back to Single).
+Boxes the editor drops between blocks. Each gets 16 more space above (32), like headings. Single (Vertical) works at any width and is the one that can float (below); Double (Landscape) spans Alpha and changes layout from MD (SM-XS falls back to Single).
 
 | Insert | Markup | Style |
 |---|---|---|
@@ -94,7 +94,7 @@ Boxes the editor drops between blocks. Each gets 16 more space above (32), like 
 | Poll | `aside.poll[.poll--landscape]` | The Poll module (`docs/5_Modules__16_Poll.md`), also used on channel landing pages. Image optional; Double: MD+ image left. The body gives it 32 above like the other inserts |
 | Article Group | `section.article-group` | The Article Group module (`docs/5_Modules__11_Article-Group.md`). The body's inset stands in for its own 16; Light takes the channel colour, Dark (`--dark`) keeps its own. 3 Columns from MD, a list at SM-XS |
 | Podcast Widget | `section.podcast-widget` | The Podcast Widget module (`docs/5_Modules__15_Podcast-Widget.md`). The body's inset stands in for its own 16 left and right: the box and the keyline line up with the text |
-| Two Columns | `div.article-page-body__columns` > `div` (paragraphs) + one Single insert | MD+ two equal columns, 32 apart; SM-XS stacked |
+| Float | `.article-page-body__float` on a Single insert, a sibling of the paragraphs, before the ones that wrap it (as the live site's `floatRHS`) | MD+ on the right, half the width less 16, 32 from the text, 16 under it; the text wraps round it line by line and runs full width below it. Only paragraphs wrap: any other block starts below the float (`clear`), 16 under it. SM-XS: in the flow where it stands, like any insert. Replaces the Two Columns wrapper (Figma draws it as a component because Figma cannot wrap text) |
 | Page Break | `hr.article-page-body__break` | Dashed 1px `border/translucent-dark/subtle`, 8 more space above (24), 16 below. A thematic break, so `hr` (keylines are pseudo-elements; this is not a keyline) |
 | Connatix player | `video.article-page-body__video` | 1200:676 on `background/neutral/lighter` |
 | Article Ad - MPU | `aside.ad-slot.ad-slot--mpu.article-page-body__ad` | SM-XS only, full-bleed `background/neutral/lighter` band; MD+ hidden (the MPU sits in Beta) |

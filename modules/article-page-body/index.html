@@ -27,7 +27,7 @@
     <div class="demo-card-page">
       <h1 class="demo-page-h1">Article Page Body</h1>
       <p class="demo-page-intro">
-        The article text under the Article Page Header, built by the editor in the CMS from blocks: paragraph (Default, Large, Small, Disclaimer), heading (H2–H5), bullets, quote and image (one to three photos, caption), and inserts: Read more, Read more Headline Only, Newsletter Signup, Factbox, Author Preview, Shopping Card, Poll, Two Columns, Page Break, Connatix player and Article Ad - MPU.
+        The article text under the Article Page Header, built by the editor in the CMS from blocks: paragraph (Default, Large, Small, Disclaimer), heading (H2–H5), bullets, quote and image (one to three photos, caption), and inserts: Read more, Read more Headline Only, Newsletter Signup, Factbox, Author Preview, Shopping Card, Poll, Float (Figma Two Columns), Page Break, Connatix player and Article Ad - MPU.
         Then the Article Page Footer: topics, the action row and one reader comment. Below Alpha and Beta: <a href="../inbrain/">InBrain</a> (More stories), then <a href="../user-comments/">User Comments</a>.
         Figma: Web UI Kit › Article Page - Body (896:58747). Both sit in Alpha: <code>section.layout-full</code> &gt; <code>.layout-split</code> &gt; <code>.layout-alpha</code> &gt; <code>div.article-page-body</code> + <code>footer.article-page-footer</code>; Beta is empty here.
         Rules: <code>docs/5_Modules__14_Article-Page-Body.md</code>.
@@ -77,7 +77,7 @@
                     <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
                   </div>
                   <div class="article-card__body">
-                    <h3 class="h5 article-headline"><a class="article-card__link" href="#article">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                    <h3 class="h5 article-headline"><a class="article-card__link" href="#article">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, consectetur adipiscing elit</a></h3>
                     <div class="article-card__metadata article-card-metadata"><a class="article-card-metadata__channel" href="#channel"><span class="article-card-metadata__channel-text">Channel</span></a><a class="article-card-metadata__comments" href="#comments" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a></div>
                   </div>
                 </article>
@@ -90,27 +90,23 @@
                 <li>List item 3, lorem ipsum dolor sit amet consectetur</li>
                 <li>List item 4, lorem ipsum dolor sit amet consectetur adipiscing</li>
               </ul>
-              <div class="article-page-body__columns">
-                <div>
-                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
-                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl.</p>
-                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet.</p>
-                </div>
-                <aside class="article-page-read-more">
-                  <h2 class="h4">Read more</h2>
-                  <article class="article-card article-card--md">
-                    <div class="article-card__media">
-                      <img src="../../assets/images/article-card-placeholder.jpg" alt="" />
-                      <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
-                    </div>
-                    <div class="article-card__body">
-                      <h3 class="h5 article-headline"><a class="article-card__link" href="#article">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
-                      <div class="article-card__metadata article-card-metadata"><a class="article-card-metadata__channel" href="#channel"><span class="article-card-metadata__channel-text">Channel</span></a><a class="article-card-metadata__comments" href="#comments" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a></div>
-                    </div>
-                  </article>
-                </aside>
-              </div>
+              <aside class="article-page-body__float article-page-read-more">
+                <h2 class="h4">Read more</h2>
+                <article class="article-card article-card--md">
+                  <div class="article-card__media">
+                    <img src="../../assets/images/article-card-placeholder.jpg" alt="" />
+                    <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
+                  </div>
+                  <div class="article-card__body">
+                    <h3 class="h5 article-headline"><a class="article-card__link" href="#article">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, consectetur adipiscing elit</a></h3>
+                    <div class="article-card__metadata article-card-metadata"><a class="article-card-metadata__channel" href="#channel"><span class="article-card-metadata__channel-text">Channel</span></a><a class="article-card-metadata__comments" href="#comments" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a></div>
+                  </div>
+                </article>
+              </aside>
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl.</p>
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet.</p>
               <blockquote class="article-page-body__quote">
                 <span class="icon icon--arrow-quote-left" aria-hidden="true"></span>
                 <p>Author's quote here, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet.</p>
@@ -163,7 +159,7 @@
                         <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
                       </div>
                       <div class="article-card__body">
-                        <h3 class="h5 article-headline"><a class="article-card__link" href="#article">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                        <h3 class="h5 article-headline"><a class="article-card__link" href="#article">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, consectetur adipiscing elit</a></h3>
                         <div class="article-card__metadata article-card-metadata"><a class="article-card-metadata__channel" href="#channel"><span class="article-card-metadata__channel-text">Channel</span></a><a class="article-card-metadata__comments" href="#comments" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a></div>
                       </div>
                     </article>
@@ -175,29 +171,25 @@
                 <button type="button" class="article-page-factbox__more" aria-expanded="false"><span class="btn btn-neutral-inverse btn--sm">Read more<span class="icon icon--chevron-down" aria-hidden="true"></span></span></button>
               </aside>
               <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
-              <div class="article-page-body__columns">
-                <div>
-                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
-                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl.</p>
-                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet.</p>
-                </div>
-                <aside class="article-page-author">
-                  <h2 class="h5 article-page-author__title"><a href="#author"><span class="icon icon--ch-columnist" aria-hidden="true"></span>Meet the author<span class="icon icon--arrow-right-light" aria-hidden="true"></span></a></h2>
-                  <h3 class="h4 serif article-headline">
-                    <span>Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</span>
-                    <a class="columnist-photo columnist-photo--lg" href="#author" tabindex="-1" aria-hidden="true"><img class="columnist-photo__img" src="../../assets/images/columnist-placeholder.png" alt="" /></a>
-                  </h3>
-                  <p class="article-page-author__preview">Preview Text, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque quis massa sit amet ex con sectetur fermentum. Duis pharetra suscipit enim, vitae commodo enim aliquam et. Mauris sit amet lectus nisi. In id diam in odio luctus imperdiet et non nunc.</p>
-                  <p class="label-sm article-page-author__cta">Sign up to the Vertical newsletter to lorem ipsum dolor sit amet</p>
-                  <a class="btn btn-neutral btn--sm" href="#newsletter">Sign up now</a>
-                </aside>
-              </div>
+              <aside class="article-page-body__float article-page-author">
+                <h2 class="h5 article-page-author__title"><a href="#author"><span class="icon icon--ch-columnist" aria-hidden="true"></span>Meet the author<span class="icon icon--arrow-right-light" aria-hidden="true"></span></a></h2>
+                <h3 class="h4 serif article-headline">
+                  <span>Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, consectetur adipiscing elit</span>
+                  <a class="columnist-photo columnist-photo--lg" href="#author" tabindex="-1" aria-hidden="true"><img class="columnist-photo__img" src="../../assets/images/columnist-placeholder.png" alt="" /></a>
+                </h3>
+                <p class="article-page-author__preview">Preview Text, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque quis massa sit amet ex con sectetur fermentum. Duis pharetra suscipit enim, vitae commodo enim aliquam et. Mauris sit amet lectus nisi. In id diam in odio luctus imperdiet et non nunc.</p>
+                <p class="label-sm article-page-author__cta">Sign up to the Vertical newsletter to lorem ipsum dolor sit amet</p>
+                <a class="btn btn-neutral btn--sm" href="#newsletter">Sign up now</a>
+              </aside>
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl.</p>
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet.</p>
               <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
               <article class="article-card article-page-shopping article-page-shopping--landscape">
                 <div class="article-card__media"><img src="../../assets/images/shopping-card-product.jpg" alt="" width="400" height="600" /></div>
                 <div class="article-card__body">
-                  <h3 class="h5 article-headline"><a class="article-card__link" href="#product">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                  <h3 class="h5 article-headline"><a class="article-card__link" href="#product">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, consectetur adipiscing elit</a></h3>
                   <p class="article-page-shopping__text">A second international politician has been notified that President Donald Trump's administration revoked her and her husband's tourist visas. Marina del Pilar Avila, the governor of Mexico's Baja California state, announced on Sunday that she and her husband, Carlos Torres, had been informed of the United States' consular measure.</p>
                   <div class="article-card__metadata article-page-shopping__buy">
                     <p class="article-page-shopping__price"><span class="h3">£19.99</span> Save £10.00</p>
@@ -206,25 +198,21 @@
                 </div>
               </article>
               <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
-              <div class="article-page-body__columns">
-                <div>
-                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
-                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl.</p>
-                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet.</p>
-                </div>
-                <article class="article-card article-page-shopping">
-                  <div class="article-card__media"><img src="../../assets/images/shopping-card-portrait.jpg" alt="" width="810" height="1163" /></div>
-                  <div class="article-card__body">
-                    <h3 class="h5 article-headline"><a class="article-card__link" href="#product">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
-                    <p class="article-page-shopping__text">A second international politician has been notified that President Donald Trump's administration revoked her and her husband's tourist visas. Marina del Pilar Avila, the governor of Mexico's Baja California state, announced on Sunday that she and her husband, Carlos Torres, had been informed of the United States' consular measure.</p>
-                    <div class="article-card__metadata article-page-shopping__buy">
-                      <p class="article-page-shopping__price"><span class="h3">£19.99</span> <s>£29.99</s></p>
-                      <a class="btn btn-brand btn--sm" href="#shop"><span class="icon icon--Shopping-bag-outline" aria-hidden="true"></span>Shop now</a>
-                    </div>
+              <article class="article-page-body__float article-card article-page-shopping">
+                <div class="article-card__media"><img src="../../assets/images/shopping-card-portrait.jpg" alt="" width="810" height="1163" /></div>
+                <div class="article-card__body">
+                  <h3 class="h5 article-headline"><a class="article-card__link" href="#product">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, consectetur adipiscing elit</a></h3>
+                  <p class="article-page-shopping__text">A second international politician has been notified that President Donald Trump's administration revoked her and her husband's tourist visas. Marina del Pilar Avila, the governor of Mexico's Baja California state, announced on Sunday that she and her husband, Carlos Torres, had been informed of the United States' consular measure.</p>
+                  <div class="article-card__metadata article-page-shopping__buy">
+                    <p class="article-page-shopping__price"><span class="h3">£19.99</span> <s>£29.99</s></p>
+                    <a class="btn btn-brand btn--sm" href="#shop"><span class="icon icon--Shopping-bag-outline" aria-hidden="true"></span>Shop now</a>
                   </div>
-                </article>
-              </div>
+                </div>
+              </article>
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl.</p>
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet.</p>
               <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
               <aside class="poll poll--landscape">
                 <div class="poll__box">
@@ -258,43 +246,39 @@
               <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
               <hr class="article-page-body__break" />
               <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
-              <div class="article-page-body__columns">
-                <div>
-                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
-                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl.</p>
-                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-                  <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet.</p>
-                </div>
-                <aside class="poll">
-                  <div class="poll__box">
-                    <div class="media media--large poll__image">
-                      <img src="../../assets/images/article-card-placeholder.jpg" alt="" />
-                    </div>
-                    <h3 class="h4 article-headline">
-                      <span class="badge badge--md badge--feature article-headline__badge" data-theme="light"><span class="badge__label"><span class="poll__icon" aria-hidden="true"><span></span><span></span><span></span></span>Poll</span></span>
-                      What is your biggest frustration with London’s commuter rail network right now?
-                    </h3>
-                    <div class="poll__options">
-                      <button class="btn btn-neutral-inverse btn--rect poll__option" type="button" data-votes="247682">Rising ticket fares</button>
-                      <button class="btn btn-neutral-inverse btn--rect poll__option" type="button" data-votes="555174">Frequent delays, strikes and last-minute cancellations</button>
-                      <button class="btn btn-neutral-inverse btn--rect poll__option" type="button" data-votes="197144">Overcrowding at peak hours</button>
-                    </div>
-                    <p class="text-sm poll__summary"></p>
-                    <div class="poll__share">
-                      <p class="text-sm">Share this poll</p>
-                      <button class="btn btn-neutral-inverse btn--sm" type="button"><span class="icon icon--sharing-general" aria-hidden="true"></span>Share</button>
-                    </div>
-                    <form class="poll__newsletter" onsubmit="return false">
-                      <h4 class="h5"><span class="icon icon--16 icon--envelop-outline" aria-hidden="true"></span>Get the week’s biggest stories in our free newsletter</h4>
-                      <div class="input input-group input--sm">
-                        <input class="input__control" type="email" placeholder="Email address" aria-label="Email address" required />
-                        <button type="submit" class="btn btn-brand btn--sm">Sign up</button>
-                      </div>
-                      <p class="label-xxsm">By signing up, you will receive our newsletter as well as marketing emails with news, offers and updates from the Daily Mail. You can unsubscribe at any time. For more information, see our <a href="#privacy">Privacy Policy</a>.</p>
-                    </form>
+              <aside class="article-page-body__float poll">
+                <div class="poll__box">
+                  <div class="media media--large poll__image">
+                    <img src="../../assets/images/article-card-placeholder.jpg" alt="" />
                   </div>
-                </aside>
-              </div>
+                  <h3 class="h4 article-headline">
+                    <span class="badge badge--md badge--feature article-headline__badge" data-theme="light"><span class="badge__label"><span class="poll__icon" aria-hidden="true"><span></span><span></span><span></span></span>Poll</span></span>
+                    What is your biggest frustration with London’s commuter rail network right now?
+                  </h3>
+                  <div class="poll__options">
+                    <button class="btn btn-neutral-inverse btn--rect poll__option" type="button" data-votes="247682">Rising ticket fares</button>
+                    <button class="btn btn-neutral-inverse btn--rect poll__option" type="button" data-votes="555174">Frequent delays, strikes and last-minute cancellations</button>
+                    <button class="btn btn-neutral-inverse btn--rect poll__option" type="button" data-votes="197144">Overcrowding at peak hours</button>
+                  </div>
+                  <p class="text-sm poll__summary"></p>
+                  <div class="poll__share">
+                    <p class="text-sm">Share this poll</p>
+                    <button class="btn btn-neutral-inverse btn--sm" type="button"><span class="icon icon--sharing-general" aria-hidden="true"></span>Share</button>
+                  </div>
+                  <form class="poll__newsletter" onsubmit="return false">
+                    <h4 class="h5"><span class="icon icon--16 icon--envelop-outline" aria-hidden="true"></span>Get the week’s biggest stories in our free newsletter</h4>
+                    <div class="input input-group input--sm">
+                      <input class="input__control" type="email" placeholder="Email address" aria-label="Email address" required />
+                      <button type="submit" class="btn btn-brand btn--sm">Sign up</button>
+                    </div>
+                    <p class="label-xxsm">By signing up, you will receive our newsletter as well as marketing emails with news, offers and updates from the Daily Mail. You can unsubscribe at any time. For more information, see our <a href="#privacy">Privacy Policy</a>.</p>
+                  </form>
+                </div>
+              </aside>
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl.</p>
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+              <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet.</p>
               <video class="article-page-body__video" src="../../assets/images/connatix-player.mp4" autoplay muted loop playsinline aria-label="Video"></video>
               <p>Article page default paragraph in Text-md 16px, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus faucibus metus nisl, eget accumsan nibh semper sit amet. <a href="#link">Hyperlink</a>.</p>
               <section class="article-group" aria-label="More on this story">
@@ -305,7 +289,7 @@
                   <article class="article-card article-card--sm-left">
                     <div class="article-card__media"><img src="../../assets/images/article-card-carousel-01.jpg" alt="" /></div>
                     <div class="article-card__body">
-                      <h3 class="h5 article-headline"><a class="article-card__link" href="#article-1-1">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                      <h3 class="h5 article-headline"><a class="article-card__link" href="#article-1-1">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, consectetur adipiscing elit</a></h3>
                       <div class="article-card__metadata article-card-metadata">
                         <a class="article-card-metadata__comments" href="#comments-1-1" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a>
                       </div>
@@ -314,7 +298,7 @@
                   <article class="article-card article-card--sm-left">
                     <div class="article-card__media"><img src="../../assets/images/article-card-carousel-02.jpg" alt="" /></div>
                     <div class="article-card__body">
-                      <h3 class="h5 article-headline"><a class="article-card__link" href="#article-1-2">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                      <h3 class="h5 article-headline"><a class="article-card__link" href="#article-1-2">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, consectetur adipiscing elit</a></h3>
                       <div class="article-card__metadata article-card-metadata">
                         <a class="article-card-metadata__comments" href="#comments-1-2" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a>
                       </div>
@@ -323,7 +307,7 @@
                   <article class="article-card article-card--sm-left">
                     <div class="article-card__media"><img src="../../assets/images/article-card-carousel-03.jpg" alt="" /></div>
                     <div class="article-card__body">
-                      <h3 class="h5 article-headline"><a class="article-card__link" href="#article-1-3">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                      <h3 class="h5 article-headline"><a class="article-card__link" href="#article-1-3">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, consectetur adipiscing elit</a></h3>
                       <div class="article-card__metadata article-card-metadata">
                         <a class="article-card-metadata__comments" href="#comments-1-3" aria-label="9.9k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>9.9k<span class="article-card-metadata__comments-word">comments</span></a>
                       </div>
@@ -335,10 +319,10 @@
               <section class="article-page-related">
                 <h2 class="h4">Read more</h2>
                 <ul>
-                  <li><span class="icon icon--arrow-right-light" aria-hidden="true"></span><a class="h5" href="#article"><span class="badge badge--sm article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /></span> Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></li>
-                  <li><span class="icon icon--arrow-right-light" aria-hidden="true"></span><a class="h5" href="#article">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></li>
-                  <li><span class="icon icon--arrow-right-light" aria-hidden="true"></span><a class="h5" href="#article">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></li>
-                  <li><span class="icon icon--arrow-right-light" aria-hidden="true"></span><a class="h5" href="#article">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></li>
+                  <li><span class="icon icon--arrow-right-light" aria-hidden="true"></span><a class="h5" href="#article"><span class="badge badge--sm article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /></span> Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, consectetur adipiscing elit</a></li>
+                  <li><span class="icon icon--arrow-right-light" aria-hidden="true"></span><a class="h5" href="#article">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, consectetur adipiscing elit</a></li>
+                  <li><span class="icon icon--arrow-right-light" aria-hidden="true"></span><a class="h5" href="#article">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, consectetur adipiscing elit</a></li>
+                  <li><span class="icon icon--arrow-right-light" aria-hidden="true"></span><a class="h5" href="#article">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, consectetur adipiscing elit</a></li>
                 </ul>
               </section>
               <figure class="article-page-body__image">
@@ -669,7 +653,12 @@
           <h2 class="h4" id="comments-title"><span class="icon icon--speechbubble-ellipsis" aria-hidden="true"></span><span><b>1,934</b> comments</span></h2>
           <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="user-comments__label">Share</span></button>
           <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Login"><span class="icon icon--person" aria-hidden="true"></span><span class="user-comments__label">Login</span></button>
+          <button type="button" class="btn btn-secondary-neutral btn--sm btn--icon-only user-comments__close" aria-label="Close"><span class="icon icon--xmark-light" aria-hidden="true"></span></button>
         </header>
+        <div class="user-comments__article">
+          <img src="../../assets/images/article-card-placeholder.jpg" alt="" width="72" height="54" />
+          <p class="h6 article-headline">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
+        </div>
         <form class="user-comments__form" onsubmit="return false">
           <span class="user-comment__avatar user-comment__avatar--lg" aria-hidden="true">ME</span>
           <div class="input">
@@ -684,100 +673,102 @@
           <button type="button" class="btn btn-tertiary-neutral btn--sm" aria-pressed="false">Worst rated</button>
           <button type="button" class="btn btn-tertiary-neutral btn--sm" aria-pressed="false">Oldest</button>
         </div>
-        <ul class="user-comments__list">
-          <li class="user-comment">
-            <span class="user-comment__avatar" aria-hidden="true">UN</span>
-            <p class="label-xsm user-comment__name"><b>User Name</b>, Location</p>
-            <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
-            <p class="text-sm user-comment__text">Lorem ipsum dolor sit amet.<br />Consectetur adipiscing elit. Quisque ut rutrum velit, quis fermentum elit. Vivamus mi purus, posuere in nunc vel, porta dignissim enim.</p>
-            <div class="text-xsm user-comment__actions">
-              <time>1m ago</time>
-              <button type="button" class="user-comment__reply">Reply</button>
-              <div class="user-comment__vote">
-                <button type="button" aria-pressed="false" aria-label="Vote up, 999"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>999</span></button>
-                <button type="button" aria-pressed="false" aria-label="Vote down, 1"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>1</span></button>
-              </div>
-            </div>
-          </li>
-          <li class="user-comment">
-            <span class="user-comment__avatar" aria-hidden="true">UN</span>
-            <p class="label-xsm user-comment__name"><b>User Name</b>, Location</p>
-            <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
-            <p class="text-sm user-comment__text">Consectetur adipiscing elit. Quisque ut rutrum velit, quis fermentum elit. Vivamus mi purus, posuere in nunc vel, porta dignissim enim.</p>
-            <div class="text-xsm user-comment__actions">
-              <time>7h ago</time>
-              <button type="button" class="user-comment__reply">Reply</button>
-              <div class="user-comment__vote">
-                <button type="button" aria-pressed="false" aria-label="Vote up, 10"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>10</span></button>
-                <button type="button" aria-pressed="false" aria-label="Vote down, 10"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>10</span></button>
-              </div>
-            </div>
-            <ul class="user-comment__replies">
-              <li class="user-comment">
-                <span class="user-comment__avatar" aria-hidden="true">UN</span>
-                <p class="label-xsm user-comment__name"><b>User Name</b>, Location</p>
-                <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
-                <p class="text-sm user-comment__text">Aliquam vulputate auctor sem</p>
-                <div class="text-xsm user-comment__actions">
-                  <time>45m ago</time>
-                  <button type="button" class="user-comment__reply">Reply</button>
-                  <div class="user-comment__vote">
-                    <button type="button" aria-pressed="false" aria-label="Vote up, 12"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>12</span></button>
-                    <button type="button" aria-pressed="false" aria-label="Vote down, 3"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>3</span></button>
-                  </div>
+        <div class="user-comments__body">
+          <ul class="user-comments__list">
+            <li class="user-comment">
+              <span class="user-comment__avatar" aria-hidden="true">UN</span>
+              <p class="label-xsm user-comment__name"><b>User Name</b>, Location</p>
+              <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
+              <p class="text-sm user-comment__text">Lorem ipsum dolor sit amet.<br />Consectetur adipiscing elit. Quisque ut rutrum velit, quis fermentum elit. Vivamus mi purus, posuere in nunc vel, porta dignissim enim.</p>
+              <div class="text-xsm user-comment__actions">
+                <time>1m ago</time>
+                <button type="button" class="user-comment__reply">Reply</button>
+                <div class="user-comment__vote">
+                  <button type="button" aria-pressed="false" aria-label="Vote up, 999"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>999</span></button>
+                  <button type="button" aria-pressed="false" aria-label="Vote down, 1"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>1</span></button>
                 </div>
-              </li>
-            </ul>
-          </li>
-          <li class="user-comment">
-            <span class="user-comment__avatar" aria-hidden="true">UN</span>
-            <p class="label-xsm user-comment__name"><b>User Name</b>, Location</p>
-            <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
-            <p class="text-sm user-comment__text">Consectetur adipiscing elit. Quisque ut rutrum velit, quis fermentum elit. Vivamus mi purus, posuere in nunc vel, porta dignissim enim.</p>
-            <div class="text-xsm user-comment__actions">
-              <time>8h ago</time>
-              <button type="button" class="user-comment__reply">Reply</button>
-              <div class="user-comment__vote">
-                <button type="button" aria-pressed="false" aria-label="Vote up, 86"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>86</span></button>
-                <button type="button" aria-pressed="false" aria-label="Vote down, 4"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>4</span></button>
               </div>
-            </div>
-            <ul class="user-comment__replies" data-replies="99">
-              <li class="user-comment">
-                <span class="user-comment__avatar" aria-hidden="true">UN</span>
-                <p class="label-xsm user-comment__name"><b>User Name</b>, Location</p>
-                <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
-                <p class="text-sm user-comment__text">Aliquam vulputate auctor sem</p>
-                <div class="text-xsm user-comment__actions">
-                  <time>45m ago</time>
-                  <button type="button" class="user-comment__reply">Reply</button>
-                  <div class="user-comment__vote">
-                    <button type="button" aria-pressed="false" aria-label="Vote up, 12"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>12</span></button>
-                    <button type="button" aria-pressed="false" aria-label="Vote down, 3"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>3</span></button>
-                  </div>
+            </li>
+            <li class="user-comment">
+              <span class="user-comment__avatar" aria-hidden="true">UN</span>
+              <p class="label-xsm user-comment__name"><b>User Name</b>, Location</p>
+              <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
+              <p class="text-sm user-comment__text">Consectetur adipiscing elit. Quisque ut rutrum velit, quis fermentum elit. Vivamus mi purus, posuere in nunc vel, porta dignissim enim.</p>
+              <div class="text-xsm user-comment__actions">
+                <time>7h ago</time>
+                <button type="button" class="user-comment__reply">Reply</button>
+                <div class="user-comment__vote">
+                  <button type="button" aria-pressed="false" aria-label="Vote up, 10"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>10</span></button>
+                  <button type="button" aria-pressed="false" aria-label="Vote down, 10"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>10</span></button>
                 </div>
-              </li>
-              <li class="user-comment">
-                <span class="user-comment__avatar" aria-hidden="true">R</span>
-                <p class="label-xsm user-comment__name"><b>Reader_2</b>, Location</p>
-                <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
-                <p class="text-sm user-comment__text">Quisque ut rutrum velit, quis fermentum elit.</p>
-                <div class="text-xsm user-comment__actions">
-                  <time>30m ago</time>
-                  <button type="button" class="user-comment__reply">Reply</button>
-                  <div class="user-comment__vote">
-                    <button type="button" aria-pressed="false" aria-label="Vote up, 4"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>4</span></button>
-                    <button type="button" aria-pressed="false" aria-label="Vote down, 0"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>0</span></button>
+              </div>
+              <ul class="user-comment__replies">
+                <li class="user-comment">
+                  <span class="user-comment__avatar" aria-hidden="true">UN</span>
+                  <p class="label-xsm user-comment__name"><b>User Name</b>, Location</p>
+                  <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
+                  <p class="text-sm user-comment__text">Aliquam vulputate auctor sem</p>
+                  <div class="text-xsm user-comment__actions">
+                    <time>45m ago</time>
+                    <button type="button" class="user-comment__reply">Reply</button>
+                    <div class="user-comment__vote">
+                      <button type="button" aria-pressed="false" aria-label="Vote up, 12"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>12</span></button>
+                      <button type="button" aria-pressed="false" aria-label="Vote down, 3"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>3</span></button>
+                    </div>
                   </div>
+                </li>
+              </ul>
+            </li>
+            <li class="user-comment">
+              <span class="user-comment__avatar" aria-hidden="true">UN</span>
+              <p class="label-xsm user-comment__name"><b>User Name</b>, Location</p>
+              <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
+              <p class="text-sm user-comment__text">Consectetur adipiscing elit. Quisque ut rutrum velit, quis fermentum elit. Vivamus mi purus, posuere in nunc vel, porta dignissim enim.</p>
+              <div class="text-xsm user-comment__actions">
+                <time>8h ago</time>
+                <button type="button" class="user-comment__reply">Reply</button>
+                <div class="user-comment__vote">
+                  <button type="button" aria-pressed="false" aria-label="Vote up, 86"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>86</span></button>
+                  <button type="button" aria-pressed="false" aria-label="Vote down, 4"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>4</span></button>
                 </div>
-              </li>
-              <li><button type="button" class="label-xsm user-comment__view"><span>View 97 more replies</span><span class="icon icon--chevron-down" aria-hidden="true"></span></button></li>
-            </ul>
-          </li>
-        </ul>
-        <button type="button" class="btn btn-brand btn--sm user-comments__more">Show 1,231 more comments</button>
-        <p class="text-xsm">The opinions and views expressed in the comments section are solely those of the individual users and do not represent or reflect the opinions, views, or positions of Daily Mail. Daily Mail does not endorse, support, or verify the accuracy of any user-generated content.</p>
-        <p class="text-xsm user-comments__links"><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#feedback">Feedback</a></p>
+              </div>
+              <ul class="user-comment__replies" data-replies="99">
+                <li class="user-comment">
+                  <span class="user-comment__avatar" aria-hidden="true">UN</span>
+                  <p class="label-xsm user-comment__name"><b>User Name</b>, Location</p>
+                  <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
+                  <p class="text-sm user-comment__text">Aliquam vulputate auctor sem</p>
+                  <div class="text-xsm user-comment__actions">
+                    <time>45m ago</time>
+                    <button type="button" class="user-comment__reply">Reply</button>
+                    <div class="user-comment__vote">
+                      <button type="button" aria-pressed="false" aria-label="Vote up, 12"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>12</span></button>
+                      <button type="button" aria-pressed="false" aria-label="Vote down, 3"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>3</span></button>
+                    </div>
+                  </div>
+                </li>
+                <li class="user-comment">
+                  <span class="user-comment__avatar" aria-hidden="true">R</span>
+                  <p class="label-xsm user-comment__name"><b>Reader_2</b>, Location</p>
+                  <button type="button" class="btn btn-quaternary-neutral btn--sm btn--icon-only user-comment__menu" aria-label="More options"><span class="icon icon--dots-vertical" aria-hidden="true"></span></button>
+                  <p class="text-sm user-comment__text">Quisque ut rutrum velit, quis fermentum elit.</p>
+                  <div class="text-xsm user-comment__actions">
+                    <time>30m ago</time>
+                    <button type="button" class="user-comment__reply">Reply</button>
+                    <div class="user-comment__vote">
+                      <button type="button" aria-pressed="false" aria-label="Vote up, 4"><span class="icon icon--arrow-up-outline" aria-hidden="true"></span><span>4</span></button>
+                      <button type="button" aria-pressed="false" aria-label="Vote down, 0"><span class="icon icon--arrow-down-outline" aria-hidden="true"></span><span>0</span></button>
+                    </div>
+                  </div>
+                </li>
+                <li><button type="button" class="label-xsm user-comment__view"><span>View 97 more replies</span><span class="icon icon--chevron-down" aria-hidden="true"></span></button></li>
+              </ul>
+            </li>
+          </ul>
+          <button type="button" class="btn btn-brand btn--sm user-comments__more">Show 1,231 more comments</button>
+          <p class="text-xsm">The opinions and views expressed in the comments section are solely those of the individual users and do not represent or reflect the opinions, views, or positions of Daily Mail. Daily Mail does not endorse, support, or verify the accuracy of any user-generated content.</p>
+          <p class="text-xsm user-comments__links"><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#feedback">Feedback</a></p>
+        </div>
       </section>
     </main>
 
@@ -855,7 +846,7 @@
                 <article class="article-card article-card--sm-left article-card--no-keyline">
                   <div class="article-card__media"><img loading="lazy" src="../../assets/images/article-card-carousel-05.jpg" alt="" /></div>
                   <div class="article-card__body">
-                    <h3 class="h6 article-headline"><a class="article-card__link" href="#next-gallery">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                    <h3 class="h6 article-headline"><a class="article-card__link" href="#next-gallery">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, consectetur adipiscing elit</a></h3>
                   </div>
                 </article>
               </section>
@@ -867,7 +858,7 @@
                   <span class="btn btn-tertiary-light" data-theme="light"><span class="icon icon--20 icon--photos-three" aria-hidden="true"></span>99</span>
                 </div>
                 <div class="article-card__body">
-                  <h3 class="h5 article-headline"><a class="article-card__link" href="#gallery-1">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                  <h3 class="h5 article-headline"><a class="article-card__link" href="#gallery-1">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, consectetur adipiscing elit</a></h3>
                 </div>
               </article>
               <article class="article-card article-card--no-keyline">
@@ -878,7 +869,7 @@
                   <span class="btn btn-tertiary-light" data-theme="light"><span class="icon icon--20 icon--photos-three" aria-hidden="true"></span>99</span>
                 </div>
                 <div class="article-card__body">
-                  <h3 class="h5 article-headline"><a class="article-card__link" href="#gallery-2">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                  <h3 class="h5 article-headline"><a class="article-card__link" href="#gallery-2">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, consectetur adipiscing elit</a></h3>
                 </div>
               </article>
               <article class="article-card article-card--no-keyline">
@@ -889,7 +880,7 @@
                   <span class="btn btn-tertiary-light" data-theme="light"><span class="icon icon--20 icon--photos-three" aria-hidden="true"></span>99</span>
                 </div>
                 <div class="article-card__body">
-                  <h3 class="h5 article-headline"><a class="article-card__link" href="#gallery-3">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, con sectetur adipis jandspace</a></h3>
+                  <h3 class="h5 article-headline"><a class="article-card__link" href="#gallery-3">Headline of Daily Mail article preview card - lorem ipsum dolor sit amet, consectetur adipiscing elit</a></h3>
                 </div>
               </article>
             </div>

@@ -55,8 +55,18 @@
       // scrolling up, the top of the page or a tap on it brings it back
       const toolbar = document.querySelector('.device-iphone__toolbar');
       const frame = document.querySelector('.device-iphone iframe');
+      // Status bar: the page's theme-color when it sets one (the comments modal),
+      // else the masthead colour
+      const status = document.querySelector('.device-iphone__status');
       frame.addEventListener('load', () => {
         const page = frame.contentWindow;
+        const head = page.document.head;
+        new MutationObserver(() => {
+          const color = head.querySelector('meta[name="theme-color"]')?.content || '';
+          const [r, g, b] = color.match(/\d+/g) || [];
+          status.style.backgroundColor = color;
+          status.toggleAttribute('data-light', 0.299 * r + 0.587 * g + 0.114 * b > 160);
+        }).observe(head, { childList: true, subtree: true, attributes: true });
         let lastY = 0;
         page.addEventListener('scroll', () => {
           const y = page.scrollY;

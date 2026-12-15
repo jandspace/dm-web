@@ -5,7 +5,7 @@
 //     aside.article-page-read-more[--landscape]
 //       h2.h4                                    "Read more" (Bold)
 //       article.article-card.article-card--md    the card, transparent, no keyline
-//   Single (Vertical): media on top — any width, and the Two Columns insert.
+//   Single (Vertical): media on top — any width, and the one that can float (Article Page Body `__float`).
 //   Double (Landscape, --landscape): MD+ media 228 left of the text; SM-XS as Single.
 //
 //   Read more Headline Only                      a list of headlines, keyline above and below

@@ -57,7 +57,7 @@ Code: `styles/scss/modules/_poll.scss` · behaviour `scripts/modules/poll.js` ·
 
 - Spacing: 16 between all parts (image, question, answers, summary, share row, the newsletter's keyline). Newsletter: 16 to the title, 8 to the field, 16 to the legal line.
 - Summary, share row and newsletter are in the HTML and hidden until a vote (CSS: `.poll:not([data-state])`).
-- **Single** (Vertical) is the default: one column, any width (Beta, a column, the Two Columns insert). **Double** (Landscape, `--landscape`), used less often, in wide columns: from MD the image sits left, everything else right, half each, 32 apart; SM-XS and Double without an image as Single.
+- **Single** (Vertical) is the default: one column, any width (Beta, a column, floated in the Article Page Body). **Double** (Landscape, `--landscape`), used less often, in wide columns: from MD the image sits left, everything else right, half each, 32 apart; SM-XS and Double without an image as Single.
 - On a channel page the widget goes straight into the column (`.layout-alpha`, `.layout-beta`, `.layout-col`), like a card.
 
 ## 2. Channel colour

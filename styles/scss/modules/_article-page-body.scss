@@ -16,7 +16,7 @@
 //       figcaption.label-sm                      caption, keyline under it
 //
 //     hr.article-page-body__break                Page Break: dashed line (8 more above)
-//     div.article-page-body__columns             Two Columns: paragraphs + one Single insert
+//     .article-page-body__float                  on a Single insert: MD+ on the right, text wraps round it
 //     video.article-page-body__video             Connatix player
 //     aside.ad-slot.ad-slot--mpu.article-page-body__ad   MPU band (SM-XS)
 //   Inserts in their own files: Read more (+ Headline Only), Newsletter Signup,
@@ -33,6 +33,11 @@
 
 @use '../foundation/breakpoints' as bp;
 
+// Blocks Figma pads 16 on top (headings, image, inserts): 16 more space above them
+$roomy: 'h2, h3, h4, h5, .article-page-body__image, .article-page-body__video, .article-page-body__ad, .article-page-read-more, .article-page-related, .article-page-newsletter, .article-page-factbox, .article-page-author, .article-group, .poll';
+
+// SM-XS: a flex column (the page may reorder blocks there). MD+: block flow,
+// so an insert with __float sits on the right and the text wraps round it.
 .article-page-body {
   display: flex;
   flex-direction: column;
@@ -47,25 +52,34 @@
     margin: 0;
   }
 
-  // Blocks Figma pads 16 on top (headings, image, inserts): 32 above them
-  > * + :is(
-      h2, h3, h4, h5,
-      .article-page-body__image,
-      .article-page-body__video,
-      .article-page-body__ad,
-      .article-page-read-more,
-      .article-page-related,
-      .article-page-newsletter,
-      .article-page-factbox,
-      .article-page-author,
-      .article-group,
-      .poll
-    ) {
+  > * + :is(#{$roomy}) {
     margin-top: var(--spacing-16);
   }
 
   > * + :is(.article-page-body__quote, .article-page-body__break) {
     margin-top: var(--spacing-8);
+  }
+
+  @include bp.respond-to(md) {
+    display: flow-root;
+
+    // The flex gap as margins: 16, 32 for the roomy blocks, 24 for quote and break
+    > * + * {
+      margin-top: var(--spacing-16);
+    }
+
+    > * + :is(#{$roomy}) {
+      margin-top: var(--spacing-32);
+    }
+
+    > * + :is(.article-page-body__quote, .article-page-body__break) {
+      margin-top: var(--spacing-24);
+    }
+
+    // Only text wraps round a floated insert; every other block starts below it
+    > :not(p, .article-page-body__float) {
+      clear: both;
+    }
   }
 
   :is(p, li) > a {
@@ -233,33 +247,14 @@
   }
 }
 
-// ── Two Columns: text left, one Single (Vertical) insert right ──
-// SM-XS: stacked, the insert under the text. MD+: two equal columns, 32 apart.
-// The insert keeps its 16 on top (Figma Side Module inset), beside the text too.
-.article-page-body__columns {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-16);
-
+// ── Float: a Single (Vertical) insert on the right, the text round it ──
+// MD+: half the width less 16, 32 from the text, as the live site's floatRHS.
+// It comes before the paragraphs that wrap it. SM-XS: in the flow like any insert.
+.article-page-body > .article-page-body__float {
   @include bp.respond-to(md) {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
-    column-gap: var(--spacing-32);
-  }
-
-  > :first-child {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-16);
-
-    > * {
-      margin: 0;
-    }
-  }
-
-  > * + * {
-    margin-top: var(--spacing-16);
+    float: right;
+    width: calc(50% - var(--spacing-16));
+    margin: var(--spacing-32) 0 var(--spacing-16) var(--spacing-32);
   }
 }
 

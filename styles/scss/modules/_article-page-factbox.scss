@@ -8,7 +8,7 @@
 //                                            keyline above
 //     button.article-page-factbox__more      SM-XS: "Read more ⌄" over a fade
 //
-// Single (Vertical) at any width, and the Two Columns insert; Double (Landscape)
+// Single (Vertical) at any width, and the one that can float; Double (Landscape)
 // is the same box across Alpha — no modifier; its Read more takes --landscape.
 // SM-XS (Expandable): 460 tall until the reader opens it, the button over a fade
 // at the bottom. The script sets data-state (collapsed only when the box is
@@ -31,8 +31,15 @@
   background-color: var(--channel-background-subtlest);
 
   // Its blocks sit 16 apart; only a Read more keeps 16 more above it
+  // (SM-XS the body's gap, MD+ its margins)
   .article-page-body > .article-page-body__image {
     margin-top: 0;
+
+    @include bp.respond-to(md) {
+      &:not(:first-child) {
+        margin-top: var(--spacing-16);
+      }
+    }
   }
 
   .article-page-body__photos {

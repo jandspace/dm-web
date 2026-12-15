@@ -4,14 +4,17 @@
 // (#comments).
 //
 //   section.layout-full.user-comments#comments
-//     header.user-comments__header        h2.h4 (icon, count in <b>, "comments") + Share, Login
+//     header.user-comments__header        h2.h4 (icon, count in <b>, "comments") + Share, Login,
+//                                         Close (modal only)
+//     div.user-comments__article          modal only: the article's image and headline
 //     form.user-comments__form            avatar, Input, Comment button, rules line (p.text-xsm)
 //     div.user-comments__sort             Newest, Best rated, Worst rated, Oldest (Button SM,
 //                                         aria-pressed); scrolls sideways when it does not fit
-//     ul.user-comments__list > li.user-comment
-//     button.btn.btn-brand.btn--sm.user-comments__more
-//     p.text-xsm                          disclaimer
-//     p.text-xsm.user-comments__links     Terms, Privacy, Feedback
+//     div.user-comments__body             the part that scrolls in the modal:
+//       ul.user-comments__list > li.user-comment
+//       button.btn.btn-brand.btn--sm.user-comments__more
+//       p.text-xsm                        disclaimer
+//       p.text-xsm.user-comments__links   Terms, Privacy, Feedback
 //
 //   li.user-comment[--mine]
 //     span.user-comment__avatar           initials, or icon--person (anonymous)
@@ -27,6 +30,9 @@
 // Behaviour: scripts/modules/user-comments.js
 //
 // Share, Login and Comment show the icon only below MD (the aria-label names them).
+//
+// A link to #comments opens the section in a modal (see Modal below). Below MD
+// the page keeps no section.
 //
 // Reference: Figma Web UI Kit › User Comments (149:3077): Comment Preview
 // (10114:94123), Comment items (4505:25621), User Comment Avatar (4505:25526)
@@ -73,6 +79,15 @@
   @include bp.respond-to(md) {
     aspect-ratio: auto;
     padding-inline: var(--spacing-12);
+  }
+}
+
+// Below MD the section opens in the modal only
+.layout-full.user-comments {
+  display: none;
+
+  @include bp.respond-to(md) {
+    display: block;
   }
 }
 
@@ -168,6 +183,10 @@
   margin: var(--spacing-16) auto;
 }
 
+.user-comments__loading {
+  display: none; // the mobile modal's infinite scroll only (Modal below)
+}
+
 .user-comments__links {
   display: flex;
   justify-content: flex-end;
@@ -193,6 +212,11 @@
   grid-template-columns: 40px minmax(0, 1fr) 34px;
   row-gap: var(--spacing-8);
   padding-block: var(--spacing-8);
+
+  // Comments past the first 5 wait for Show more; display: grid would win over [hidden]
+  &[hidden] {
+    display: none;
+  }
 
   // Thread line: from the avatar down to the first reply
   &:has(> .user-comment__replies) {
@@ -496,4 +520,151 @@
     width: 14px;
     height: 14px;
   }
+}
+
+// ── Modal ─────────────────────────────────────────────────────────────────────
+// A link to #comments opens the section in a dialog.modal.user-comments-modal
+// (made by the script). The top part stays (header to sort; below MD the form
+// sits at the bottom); __body scrolls.
+//   SM-XS   full screen; the page keeps no section
+//   MD+     over the Alpha column (--user-comments-left / -width, set by the
+//           script), the viewport's height, no scrim, not modal (Beta and
+//           Side Ads stay clickable); the page keeps its section
+
+.user-comments__close,
+.user-comments__article {
+  display: none;
+}
+
+.user-comments-modal {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+
+  // Up from the bottom at every breakpoint, slower than the Modal's 200ms:
+  // it covers the whole height
+  @media (prefers-reduced-motion: no-preference) {
+    &[open] {
+      animation: modal-sheet-in 450ms cubic-bezier(0.22, 1, 0.36, 1); // ease-out, soft landing
+    }
+  }
+
+  // From MD the script opens it with show(), not showModal(): the page around
+  // it (Beta, Side Ads) stays clickable, so it is not in the top layer
+  @include bp.respond-to(md) {
+    position: fixed;
+    top: 0;
+    z-index: 70; // over the Sticky Navbar (60), under the Nav Sheet
+    left: var(--user-comments-left, 0);
+    width: var(--user-comments-width, 100%);
+    max-width: none; // the Modal's LG 640
+
+    &::backdrop {
+      background: none;
+    }
+  }
+
+  .user-comments {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    > * {
+      flex-shrink: 0;
+    }
+  }
+
+  .user-comments__body {
+    flex: 1 1 0;
+    min-height: 0;
+    margin-inline: calc(-1 * var(--spacing-16)); // scrollbar at the box's edge
+    padding-inline: var(--spacing-16);
+    overflow-y: auto;
+    padding-bottom: var(--spacing-16); // room under the last line
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
+  .user-comments__close {
+    display: inline-flex;
+  }
+
+  .user-comments__article {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-12);
+    padding-top: var(--spacing-16);
+
+    img {
+      flex: none;
+      width: 72px;
+      height: 54px;
+      border-radius: var(--border-radius-4);
+      object-fit: cover;
+    }
+  }
+
+  .user-comments__sort {
+    padding-top: var(--spacing-16);
+
+    @include bp.respond-to(md) {
+      padding-top: 0;
+    }
+  }
+
+  // Below MD: the form at the bottom, on grey; no Show more or terms (Figma)
+  .user-comments__form {
+    order: 1;
+    margin-inline: calc(-1 * var(--spacing-16));
+    padding: var(--spacing-16);
+    background-color: var(--color-background-neutral-light);
+
+    @include bp.respond-to(md) {
+      order: 0;
+      margin-inline: 0;
+      padding-inline: 0;
+      background-color: transparent;
+    }
+  }
+
+  .user-comments__more,
+  .user-comments__body > p {
+    display: none;
+  }
+
+  // Infinite scroll: the loader shows while comments are left; in view, it loads the next ones
+  .user-comments__list:has(> [hidden]) ~ .user-comments__loading {
+    display: flex;
+  }
+
+  @include bp.respond-to(md) {
+    .user-comments__list:has(> [hidden]) ~ .user-comments__loading {
+      display: none;
+    }
+
+    .user-comments__more,
+    .user-comments__body > .user-comments__links {
+      display: flex;
+    }
+
+    .user-comments__body > p:not(.user-comments__links) {
+      display: block;
+    }
+  }
+}
+
+// The page stays put under the modal
+html:has(.user-comments-modal[open]) {
+  scrollbar-gutter: stable;
+}
+
+// The Sticky Navbar slides up out of view (its own hide transition). The
+// script adds the modal before the page scrolls to the Alpha column, so the
+// bar does not show on the way and leave again
+html:has(.user-comments-modal) .masthead-sticky {
+  transform: translateY(-100%);
+  visibility: hidden;
 }

@@ -8437,21 +8437,28 @@ img.article-page-gallery__media {
 .article-page-body > * {
   margin: 0;
 }
-.article-page-body > * + :is(h2, h3, h4, h5,
-.article-page-body__image,
-.article-page-body__video,
-.article-page-body__ad,
-.article-page-read-more,
-.article-page-related,
-.article-page-newsletter,
-.article-page-factbox,
-.article-page-author,
-.article-group,
-.poll) {
+.article-page-body > * + :is(h2, h3, h4, h5, .article-page-body__image, .article-page-body__video, .article-page-body__ad, .article-page-read-more, .article-page-related, .article-page-newsletter, .article-page-factbox, .article-page-author, .article-group, .poll) {
   margin-top: var(--spacing-16);
 }
 .article-page-body > * + :is(.article-page-body__quote, .article-page-body__break) {
   margin-top: var(--spacing-8);
+}
+@media (min-width: 768px) {
+  .article-page-body {
+    display: flow-root;
+  }
+  .article-page-body > * + * {
+    margin-top: var(--spacing-16);
+  }
+  .article-page-body > * + :is(h2, h3, h4, h5, .article-page-body__image, .article-page-body__video, .article-page-body__ad, .article-page-read-more, .article-page-related, .article-page-newsletter, .article-page-factbox, .article-page-author, .article-group, .poll) {
+    margin-top: var(--spacing-32);
+  }
+  .article-page-body > * + :is(.article-page-body__quote, .article-page-body__break) {
+    margin-top: var(--spacing-24);
+  }
+  .article-page-body > :not(p, .article-page-body__float) {
+    clear: both;
+  }
 }
 .article-page-body :is(p, li) > a {
   font-weight: var(--typography-font-weight-semibold);
@@ -8594,29 +8601,12 @@ img.article-page-gallery__media {
   inset-inline: 0;
 }
 
-.article-page-body__columns {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-16);
-}
 @media (min-width: 768px) {
-  .article-page-body__columns {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
-    column-gap: var(--spacing-32);
+  .article-page-body > .article-page-body__float {
+    float: right;
+    width: calc(50% - var(--spacing-16));
+    margin: var(--spacing-32) 0 var(--spacing-16) var(--spacing-32);
   }
-}
-.article-page-body__columns > :first-child {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-16);
-}
-.article-page-body__columns > :first-child > * {
-  margin: 0;
-}
-.article-page-body__columns > * + * {
-  margin-top: var(--spacing-16);
 }
 
 .article-page-body__video {
@@ -8932,6 +8922,11 @@ img.article-page-gallery__media {
 }
 .article-page-factbox .article-page-body > .article-page-body__image {
   margin-top: 0;
+}
+@media (min-width: 768px) {
+  .article-page-factbox .article-page-body > .article-page-body__image:not(:first-child) {
+    margin-top: var(--spacing-16);
+  }
 }
 .article-page-factbox .article-page-body__photos {
   margin: 0;
@@ -9542,6 +9537,15 @@ img.article-page-gallery__media {
   }
 }
 
+.layout-full.user-comments {
+  display: none;
+}
+@media (min-width: 768px) {
+  .layout-full.user-comments {
+    display: block;
+  }
+}
+
 .user-comments__header {
   position: relative;
   display: flex;
@@ -9643,6 +9647,10 @@ img.article-page-gallery__media {
   margin: var(--spacing-16) auto;
 }
 
+.user-comments__loading {
+  display: none;
+}
+
 .user-comments__links {
   display: flex;
   justify-content: flex-end;
@@ -9669,6 +9677,9 @@ img.article-page-gallery__media {
   grid-template-columns: 40px minmax(0, 1fr) 34px;
   row-gap: var(--spacing-8);
   padding-block: var(--spacing-8);
+}
+.user-comment[hidden] {
+  display: none;
 }
 .user-comment:has(> .user-comment__replies) {
   padding-bottom: 0;
@@ -9929,6 +9940,122 @@ img.article-page-gallery__media {
 .user-comment__view .icon {
   width: 14px;
   height: 14px;
+}
+
+.user-comments__close,
+.user-comments__article {
+  display: none;
+}
+
+.user-comments-modal {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .user-comments-modal[open] {
+    animation: modal-sheet-in 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@media (min-width: 768px) {
+  .user-comments-modal {
+    position: fixed;
+    top: 0;
+    z-index: 70;
+    left: var(--user-comments-left, 0);
+    width: var(--user-comments-width, 100%);
+    max-width: none;
+  }
+  .user-comments-modal::backdrop {
+    background: none;
+  }
+}
+.user-comments-modal .user-comments {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.user-comments-modal .user-comments > * {
+  flex-shrink: 0;
+}
+.user-comments-modal .user-comments__body {
+  flex: 1 1 0;
+  min-height: 0;
+  margin-inline: calc(-1 * var(--spacing-16));
+  padding-inline: var(--spacing-16);
+  overflow-y: auto;
+  padding-bottom: var(--spacing-16);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.user-comments-modal .user-comments__close {
+  display: inline-flex;
+}
+.user-comments-modal .user-comments__article {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  padding-top: var(--spacing-16);
+}
+.user-comments-modal .user-comments__article img {
+  flex: none;
+  width: 72px;
+  height: 54px;
+  border-radius: var(--border-radius-4);
+  object-fit: cover;
+}
+.user-comments-modal .user-comments__sort {
+  padding-top: var(--spacing-16);
+}
+@media (min-width: 768px) {
+  .user-comments-modal .user-comments__sort {
+    padding-top: 0;
+  }
+}
+.user-comments-modal .user-comments__form {
+  order: 1;
+  margin-inline: calc(-1 * var(--spacing-16));
+  padding: var(--spacing-16);
+  background-color: var(--color-background-neutral-light);
+}
+@media (min-width: 768px) {
+  .user-comments-modal .user-comments__form {
+    order: 0;
+    margin-inline: 0;
+    padding-inline: 0;
+    background-color: transparent;
+  }
+}
+.user-comments-modal .user-comments__more,
+.user-comments-modal .user-comments__body > p {
+  display: none;
+}
+.user-comments-modal .user-comments__list:has(> [hidden]) ~ .user-comments__loading {
+  display: flex;
+}
+@media (min-width: 768px) {
+  .user-comments-modal .user-comments__list:has(> [hidden]) ~ .user-comments__loading {
+    display: none;
+  }
+  .user-comments-modal .user-comments__more,
+  .user-comments-modal .user-comments__body > .user-comments__links {
+    display: flex;
+  }
+  .user-comments-modal .user-comments__body > p:not(.user-comments__links) {
+    display: block;
+  }
+}
+
+html:has(.user-comments-modal[open]) {
+  scrollbar-gutter: stable;
+}
+
+html:has(.user-comments-modal) .masthead-sticky {
+  transform: translateY(-100%);
+  visibility: hidden;
 }
 
 .share-sheet {
@@ -18307,11 +18434,11 @@ body:not(.demo-frame) .demo-container-start {
   }
 }
 
-.article-page .article-page-body__columns > .article-page-read-more {
+.article-page .article-page-body > .article-page-read-more.article-page-body__float {
   display: none;
 }
 @media (min-width: 768px) {
-  .article-page .article-page-body__columns > .article-page-read-more {
+  .article-page .article-page-body > .article-page-read-more.article-page-body__float {
     display: block;
   }
 }
@@ -18382,13 +18509,13 @@ body:not(.demo-frame) .demo-container-start {
   .article-page-live-grid .layout-alpha > *,
   .article-page-live-grid .layout-beta :is(.section-header, .article-card, .ad-slot),
   .article-page-live-grid .inbrain :is(.section-header, .article-card, .ad-slot),
-  .article-page-live-grid .user-comments {
+  .article-page-live-grid main .user-comments {
     padding-inline: 0;
   }
   .article-page-live-grid .layout-alpha > *::after,
   .article-page-live-grid .layout-beta :is(.section-header, .article-card, .ad-slot)::after,
   .article-page-live-grid .inbrain :is(.section-header, .article-card, .ad-slot)::after,
-  .article-page-live-grid .user-comments::after {
+  .article-page-live-grid main .user-comments::after {
     inset-inline: 0;
   }
   .article-page-live-grid .layout-full::after,
@@ -18462,6 +18589,9 @@ body:not(.demo-frame) .demo-container-start {
   background-color: var(--color-background-news-cyan-base);
   color: var(--color-text-neutral-white);
   fill: currentColor;
+}
+.device-iphone__status[data-light] {
+  color: var(--color-text-neutral-darker);
 }
 
 .device-iphone__time {

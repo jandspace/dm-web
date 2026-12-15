@@ -11,7 +11,7 @@
 //                                                   editor (<s>RRP</s>, "Save £10.00"…)
 //         a.btn.btn-brand.btn--sm                   "Shop now" (bag icon), to the shop
 //
-// Single (Vertical): image on top at its own ratio — any width, the Two Columns insert.
+// Single (Vertical): image on top at its own ratio — any width, and the one that can float (Article Page Body `__float`).
 // Double (Landscape, --landscape): MD+ square image left, text right, 16 apart.
 // The card keeps its 16 inset, hover surface and keyline; in the body it pulls
 // out 16 each side so its content lines up with the text.
