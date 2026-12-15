@@ -2,8 +2,9 @@
 // Prototype script for styles/scss/modules/_user-comments.scss.
 //
 //   View      A long thread opens with 2 replies. "View 97 more replies" fills it
-//             up to 20, then 20 more each time, and counts what is left. It goes
-//             away when every reply is shown.
+//             up to 20, then 20 more each time, and counts what is left. Once
+//             every reply is shown it turns into "Collapse replies"
+//             (aria-expanded="true"), which goes back to the first 2.
 //   Show more The list opens with 3 comments; the rest wait with [hidden].
 //             Show more shows them and counts what is left. In the mobile
 //             modal there is no Show more: infinite scroll. When the Ellipsis
@@ -20,7 +21,8 @@
 //             is not modal (show()): Beta and the Side Ads stay clickable.
 //             Close or Esc puts the section back and the page where it was.
 //             theme-color follows the modal (the browser's bar on phones).
-// Focus: View moves it to the first new reply.
+// Focus: View moves it to the first new reply; Collapse keeps it and scrolls
+// the button into view.
 // State: the total is data-replies on the list. Votes: aria-pressed; data-votes,
 // the exact number (needed in the markup from 1,000, where the label is short:
 // 4.8k); data-voting while the jump plays.
@@ -177,6 +179,19 @@
     const replies = [...list.querySelectorAll('.user-comment')];
     const total = Number(list.dataset.replies);
     const from = replies.length;
+    const [label, icon] = view.children;
+    const viewLabel = (left) => `View ${left} more ${left === 1 ? 'reply' : 'replies'}`;
+
+    // Collapse: back to the first 2
+    if (view.getAttribute('aria-expanded') === 'true') {
+      replies.slice(PREVIEW).forEach((reply) => reply.remove());
+      view.setAttribute('aria-expanded', 'false');
+      label.textContent = viewLabel(total - PREVIEW);
+      icon.classList.replace('icon--chevron-up', 'icon--chevron-down');
+      view.scrollIntoView({ block: 'nearest' });
+      return;
+    }
+
     const shown = Math.min((Math.floor(from / STEP) + 1) * STEP, total);
 
     for (let i = from; i < shown; i += 1) {
@@ -188,7 +203,10 @@
     replies[from].focus({ preventScroll: true });
 
     const left = total - shown;
-    view.firstElementChild.textContent = `View ${left} more ${left === 1 ? 'reply' : 'replies'}`;
-    if (!left) view.parentElement.remove();
+    label.textContent = left ? viewLabel(left) : 'Collapse replies';
+    if (!left) {
+      view.setAttribute('aria-expanded', 'true');
+      icon.classList.replace('icon--chevron-down', 'icon--chevron-up');
+    }
   });
 })();

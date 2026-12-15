@@ -8,6 +8,9 @@
 //       aside.ad-slot--mpu.ad-slot--sticky
 //       section.article-page__fill      takes the height Alpha leaves; what does not
 //                                       fit is hidden (article-page.js)
+//       .channel-puff.article-page__puff  option 2: its __inner is the fill
+//   .layout-split--center               columnist article: Alpha alone, no Beta
+//     figure.article-page__wide         LG: an image the page's width (964)
 //
 // Reference: Figma Web UI Kit › Regular article (News) — Dweb (9851:163789) ·
 // Mweb (9552:114504). Tablet has no Figma frame: one column, 768 wide
@@ -149,6 +152,15 @@
   }
 }
 
+// Beta option 2 (hero-video-showbiz): the Channel Puff takes the height Alpha
+// leaves, its inner box is the feed (.article-page__fill)
+.article-page__puff {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+}
+
 // ── Body ──
 
 // Ads between the blocks: SM-XS the MPU (library), MD the 728×90, none from LG
@@ -178,8 +190,8 @@
   }
 }
 
-// SM-XS: no Read more beside the text
-.article-page .article-page-body > .article-page-read-more.article-page-body__float {
+// SM-XS: no Read more or Newsletter beside the text
+.article-page .article-page-body > :is(.article-page-read-more, .article-page-newsletter).article-page-body__float {
   display: none;
 
   @include bp.respond-to(md) {
@@ -187,41 +199,17 @@
   }
 }
 
-// SM-XS: the Connatix player moves down the article, after .article-page__video-slot
-.article-page-body > .article-page__video-slot ~ * {
-  order: 2;
-
-  @include bp.respond-to(md) {
-    order: 0;
-  }
-}
-
-.article-page .article-page-body__video {
-  order: 1;
-
-  @include bp.respond-to(md) {
-    order: 0;
-  }
-}
-
-.article-page__video {
-  aspect-ratio: 16 / 9;
-
-  > .article-card-player {
-    position: relative;
-    flex: 1;
-  }
-
-  video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+// Columnist article (no Beta), LG: a wide image runs the page's width (964),
+// out past both sides of the centred Alpha (Figma: Image 996 with its 16 inset)
+.article-page .article-page-body > .article-page__wide {
+  @include bp.respond-to(lg) {
+    margin-inline: calc((100% - 964px) / 2);
   }
 }
 
 // Once it plays, the footage is shown whole on black, as in the Video Player:
-// portrait (9:16) is pillarboxed, never cropped. Body and gallery
-.article-page :is(.article-page__video, .article-page-gallery__slide) .article-card-player {
+// portrait (9:16) is pillarboxed, never cropped. Gallery
+.article-page .article-page-gallery__slide .article-card-player {
   background-color: var(--color-background-neutral-black);
 
   &:not([data-state='ready']) video {
@@ -257,21 +245,10 @@
       content: none;
     }
 
-    .inbrain__set {
-      column-gap: var(--spacing-20);
-
-      > :nth-child(2)::after {
-        left: calc(-100% - var(--spacing-20));
-      }
-
-      > :nth-child(5)::after {
-        left: calc(-200% - 2 * var(--spacing-20));
-      }
-    }
-
     // Blocks: no side inset, keylines end to end
+    .layout-full > .article-page-hero,
     .layout-alpha > *,
-    .layout-beta :is(.section-header, .article-card, .ad-slot),
+    .layout-beta :is(.section-header, .section-header-branded, .channel-puff, .article-card, .ad-slot, .poll),
     .inbrain :is(.section-header, .article-card, .ad-slot),
     main .user-comments { // not in the modal
       padding-inline: 0;
@@ -284,6 +261,38 @@
     .layout-full::after,
     .inbrain__set::after {
       inset-inline: 0;
+    }
+
+    // InBrain: columns 20 apart; each row's keyline, drawn by its last card,
+    // reaches back over the cards before it and the gaps (after the rule
+    // above, which would cut it to the last card)
+    .inbrain__set {
+      column-gap: var(--spacing-20);
+
+      > :nth-child(2)::after {
+        left: calc(-100% - var(--spacing-20));
+      }
+
+      > :nth-child(5)::after {
+        left: calc(-200% - 2 * var(--spacing-20));
+      }
+    }
+
+
+    // Channel Puff (as 202611-exp-homepage): the box carries the 16 side
+    // inset (its cards have none, above), keylines across the box's content.
+    // MPUs fixed 300 so the inset never shrinks them: 12 out into it each side
+    .channel-puff__inner {
+      padding-inline: var(--spacing-16);
+
+      > .ad-slot--mpu {
+        width: 300px;
+        align-self: center;
+      }
+
+      > :is(.article-card, .ad-slot)::after {
+        inset-inline: 0;
+      }
     }
 
     // Card hover surface reaches 8px past the content, into the gap
@@ -368,7 +377,7 @@
   align-items: center;
   flex: none;
   height: 47px;
-  background-color: var(--color-background-news-cyan-base);
+  background-color: var(--masthead-color); // the page's channel: masthead--{section} on the frame
   color: var(--color-text-neutral-white);
   fill: currentColor;
 

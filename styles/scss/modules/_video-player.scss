@@ -315,6 +315,9 @@ button.video-play {
 //   figure.video-player[data-theme="light"][data-state][data-muted]  (+ --hero)
 //     figcaption.video-player__title.label-md
 //     .media.media--video > video
+//       video.video-player__preview[data-preview]   optional animated preview:
+//                                         loops over the video until the
+//                                         first play (Inline, as the live site)
 //     button.video-player__surface        over the video: play / pause
 //       img.video-player__poster          Hero only: covers the whole player while ready
 //       .video-play.video-play--{xxl|xxxl}   Inline xxl (80) · Hero xxxl (92)
@@ -363,6 +366,13 @@ button.video-play {
   &[data-state='ready'] .media > video {
     object-fit: cover;
   }
+}
+
+// Animated preview over the video until the first play; the script then
+// takes it away. Looping on screen: video[data-preview] (article-card-media.js)
+.video-player__preview {
+  position: absolute;
+  inset: 0;
 }
 
 .video-player__title {

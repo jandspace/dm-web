@@ -17,7 +17,8 @@
 //
 //     hr.article-page-body__break                Page Break: dashed line (8 more above)
 //     .article-page-body__float                  on a Single insert: MD+ on the right, text wraps round it
-//     video.article-page-body__video             Connatix player
+//     video.article-page-body__video             Connatix player (MD+ only)
+//     figure.video-player                        Video Player, Inline (16 more above; SM-XS full bleed)
 //     aside.ad-slot.ad-slot--mpu.article-page-body__ad   MPU band (SM-XS)
 //   Inserts in their own files: Read more (+ Headline Only), Newsletter Signup,
 //   Factbox, Author Preview, Shopping Card (_article-page-*.scss); Poll is its own module (_poll.scss).
@@ -34,7 +35,7 @@
 @use '../foundation/breakpoints' as bp;
 
 // Blocks Figma pads 16 on top (headings, image, inserts): 16 more space above them
-$roomy: 'h2, h3, h4, h5, .article-page-body__image, .article-page-body__video, .article-page-body__ad, .article-page-read-more, .article-page-related, .article-page-newsletter, .article-page-factbox, .article-page-author, .article-group, .poll';
+$roomy: 'h2, h3, h4, h5, .article-page-body__image, .article-page-body__video, .video-player, .article-page-body__ad, .article-page-read-more, .article-page-related, .article-page-newsletter, .article-page-factbox, .article-page-author, .article-group, .poll';
 
 // SM-XS: a flex column (the page may reorder blocks there). MD+: block flow,
 // so an insert with __float sits on the right and the text wraps round it.
@@ -260,10 +261,23 @@ $roomy: 'h2, h3, h4, h5, .article-page-body__image, .article-page-body__video, .
 
 // ── Connatix player: the video partner's player, 1200:676 ──
 .article-page-body__video {
-  display: block;
+  display: none; // SM-XS: no Connatix player
   width: 100%;
   aspect-ratio: 1200 / 676;
   background-color: var(--color-background-neutral-lighter);
+
+  @include bp.respond-to(md) {
+    display: block;
+  }
+}
+
+// Video Player: SM-XS full bleed, like the photos
+.article-page-body > .video-player {
+  margin-inline: calc(var(--spacing-16) * -1);
+
+  @include bp.respond-to(md) {
+    margin-inline: 0;
+  }
 }
 
 // ── Article Ad - MPU: SM-XS only, a full-bleed band between blocks ──

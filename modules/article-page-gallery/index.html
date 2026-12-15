@@ -83,6 +83,11 @@
 
     <dialog class="article-page-gallery" id="gallery-demo" aria-label="Gallery" tabindex="-1" data-theme="light">
       <button type="button" class="article-page-gallery__counter btn btn-quaternary-dark btn--lg" title="Thumbnails" aria-expanded="true" aria-controls="gallery-demo-thumbs"><span aria-live="polite">1 of 7</span><span class="icon icon--chevron-down" aria-hidden="true"></span></button>
+      <div class="article-page-gallery__zoom" role="group" aria-label="Zoom">
+        <button type="button" class="btn btn-quaternary-dark btn--icon-only" data-zoom="in" aria-label="Zoom in"><span class="icon icon--magnifier-plus" aria-hidden="true"></span></button>
+        <button type="button" class="btn btn-quaternary-dark btn--icon-only" data-zoom="out" aria-label="Zoom out"><span class="icon icon--magnifier-minus" aria-hidden="true"></span></button>
+        <button type="button" class="btn btn-quaternary-dark btn--icon-only" data-zoom="reset" aria-label="Actual size" disabled><span class="icon icon--square-dashed" aria-hidden="true"></span></button>
+      </div>
       <button type="button" class="article-page-gallery__close btn btn-tertiary-light btn--xl btn--icon-only" aria-label="Close gallery"><span class="icon icon--xmark-light" aria-hidden="true"></span></button>
       <div class="article-page-gallery__carousel carousel carousel--slide">
         <div class="carousel__track">
@@ -205,6 +210,7 @@
         <button type="button" aria-label="Go to video 5 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-05.jpg" alt="" width="64" height="64" /><span class="video-play" aria-hidden="true"><span class="icon icon--media-play"></span></span></button>
         <button type="button" aria-label="Go to image 6 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-06.jpg" alt="" width="64" height="64" /></button>
         <button type="button" aria-label="Go to image 7 of 7"><img loading="lazy" src="../../assets/images/gallery-thumb-07.jpg" alt="" width="64" height="64" /></button>
+        <button type="button" class="btn btn-quaternary-dark btn--sm btn--icon-only article-page-gallery__hide" aria-label="Hide thumbnails" aria-controls="gallery-demo-thumbs"><span class="icon icon--chevron-down" aria-hidden="true"></span></button>
       </div>
     </dialog>
 

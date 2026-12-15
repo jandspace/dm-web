@@ -1,0 +1,1546 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Columnist article (Lifestyle) in live site grid — Daily Mail</title>
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../tokens/dm_tokens.css" />
+    <link rel="stylesheet" href="../../tokens/dm_typography_web_tokens.css" />
+    <link rel="stylesheet" href="../../styles/css/main.css" />
+    <script src="../../scripts/modules/scroll-row.js" defer></script>
+    <script src="../../scripts/modules/carousel.js" defer></script>
+    <script src="../../scripts/modules/article-card-media.js" defer></script>
+    <script src="../../scripts/modules/video-player.js" defer></script>
+    <script src="../../scripts/modules/article-page-listener.js" defer></script>
+    <script src="../../scripts/modules/share-sheet.js" defer></script>
+    <script src="../../scripts/modules/article-page-gallery.js" defer></script>
+    <script src="../../scripts/modules/article-page-footer.js" defer></script>
+    <script src="../../scripts/modules/toast.js" defer></script>
+    <script src="../../scripts/modules/article-page-columnist.js" defer></script>
+    <script src="../../scripts/scaffolding/demo-drag-swipe.js" defer></script>
+    <script src="../../scripts/scaffolding/home-button.js" data-home="experiments" defer></script>
+    <script src="../../scripts/scaffolding/page-footer.js" defer></script>
+  </head>
+  <!-- Columnist article (Lifestyle): no Beta, Alpha alone and centred (.layout-split--center),
+       so the reading comes first. Header: Article Page Columnist Byline with Follow.
+       Figma Web UI Kit › Columnist article (Lifestyle): Dweb 9612:4416, Mweb 9612:4623.
+       Body text, captions and images: the Figma frame. User Comments: to come.
+       Styles: styles/scss/experiments/_article-page.scss
+       Live site grid (body.article-page-live-grid, LG+), as 202611-exp-homepage/index-current-grid:
+       page 964, Alpha 636 centred, no side insets. -->
+  <body class="article-page article-page-live-grid">
+    <svg style="display: none" aria-hidden="true">
+      <svg style="display: none" aria-hidden="true">
+        <symbol id="logo-mplus-wordmark" viewBox="0 0 114 20">
+          <path
+            d="M89.695 2.13381C91.3769 1.61916 93.281 1.04513 94.9352 0.50673C95.4152 0.348377 95.5382 0.431512 95.5382 0.81156V14.0538
+              C95.5382 14.3626 95.5659 14.4299 95.7682 14.5368L97.1963 15.3088C97.4343 15.4473 97.3788 15.5978 97.2281 15.7086C96.3911 16.3302 95.6016 16.9438 94.7567 17.6366
+              C93.2612 16.9279 91.6863 16.2589 90.1908 15.673C89.9488 15.578 89.9488 15.4473 90.1234 15.285L90.8612 14.6002V4.04988
+              C90.8612 3.10372 90.524 2.68013 89.6751 2.47031C89.4728 2.41884 89.453 2.20903 89.7029 2.13381H89.695ZM84.058 2.42676
+              C84.0818 1.15994 84.9149 0.150435 86.2557 0.186065C87.3743 0.217736 88.0686 0.938242 88.0289 2.18131C87.9813 3.74109 86.22 4.78622 85.26 4.72684
+              C84.6729 4.69121 84.0342 3.74505 84.058 2.42676ZM87.6838 14.0499C87.6838 14.3587 87.7115 14.426 87.9138 14.5329L89.3419 15.3048
+              C89.5839 15.4355 89.5244 15.5938 89.3736 15.7047C88.5366 16.3262 87.7472 16.9398 86.9023 17.6326C85.4068 16.924 83.8319 16.2549 82.3364 15.669
+              C82.0944 15.574 82.0944 15.4434 82.269 15.2811L83.0068 14.5962V8.55503C83.0068 8.24624 82.979 8.17894 82.7767 8.07205L81.3487 7.29612
+              C81.1067 7.16548 81.1622 7.00317 81.3169 6.89628C82.1262 6.32621 83.0981 5.61362 83.9033 4.96833C85.375 5.68092 86.8111 6.31433 88.3542 6.93191
+              C88.5961 7.03088 88.5961 7.15756 88.4216 7.31987L87.6838 8.00475V14.0459V14.0499ZM75.1484 14.901V8.55899C75.1484 8.27791 75.1286 8.16706 74.9184 8.07601
+              L72.8834 7.04671C71.7528 7.71576 70.896 8.87965 70.896 10.5899C70.896 13.7886 73.5577 15.4592 75.1445 14.901H75.1484ZM74.7478 15.6295
+              C73.9385 16.2114 72.9191 17.015 72.1733 17.6405C70.3684 17.6405 67.3377 16.2352 67.3377 12.9968C67.3377 8.93903 71.6021 6.09264 75.9339 4.97229
+              C77.4294 5.68092 79.0042 6.34996 80.4997 6.93587C80.7417 7.03088 80.7417 7.16152 80.5672 7.32383L79.8294 8.00871V14.0499
+              C79.8294 14.3587 79.8571 14.426 80.0594 14.5329L81.4875 15.3048C81.7295 15.4355 81.67 15.5938 81.5192 15.7047C80.6822 16.3262 79.8928 16.9398 79.0479 17.6326
+              C77.7666 17.0269 76.1283 16.2154 74.7478 15.6215V15.6295ZM57.5514 10.8195V14.0499C57.5514 14.3587 57.5752 14.4378 57.7815 14.5329L58.0988 14.6833V10.8155
+              H57.5514V10.8195ZM57.5514 2.92557V7.51781H58.0988V2.76722C58.0076 2.73555 57.9322 2.71971 57.8806 2.71971C57.6942 2.71971 57.603 2.81473 57.5474 2.92557H57.5514
+              ZM50.2999 14.707V2.77118C50.2047 2.73951 50.1294 2.71971 50.0818 2.71971C49.8953 2.71971 49.8001 2.81473 49.7486 2.92557V14.0499
+              C49.7486 14.3587 49.7763 14.426 49.9786 14.5329L50.2999 14.707ZM50.5657 10.8195V14.8496L51.4067 15.3048C51.6447 15.4434 51.5892 15.5938 51.4384 15.7047
+              C50.6014 16.3262 49.812 16.9398 48.9671 17.6326C47.5152 16.9992 45.623 16.2154 44.1711 15.669C43.9291 15.574 43.9053 15.4196 44.0997 15.2811L45.0676 14.5962
+              V4.21219C45.0676 3.9034 45.0399 3.8361 44.8376 3.72922L42.9216 2.69596C42.6796 2.56532 42.7391 2.40697 42.8898 2.29612
+              C43.7268 1.67458 45.0042 0.696754 45.8531 0C47.2693 0.716548 48.6339 1.34996 49.9429 1.88836C50.9862 1.34204 52.0771 0.728424 53.1878 0
+              C54.5167 0.787807 56.0122 1.57561 57.2459 2.15756C58.3963 1.51227 59.638 0.783848 60.8201 0C62.3037 0.847189 64.1959 1.78939 65.5724 2.40301
+              C65.8104 2.5099 65.8144 2.62866 65.6398 2.79097L65.3582 3.04038V12.6564C65.3582 14.1251 65.62 14.6952 66.4094 14.9921
+              C66.6157 15.0713 66.6117 15.2375 66.465 15.3405C65.62 15.9501 64.3506 16.8844 63.343 17.6405C61.1295 17.1615 60.6773 16.061 60.6773 13.5154V4.46952
+              C60.6773 4.16073 60.6416 4.10531 60.4472 3.98258C59.999 3.7015 58.9993 3.13935 58.3686 2.87015V7.51386H60.3877L58.3686 10.7799V14.806L59.4317 15.3048
+              C59.6816 15.4236 59.6181 15.5978 59.4634 15.7047C58.6264 16.2787 57.7101 16.9359 56.7739 17.6326C55.2784 16.924 53.7035 16.2549 52.208 15.669
+              C51.966 15.574 51.966 15.4434 52.1406 15.2811L52.8784 14.5962V10.8155H50.5657V10.8195ZM50.5657 2.87411V10.1069L52.2041 7.51781H52.8705V4.47348
+              C52.8705 4.16469 52.8348 4.10926 52.6404 3.98654C52.1921 3.70546 51.1925 3.14331 50.5657 2.87411ZM113.73 6.59145H108.665V1.5479
+              C108.665 1.40143 108.546 1.2787 108.395 1.2787H104.321C104.174 1.2787 104.051 1.39747 104.051 1.5479V6.59145H98.9774
+              C98.8307 6.59145 98.7077 6.71021 98.7077 6.86065V10.9343C98.7077 11.0808 98.8267 11.2035 98.9774 11.2035H104.051V16.2708
+              C104.051 16.4173 104.17 16.54 104.321 16.54H108.395C108.542 16.54 108.665 16.4212 108.665 16.2708V11.2035H113.73C113.877 11.2035 114 11.0847 114 10.9343V6.86065
+              C114 6.71417 113.881 6.59145 113.73 6.59145ZM4.62934 16.54H0V1.2787H4.39926C8.11226 1.2787 10.6868 3.39272 10.6868 8.61045V9.23199
+              C10.6868 14.1211 8.63192 16.5439 4.62537 16.5439L4.62934 16.54ZM9.42132 8.71338C9.42132 4.48931 7.6164 2.27237 4.33579 2.27237H1.22576V15.5701H4.75231
+              C7.82267 15.5701 9.42132 13.6025 9.42132 9.12906V8.71338ZM19.9613 16.54L19.878 14.4497C19.3583 15.8591 17.7399 16.6865 15.9151 16.6865
+              C13.6341 16.6865 11.7221 15.4434 11.7221 12.7118V12.5059C11.7221 10.2059 13.3842 8.50752 16.1214 8.50752C17.7597 8.50752 19.1719 9.1924 19.8582 10.4949V7.98892
+              C19.8582 6.78939 19.1322 5.62945 16.8076 5.62945C15.3954 5.62945 13.9634 6.02138 13.174 6.45685V5.44339C13.9436 5.02771 15.2923 4.67538 16.9703 4.67538
+              C19.9177 4.67538 21.0165 6.35392 21.0165 7.90578V16.5439H19.9573L19.9613 16.54ZM19.8542 12.3357C19.8542 10.8432 18.4618 9.3943 16.3038 9.3943
+              C14.2926 9.3943 12.9003 10.6374 12.9003 12.3555V12.6643C12.9003 14.715 14.3125 15.772 16.3038 15.772C18.5451 15.772 19.8542 14.323 19.8542 12.6445V12.3357Z
+              M23.3133 3.61837V1.85669H24.8683V3.61837H23.3133ZM23.4998 16.54V4.92082H24.7255V16.54H23.4998ZM26.9192 16.54V1.2787H28.1212V16.5439H26.9192V16.54ZM34.0675 20
+              H32.8655L34.4444 16.4371L29.5254 4.98416H30.7909L35.1267 15.0911L39.5061 4.98416H40.7081L34.0675 20Z"
+            fill="currentColor"
+          />
+        </symbol>
+        <symbol id="logo-mplus-lozenge" viewBox="0 0 28 12">
+          <path
+            d="M10.1094 7.36271V9.55932C10.1094 9.76814 10.1258 9.82237 10.2651 9.89017L10.4836 9.99322V7.36271H10.1094ZM10.1094 1.99593V5.11729H10.4836V1.88746
+              C10.4208 1.86576 10.3689 1.85492 10.3361 1.85492C10.2078 1.85492 10.1449 1.91729 10.1094 1.99593ZM5.15274 1.89017C5.0872 1.86847 5.03804 1.85763 5.00254 1.85763
+              C4.87418 1.85763 4.81137 1.92 4.77587 1.99864V9.56475C4.77587 9.77356 4.79499 9.81966 4.93153 9.89559L5.15274 10.0149V1.89017ZM5.33299 7.36271V10.1044
+              L5.90922 10.4136C6.07035 10.5058 6.03484 10.6115 5.93107 10.6875C5.35757 11.1105 4.81956 11.5254 4.2406 12C3.24926 11.5688 1.95478 11.0373 0.960711 10.663
+              C0.794122 10.598 0.780467 10.4922 0.914284 10.4L1.57791 9.93356V2.86915C1.57791 2.66034 1.55879 2.61424 1.42224 2.5383L0.11138 1.83593
+              C-0.0524775 1.74644 -0.014244 1.64068 0.0895327 1.56203C0.663035 1.13898 1.53421 0.474576 2.11591 0C3.08267 0.485424 4.01939 0.919322 4.90969 1.28542
+              C5.62247 0.913898 6.36802 0.496271 7.12723 0C8.03664 0.534237 9.05802 1.07119 9.90189 1.46983C10.6884 1.03051 11.5377 0.536949 12.3461 0
+              C13.362 0.577627 14.6538 1.21763 15.596 1.63525C15.7598 1.70847 15.7625 1.78983 15.6424 1.89831L15.4485 2.06644V8.60474
+              C15.4485 9.60271 15.626 9.99322 16.1667 10.1939C16.3087 10.2454 16.3033 10.3593 16.205 10.4325C15.6287 10.8475 14.7575 11.482 14.0721 11.9973
+              C12.5591 11.6719 12.2505 10.9234 12.2505 9.19051V3.04C12.2505 2.83119 12.2259 2.79322 12.0949 2.70915C11.789 2.51661 11.1035 2.13424 10.6748 1.95254V5.11186
+              H12.0539L10.6748 7.33288V10.0719L11.4012 10.4108C11.5705 10.4895 11.5295 10.6115 11.423 10.6847C10.8523 11.0753 10.2269 11.5227 9.5851 11.9973
+              C8.56099 11.5173 7.48499 11.0617 6.46361 10.6603C6.29702 10.5953 6.29702 10.5058 6.41718 10.3973L6.91968 9.93085V7.36H5.34391L5.33299 7.36271ZM5.33299 1.95797
+              V6.87729L6.45268 5.11729H6.90875V3.04542C6.90875 2.83661 6.88418 2.79864 6.75309 2.71458C6.44722 2.52203 5.76448 2.14237 5.33299 1.95797Z"
+            fill="currentColor"
+          />
+          <path d="M27.8116 4.40407H24.3023V0.927463C24.3023 0.824412 24.2203 0.740344 24.1138 0.740344H21.2927C21.189 0.740344 21.1043 0.8217 21.1043 0.927463V4.40407H17.5896C17.4858 4.40407 17.4011 4.48543 17.4011 4.59119V7.39797C17.4011 7.50102 17.4831 7.58509 17.5896 7.58509H21.1043V11.078C21.1043 11.181 21.1862 11.2651 21.2927 11.2651H24.1138C24.2176 11.2651 24.3023 11.1837 24.3023 11.078V7.58509H27.8116C27.9153 7.58509 28 7.50373 28 7.39797V4.59119C28 4.48814 27.9181 4.40407 27.8116 4.40407Z" fill="currentColor" />
+        </symbol>
+      </svg>
+    </svg>
+
+    <!-- ── Nav Sheet (Mweb) — opened by the burger ──────────────────────────── -->
+    <div class="masthead-sheet-backdrop" id="masthead-sheet-backdrop" hidden></div>
+    <div class="masthead-sheet" id="masthead-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+      <div class="masthead-sheet__bar">
+        <button type="button" class="masthead-sheet__close" aria-label="Close menu"><span class="icon icon--xmark-light" aria-hidden="true"></span></button>
+      </div>
+      <div class="masthead-sheet__top">
+        <div class="masthead-sheet__home">
+          <a class="masthead-sheet__home-link" href="#">
+            <img src="../../assets/icons/ico-ch-home-color.svg" alt="" />
+            Home
+          </a>
+          <div class="masthead-sheet__edition-wrap">
+            <button type="button" class="btn btn-tertiary-neutral btn--xs masthead-sheet__edition" aria-expanded="false" aria-controls="masthead-sheet-edition-menu">
+              <img src="../../assets/icons/ico-flag-united-kingdom.svg" alt="" />
+              UK
+              <span class="icon icon--chevron-down" aria-hidden="true"></span>
+            </button>
+            <div class="dropdown-menu masthead-edition-menu masthead-sheet__edition-menu" id="masthead-sheet-edition-menu" hidden>
+              <ul class="dropdown-menu__list">
+                <li class="dropdown-menu__group">Select Edition</li>
+                <li><a class="dropdown-menu__item" href="#uk" aria-current="true"><img src="../../assets/icons/ico-flag-united-kingdom.svg" alt="" />UK<span class="icon icon--tick dropdown-menu__tick" aria-hidden="true"></span></a></li>
+                <li><a class="dropdown-menu__item" href="#us"><img src="../../assets/icons/ico-flag-united-states.svg" alt="" />US<span class="icon icon--tick dropdown-menu__tick" aria-hidden="true"></span></a></li>
+                <li><a class="dropdown-menu__item" href="#au"><img src="../../assets/icons/ico-flag-australia.svg" alt="" />AU<span class="icon icon--tick dropdown-menu__tick" aria-hidden="true"></span></a></li>
+                <li><a class="dropdown-menu__item" href="#ie"><img src="../../assets/icons/ico-flag-ireland.svg" alt="" />IE<span class="icon icon--tick dropdown-menu__tick" aria-hidden="true"></span></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <a class="masthead-sheet__login" href="#login">
+          <span class="icon icon--person-outline" aria-hidden="true"></span>
+          Login
+        </a>
+      </div>
+      <div class="masthead-sheet__body">
+        <label class="masthead-sheet__search">
+          <span class="icon icon--magnifier" aria-hidden="true"></span>
+          <input type="search" placeholder="Search" aria-label="Search" />
+        </label>
+        <ul class="masthead-sheet__playlists">
+          <li>
+            <a class="masthead-sheet__playlist" href="#live">
+              <span class="masthead-sheet__playlist-icon"><span class="masthead-sheet__live"></span></span>
+              Live
+            </a>
+          </li>
+          <li>
+            <a class="masthead-sheet__playlist" href="#todays-pick">
+              <span class="masthead-sheet__playlist-icon"><span class="icon icon--spotlight" aria-hidden="true"></span></span>
+              Today’s Pick
+            </a>
+          </li>
+          <li>
+            <a class="masthead-sheet__playlist" href="#podcasts">
+              <span class="masthead-sheet__playlist-icon"><span class="icon icon--headphone-audiowave" aria-hidden="true"></span></span>
+              Podcasts
+            </a>
+          </li>
+          <li>
+            <a class="masthead-sheet__playlist" href="#deep-dive">
+              <span class="masthead-sheet__playlist-icon"><span class="icon icon--arrow-down-waves" aria-hidden="true"></span></span>
+              Deep-Dive
+            </a>
+          </li>
+        </ul>
+        <ul class="masthead-sheet__channels">
+          <li class="masthead-sheet__channel masthead-sheet__channel--home">
+            <div class="masthead-sheet__channel-row">
+              <a class="masthead-sheet__channel-link" href="#">
+                <span class="masthead-sheet__channel-icons">
+                  <span class="icon icon--ch-home masthead-sheet__channel-icon" aria-hidden="true"></span>
+                  <img class="masthead-sheet__channel-icon masthead-sheet__channel-icon--color" src="../../assets/icons/ico-ch-home-color.svg" alt="" />
+                </span>
+                <span class="masthead-sheet__channel-label">Home</span>
+              </a>
+              <button type="button" class="masthead-sheet__expand" aria-expanded="false" aria-controls="sheet-sub-home" aria-label="Show Home sections"><span class="icon icon--chevron-down" aria-hidden="true"></span></button>
+            </div>
+            <div class="masthead-sheet__panel" id="sheet-sub-home">
+              <div class="masthead-sheet__panel-inner">
+                <ul class="masthead-sheet__subchannels">
+                  <li><a href="#">Latest Headlines</a></li>
+                  <li><a href="#">Deep Dive</a></li>
+                  <li><a href="#">Video</a></li>
+                  <li><a href="#">Podcasts</a></li>
+                  <li><a href="#">Columnists</a></li>
+                  <li><a href="#">University Guide</a></li>
+                  <li><a href="#">Kim Kardashian</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="masthead-sheet__channel masthead-sheet__channel--mplus">
+            <div class="masthead-sheet__channel-row">
+              <a class="masthead-sheet__channel-link" href="#"><img class="masthead-sheet__mplus-logo" src="../../assets/images/logo-dailymail-plus.svg" alt="Daily Mail+" /></a>
+            </div>
+          </li>
+          <li class="masthead-sheet__channel masthead-sheet__channel--news">
+            <div class="masthead-sheet__channel-row">
+              <a class="masthead-sheet__channel-link" href="#">
+                <span class="masthead-sheet__channel-icons">
+                  <span class="icon icon--ch-news masthead-sheet__channel-icon" aria-hidden="true"></span>
+                  <img class="masthead-sheet__channel-icon masthead-sheet__channel-icon--color" src="../../assets/icons/ico-ch-news-color.svg" alt="" />
+                </span>
+                <span class="masthead-sheet__channel-label">News</span>
+              </a>
+              <button type="button" class="masthead-sheet__expand" aria-expanded="false" aria-controls="sheet-sub-news" aria-label="Show News sections"><span class="icon icon--chevron-down" aria-hidden="true"></span></button>
+            </div>
+            <div class="masthead-sheet__panel" id="sheet-sub-news">
+              <div class="masthead-sheet__panel-inner">
+                <ul class="masthead-sheet__subchannels">
+                  <li class="masthead-sheet__subchannel-home"><a href="#">News Home</a></li>
+                  <li><a href="#">Latest Headlines</a></li>
+                  <li><a href="#">Science</a></li>
+                  <li><a href="#">Australia</a></li>
+                  <li><a href="#">Scotland</a></li>
+                  <li><a href="#">Voting Intention</a></li>
+                  <li><a href="#">World News</a></li>
+                  <li><a href="#">Debate</a></li>
+                  <li><a href="#">Weather</a></li>
+                  <li><a href="#">The Harry Trial</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="masthead-sheet__channel masthead-sheet__channel--royals">
+            <div class="masthead-sheet__channel-row">
+              <a class="masthead-sheet__channel-link" href="#">
+                <span class="masthead-sheet__channel-icons">
+                  <span class="icon icon--ch-royals masthead-sheet__channel-icon" aria-hidden="true"></span>
+                  <img class="masthead-sheet__channel-icon masthead-sheet__channel-icon--color" src="../../assets/icons/ico-ch-royals-color.svg" alt="" />
+                </span>
+                <span class="masthead-sheet__channel-label">Royals</span>
+              </a>
+              <button type="button" class="masthead-sheet__expand" aria-expanded="false" aria-controls="sheet-sub-royals" aria-label="Show Royals sections"><span class="icon icon--chevron-down" aria-hidden="true"></span></button>
+            </div>
+            <div class="masthead-sheet__panel" id="sheet-sub-royals">
+              <div class="masthead-sheet__panel-inner">
+                <ul class="masthead-sheet__subchannels">
+                  <li class="masthead-sheet__subchannel-home"><a href="#">Royals Home</a></li>
+                  <li><a href="#">King Charles III</a></li>
+                  <li><a href="#">Prince William</a></li>
+                  <li><a href="#">Kate Middleton</a></li>
+                  <li><a href="#">Prince Harry</a></li>
+                  <li><a href="#">Meghan Markle</a></li>
+                  <li><a href="#">Newsletter</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="masthead-sheet__channel masthead-sheet__channel--home">
+            <div class="masthead-sheet__channel-row">
+              <a class="masthead-sheet__channel-link" href="#">
+                <span class="masthead-sheet__channel-icons">
+                  <span class="icon icon--ch-us-flag masthead-sheet__channel-icon" aria-hidden="true"></span>
+                  <img class="masthead-sheet__channel-icon masthead-sheet__channel-icon--color" src="../../assets/icons/ico-ch-us-flag-color.svg" alt="" />
+                </span>
+                <span class="masthead-sheet__channel-label">US</span>
+              </a>
+              <button type="button" class="masthead-sheet__expand" aria-expanded="false" aria-controls="sheet-sub-us" aria-label="Show US sections"><span class="icon icon--chevron-down" aria-hidden="true"></span></button>
+            </div>
+            <div class="masthead-sheet__panel" id="sheet-sub-us">
+              <div class="masthead-sheet__panel-inner">
+                <ul class="masthead-sheet__subchannels">
+                  <li class="masthead-sheet__subchannel-home"><a href="#">US Home</a></li>
+                  <li><a href="#">Latest Headlines</a></li>
+                  <li><a href="#">Podcasts</a></li>
+                  <li><a href="#">Video</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="masthead-sheet__channel masthead-sheet__channel--sport">
+            <div class="masthead-sheet__channel-row">
+              <a class="masthead-sheet__channel-link" href="#">
+                <span class="masthead-sheet__channel-icons">
+                  <span class="icon icon--ch-sport masthead-sheet__channel-icon" aria-hidden="true"></span>
+                  <img class="masthead-sheet__channel-icon masthead-sheet__channel-icon--color" src="../../assets/icons/ico-ch-sport-color.svg" alt="" />
+                </span>
+                <span class="masthead-sheet__channel-label">Sport</span>
+              </a>
+              <button type="button" class="masthead-sheet__expand" aria-expanded="false" aria-controls="sheet-sub-sport" aria-label="Show Sport sections"><span class="icon icon--chevron-down" aria-hidden="true"></span></button>
+            </div>
+            <div class="masthead-sheet__panel" id="sheet-sub-sport">
+              <div class="masthead-sheet__panel-inner">
+                <ul class="masthead-sheet__subchannels">
+                  <li class="masthead-sheet__subchannel-home"><a href="#">Sport Home</a></li>
+                  <li><a href="#">Football</a></li>
+                  <li><a href="#">Premier League</a></li>
+                  <li><a href="#">Transfer News</a></li>
+                  <li><a href="#">M+ Sport</a></li>
+                  <li><a href="#">Racing</a></li>
+                  <li><a href="#">Golf</a></li>
+                  <li><a href="#">F1</a></li>
+                  <li><a href="#">Tennis</a></li>
+                  <li><a href="#">Boxing</a></li>
+                  <li><a href="#">Cricket</a></li>
+                  <li><a href="#">Rugby</a></li>
+                  <li><a href="#">US Sports</a></li>
+                  <li><a href="#">More</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="masthead-sheet__channel masthead-sheet__channel--showbiz">
+            <div class="masthead-sheet__channel-row">
+              <a class="masthead-sheet__channel-link" href="#">
+                <span class="masthead-sheet__channel-icons">
+                  <span class="icon icon--ch-uk-showbiz masthead-sheet__channel-icon" aria-hidden="true"></span>
+                  <img class="masthead-sheet__channel-icon masthead-sheet__channel-icon--color" src="../../assets/icons/ico-ch-uk-showbiz-color.svg" alt="" />
+                </span>
+                <span class="masthead-sheet__channel-label">Showbiz</span>
+              </a>
+              <button type="button" class="masthead-sheet__expand" aria-expanded="false" aria-controls="sheet-sub-showbiz" aria-label="Show Showbiz sections"><span class="icon icon--chevron-down" aria-hidden="true"></span></button>
+            </div>
+            <div class="masthead-sheet__panel" id="sheet-sub-showbiz">
+              <div class="masthead-sheet__panel-inner">
+                <ul class="masthead-sheet__subchannels">
+                  <li class="masthead-sheet__subchannel-home"><a href="#">Showbiz Home</a></li>
+                  <li><a href="#">Headlines</a></li>
+                  <li><a href="#">Showbiz</a></li>
+                  <li><a href="#">Newsletter</a></li>
+                  <li><a href="#">TV Guide</a></li>
+                  <li><a href="#">Best Shows</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="masthead-sheet__channel masthead-sheet__channel--lifestyle">
+            <div class="masthead-sheet__channel-row">
+              <a class="masthead-sheet__channel-link" href="#">
+                <span class="masthead-sheet__channel-icons">
+                  <span class="icon icon--ch-lifestyle masthead-sheet__channel-icon" aria-hidden="true"></span>
+                  <img class="masthead-sheet__channel-icon masthead-sheet__channel-icon--color" src="../../assets/icons/ico-ch-lifestyle-color.svg" alt="" />
+                </span>
+                <span class="masthead-sheet__channel-label">Lifestyle</span>
+              </a>
+              <button type="button" class="masthead-sheet__expand" aria-expanded="false" aria-controls="sheet-sub-lifestyle" aria-label="Show Lifestyle sections"><span class="icon icon--chevron-down" aria-hidden="true"></span></button>
+            </div>
+            <div class="masthead-sheet__panel" id="sheet-sub-lifestyle">
+              <div class="masthead-sheet__panel-inner">
+                <ul class="masthead-sheet__subchannels">
+                  <li class="masthead-sheet__subchannel-home"><a href="#">Lifestyle Home</a></li>
+                  <li><a href="#">You Mag</a></li>
+                  <li><a href="#">Femail</a></li>
+                  <li><a href="#">Health</a></li>
+                  <li><a href="#">Food &amp; Drink</a></li>
+                  <li><a href="#">Horoscopes</a></li>
+                  <li><a href="#">Gardening</a></li>
+                  <li><a href="#">Fitness &amp; Wellbeing</a></li>
+                  <li><a href="#">Homes</a></li>
+                  <li><a href="#">Fashion</a></li>
+                  <li><a href="#">Beauty</a></li>
+                  <li><a href="#">Love &amp; Sex</a></li>
+                  <li><a href="#">Books</a></li>
+                  <li><a href="#">Cars</a></li>
+                  <li><a href="#">Mail Shop</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="masthead-sheet__channel masthead-sheet__channel--money">
+            <div class="masthead-sheet__channel-row">
+              <a class="masthead-sheet__channel-link" href="#">
+                <span class="masthead-sheet__channel-icons">
+                  <span class="icon icon--ch-money masthead-sheet__channel-icon" aria-hidden="true"></span>
+                  <img class="masthead-sheet__channel-icon masthead-sheet__channel-icon--color" src="../../assets/icons/ico-ch-money-color.svg" alt="" />
+                </span>
+                <span class="masthead-sheet__channel-label">Money</span>
+              </a>
+              <button type="button" class="masthead-sheet__expand" aria-expanded="false" aria-controls="sheet-sub-money" aria-label="Show Money sections"><span class="icon icon--chevron-down" aria-hidden="true"></span></button>
+            </div>
+            <div class="masthead-sheet__panel" id="sheet-sub-money">
+              <div class="masthead-sheet__panel-inner">
+                <ul class="masthead-sheet__subchannels">
+                  <li class="masthead-sheet__subchannel-home"><a href="#">Money Home</a></li>
+                  <li><a href="#">Money</a></li>
+                  <li><a href="#">Business</a></li>
+                  <li><a href="#">Saving &amp; banking</a></li>
+                  <li><a href="#">Investing</a></li>
+                  <li><a href="#">Bills</a></li>
+                  <li><a href="#">Cars</a></li>
+                  <li><a href="#">Cards &amp; loans</a></li>
+                  <li><a href="#">Pensions</a></li>
+                  <li><a href="#">Mortgages</a></li>
+                  <li><a href="#">Buy-to-let</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="masthead-sheet__channel masthead-sheet__channel--crime">
+            <div class="masthead-sheet__channel-row">
+              <a class="masthead-sheet__channel-link" href="#">
+                <span class="masthead-sheet__channel-icons"><span class="icon icon--ch-crime masthead-sheet__channel-icon" aria-hidden="true"></span></span>
+                <span class="masthead-sheet__channel-label">Crime Desk</span>
+              </a>
+            </div>
+          </li>
+          <li class="masthead-sheet__channel masthead-sheet__channel--games">
+            <div class="masthead-sheet__channel-row">
+              <a class="masthead-sheet__channel-link" href="#">
+                <span class="masthead-sheet__channel-icons">
+                  <span class="icon icon--ch-game masthead-sheet__channel-icon" aria-hidden="true"></span>
+                  <img class="masthead-sheet__channel-icon masthead-sheet__channel-icon--color" src="../../assets/icons/ico-ch-game-color.svg" alt="" />
+                </span>
+                <span class="masthead-sheet__channel-label">Games</span>
+              </a>
+              <button type="button" class="masthead-sheet__expand" aria-expanded="false" aria-controls="sheet-sub-games" aria-label="Show Games sections"><span class="icon icon--chevron-down" aria-hidden="true"></span></button>
+            </div>
+            <div class="masthead-sheet__panel" id="sheet-sub-games">
+              <div class="masthead-sheet__panel-inner">
+                <ul class="masthead-sheet__subchannels">
+                  <li class="masthead-sheet__subchannel-home"><a href="#">Games Home</a></li>
+                  <li><a href="#">Arcade Games</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="masthead-sheet__channel masthead-sheet__channel--travel">
+            <div class="masthead-sheet__channel-row">
+              <a class="masthead-sheet__channel-link" href="#">
+                <span class="masthead-sheet__channel-icons">
+                  <span class="icon icon--ch-travel masthead-sheet__channel-icon" aria-hidden="true"></span>
+                  <img class="masthead-sheet__channel-icon masthead-sheet__channel-icon--color" src="../../assets/icons/ico-ch-travel-color.svg" alt="" />
+                </span>
+                <span class="masthead-sheet__channel-label">Travel</span>
+              </a>
+              <button type="button" class="masthead-sheet__expand" aria-expanded="false" aria-controls="sheet-sub-travel" aria-label="Show Travel sections"><span class="icon icon--chevron-down" aria-hidden="true"></span></button>
+            </div>
+            <div class="masthead-sheet__panel" id="sheet-sub-travel">
+              <div class="masthead-sheet__panel-inner">
+                <ul class="masthead-sheet__subchannels">
+                  <li class="masthead-sheet__subchannel-home"><a href="#">Travel Home</a></li>
+                  <li><a href="#">Latest Headlines</a></li>
+                  <li><a href="#">Escape</a></li>
+                  <li><a href="#">Destinations</a></li>
+                  <li><a href="#">Holiday Types</a></li>
+                  <li><a href="#">Holidays</a></li>
+                  <li><a href="#">Expert Reviews</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="masthead-sheet__channel masthead-sheet__channel--shopping">
+            <div class="masthead-sheet__channel-row">
+              <a class="masthead-sheet__channel-link" href="#">
+                <span class="masthead-sheet__channel-icons">
+                  <span class="icon icon--ch-shopping masthead-sheet__channel-icon" aria-hidden="true"></span>
+                  <img class="masthead-sheet__channel-icon masthead-sheet__channel-icon--color" src="../../assets/icons/ico-ch-shopping-color.svg" alt="" />
+                </span>
+                <span class="masthead-sheet__channel-label">Buyline</span>
+              </a>
+              <button type="button" class="masthead-sheet__expand" aria-expanded="false" aria-controls="sheet-sub-buyline" aria-label="Show Buyline sections"><span class="icon icon--chevron-down" aria-hidden="true"></span></button>
+            </div>
+            <div class="masthead-sheet__panel" id="sheet-sub-buyline">
+              <div class="masthead-sheet__panel-inner">
+                <ul class="masthead-sheet__subchannels">
+                  <li class="masthead-sheet__subchannel-home"><a href="#">Buyline Home</a></li>
+                  <li><a href="#">Beauty</a></li>
+                  <li><a href="#">Fashion</a></li>
+                  <li><a href="#">Home and Garden</a></li>
+                  <li><a href="#">Amazon Prime Day</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="masthead-sheet__channel masthead-sheet__channel--home">
+            <div class="masthead-sheet__channel-row">
+              <a class="masthead-sheet__channel-link" href="#">
+                <span class="masthead-sheet__channel-icons"><span class="icon icon--ch-columnist masthead-sheet__channel-icon" aria-hidden="true"></span></span>
+                <span class="masthead-sheet__channel-label">Comment</span>
+              </a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ── Billboard (MD+) — 728×90 at MD, 970×250 from LG ─────────────────── -->
+    <div class="ad-billboard">
+      <aside class="ad-slot" aria-label="Advertisement">
+        <picture>
+          <source media="(min-width: 1024px)" srcset="../../assets/images/ad-placeholder-970x250.jpg" />
+          <img src="../../assets/images/ad-placeholder-728x90.jpg" alt="" />
+        </picture>
+      </aside>
+    </div>
+
+    <header class="masthead masthead--lifestyle">
+      <div class="masthead__inner">
+        <div class="masthead-topbar">
+          <p class="masthead-topbar__id">
+            <span class="masthead-topbar__channel">Lifestyle</span>
+            <span class="masthead-topbar__updated">
+              Last updated:
+              <time datetime="2027-01-01T23:59">23:59 GMT, 1 January 2027</time>
+            </span>
+          </p>
+          <div class="masthead-topbar__actions">
+            <div class="masthead-topbar__action masthead-topbar__subscribe">
+              <a class="masthead-topbar-subscribe" href="#subscribe"><svg aria-label="Daily Mail+"><use href="#logo-mplus-wordmark" /></svg>Subscribe</a>
+            </div>
+            <div class="masthead-topbar__action">
+              <button type="button" class="masthead-action masthead-edition" aria-expanded="false" aria-controls="masthead-edition-menu">
+                <img src="../../assets/icons/ico-flag-united-kingdom.svg" alt="" />UK Edition<span class="icon icon--chevron-down masthead-edition__chevron" aria-hidden="true"></span>
+              </button>
+              <div class="dropdown-menu masthead-edition-menu" id="masthead-edition-menu" hidden>
+                <ul class="dropdown-menu__list">
+                  <li class="dropdown-menu__group">Select Edition</li>
+                  <li><a class="dropdown-menu__item" href="#uk" aria-current="true"><img src="../../assets/icons/ico-flag-united-kingdom.svg" alt="" />UK<span class="icon icon--tick dropdown-menu__tick" aria-hidden="true"></span></a></li>
+                  <li><a class="dropdown-menu__item" href="#us"><img src="../../assets/icons/ico-flag-united-states.svg" alt="" />US<span class="icon icon--tick dropdown-menu__tick" aria-hidden="true"></span></a></li>
+                  <li><a class="dropdown-menu__item" href="#au"><img src="../../assets/icons/ico-flag-australia.svg" alt="" />AU<span class="icon icon--tick dropdown-menu__tick" aria-hidden="true"></span></a></li>
+                  <li><a class="dropdown-menu__item" href="#ie"><img src="../../assets/icons/ico-flag-ireland.svg" alt="" />IE<span class="icon icon--tick dropdown-menu__tick" aria-hidden="true"></span></a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="masthead-topbar__action">
+              <a class="masthead-action" href="#login">
+                <span class="icon icon--person-outline" aria-hidden="true"></span>
+                Login
+              </a>
+            </div>
+            <div class="masthead-topbar__action">
+              <button type="button" class="masthead-action">
+                <span class="icon icon--magnifier" aria-hidden="true"></span>
+                Search
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="masthead-branding">
+          <a class="masthead-branding__logo" href="#home" aria-label="Daily Mail home">
+            <img class="masthead-branding__logo-dark" src="../../assets/images/logo-dailymail.svg" alt="Daily Mail" />
+            <img class="masthead-branding__logo-light" src="../../assets/images/logo-dailymail-white.svg" alt="Daily Mail" />
+            <svg class="masthead-branding__logo-mplus" aria-label="Daily Mail+"><use href="#logo-mplus-wordmark" /></svg>
+          </a>
+          <div class="masthead-branding__mobile">
+            <a class="masthead-subscribe-pill" href="#subscribe">
+              <span class="icon icon--ch-mailplus" aria-hidden="true"></span>
+              Subscribe
+            </a>
+            <a class="masthead-login-round" href="#login" aria-label="Login"><span class="icon icon--person-outline" aria-hidden="true"></span></a>
+          </div>
+        </div>
+
+        <nav class="masthead-nav" aria-label="Channels">
+          <button type="button" class="masthead-nav__trigger" aria-label="Menu and search" aria-controls="masthead-sheet" aria-expanded="false">
+            <span class="icon icon--three-lines-magnifier" aria-hidden="true"></span>
+          </button>
+          <div class="masthead-nav__scroller">
+            <ul class="masthead-nav__list">
+              <li class="masthead-nav__item masthead-nav__item--home masthead-nav__item--has-panel" data-channel="home" data-label="Home">
+                <a class="masthead-nav__link" href="#">Home</a>
+                <div class="masthead-nav__panel">
+                  <a class="masthead-nav__panel-channel" href="#">
+                    Home
+                    <span class="icon icon--arrow-right-light" aria-hidden="true"></span>
+                  </a>
+                  <ul class="masthead-nav__panel-topics">
+                    <li><a class="masthead-nav__panel-topic" href="#">Latest Headlines</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Deep Dive</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Video</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Podcasts</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Columnists</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">University Guide</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Kim Kardashian</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="masthead-nav__item masthead-nav__item--news masthead-nav__item--has-panel" data-channel="news" data-label="News">
+                <a class="masthead-nav__link" href="#">News</a>
+                <div class="masthead-nav__panel">
+                  <a class="masthead-nav__panel-channel" href="#">
+                    News
+                    <span class="icon icon--arrow-right-light" aria-hidden="true"></span>
+                  </a>
+                  <ul class="masthead-nav__panel-topics">
+                    <li><a class="masthead-nav__panel-topic" href="#">Latest Headlines</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Science</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Australia</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Scotland</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Voting Intention</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">World News</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Debate</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Weather</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">The Harry Trial</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="masthead-nav__item masthead-nav__item--royals masthead-nav__item--has-panel" data-channel="royals" data-label="Royals">
+                <a class="masthead-nav__link" href="#">Royals</a>
+                <div class="masthead-nav__panel">
+                  <a class="masthead-nav__panel-channel" href="#">
+                    Royals
+                    <span class="icon icon--arrow-right-light" aria-hidden="true"></span>
+                  </a>
+                  <ul class="masthead-nav__panel-topics">
+                    <li><a class="masthead-nav__panel-topic" href="#">King Charles III</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Prince William</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Kate Middleton</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Prince Harry</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Meghan Markle</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Newsletter</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="masthead-nav__item masthead-nav__item--home masthead-nav__item--has-panel" data-channel="home" data-label="US">
+                <a class="masthead-nav__link" href="#">US</a>
+                <div class="masthead-nav__panel">
+                  <a class="masthead-nav__panel-channel" href="#">
+                    US
+                    <span class="icon icon--arrow-right-light" aria-hidden="true"></span>
+                  </a>
+                  <ul class="masthead-nav__panel-topics">
+                    <li><a class="masthead-nav__panel-topic" href="#">Latest Headlines</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Podcasts</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Video</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="masthead-nav__item masthead-nav__item--sport masthead-nav__item--has-panel" data-channel="sport" data-label="Sport">
+                <a class="masthead-nav__link" href="#">Sport</a>
+                <div class="masthead-nav__panel">
+                  <a class="masthead-nav__panel-channel" href="#">
+                    Sport
+                    <span class="icon icon--arrow-right-light" aria-hidden="true"></span>
+                  </a>
+                  <ul class="masthead-nav__panel-topics">
+                    <li><a class="masthead-nav__panel-topic" href="#">Football</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Premier League</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Transfer News</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">M+ Sport</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Racing</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Golf</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">F1</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Tennis</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Boxing</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Cricket</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Rugby</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">US Sports</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">More</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="masthead-nav__item masthead-nav__item--showbiz masthead-nav__item--has-panel" data-channel="showbiz" data-label="Showbiz">
+                <a class="masthead-nav__link" href="#">Showbiz</a>
+                <div class="masthead-nav__panel">
+                  <a class="masthead-nav__panel-channel" href="#">
+                    Showbiz
+                    <span class="icon icon--arrow-right-light" aria-hidden="true"></span>
+                  </a>
+                  <ul class="masthead-nav__panel-topics">
+                    <li><a class="masthead-nav__panel-topic" href="#">Headlines</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Showbiz</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Newsletter</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">TV Guide</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Best Shows</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="masthead-nav__item masthead-nav__item--lifestyle masthead-nav__item--has-panel" data-channel="lifestyle" data-label="Lifestyle">
+                <a class="masthead-nav__link" href="#" aria-current="page">Lifestyle</a>
+                <div class="masthead-nav__panel">
+                  <a class="masthead-nav__panel-channel" href="#">
+                    Lifestyle
+                    <span class="icon icon--arrow-right-light" aria-hidden="true"></span>
+                  </a>
+                  <ul class="masthead-nav__panel-topics">
+                    <li><a class="masthead-nav__panel-topic" href="#">You Mag</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Femail</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Health</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Food &amp; Drink</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Horoscopes</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Gardening</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Fitness &amp; Wellbeing</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Homes</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Fashion</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Beauty</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Love &amp; Sex</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Books</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Cars</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Mail Shop</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="masthead-nav__item masthead-nav__item--money masthead-nav__item--has-panel" data-channel="money" data-label="Money">
+                <a class="masthead-nav__link" href="#">Money</a>
+                <div class="masthead-nav__panel">
+                  <a class="masthead-nav__panel-channel" href="#">
+                    Money
+                    <span class="icon icon--arrow-right-light" aria-hidden="true"></span>
+                  </a>
+                  <ul class="masthead-nav__panel-topics">
+                    <li><a class="masthead-nav__panel-topic" href="#">Money</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Business</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Saving &amp; banking</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Investing</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Bills</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Cars</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Cards &amp; loans</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Pensions</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Mortgages</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Buy-to-let</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="masthead-nav__item masthead-nav__item--crime" data-channel="crime" data-label="Crime Desk">
+                <a class="masthead-nav__link" href="#">Crime Desk</a>
+              </li>
+              <li class="masthead-nav__item masthead-nav__item--games masthead-nav__item--has-panel" data-channel="games" data-label="Games">
+                <a class="masthead-nav__link" href="#">Games</a>
+                <div class="masthead-nav__panel masthead-nav__panel--end">
+                  <a class="masthead-nav__panel-channel" href="#">
+                    Games
+                    <span class="icon icon--arrow-right-light" aria-hidden="true"></span>
+                  </a>
+                  <ul class="masthead-nav__panel-topics">
+                    <li><a class="masthead-nav__panel-topic" href="#">Arcade Games</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="masthead-nav__item masthead-nav__item--travel masthead-nav__item--has-panel" data-channel="travel" data-label="Travel">
+                <a class="masthead-nav__link" href="#">Travel</a>
+                <div class="masthead-nav__panel masthead-nav__panel--end">
+                  <a class="masthead-nav__panel-channel" href="#">
+                    Travel
+                    <span class="icon icon--arrow-right-light" aria-hidden="true"></span>
+                  </a>
+                  <ul class="masthead-nav__panel-topics">
+                    <li><a class="masthead-nav__panel-topic" href="#">Latest Headlines</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Escape</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Destinations</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Holiday Types</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Holidays</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Expert Reviews</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="masthead-nav__item masthead-nav__item--shopping masthead-nav__item--has-panel" data-channel="shopping" data-label="Buyline">
+                <a class="masthead-nav__link" href="#">Buyline</a>
+                <div class="masthead-nav__panel masthead-nav__panel--end">
+                  <a class="masthead-nav__panel-channel" href="#">
+                    Buyline
+                    <span class="icon icon--arrow-right-light" aria-hidden="true"></span>
+                  </a>
+                  <ul class="masthead-nav__panel-topics">
+                    <li><a class="masthead-nav__panel-topic" href="#">Beauty</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Fashion</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Home and Garden</a></li>
+                    <li><a class="masthead-nav__panel-topic" href="#">Amazon Prime Day</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="masthead-nav__item masthead-nav__item--home masthead-nav__mplus masthead-nav__item--has-panel" data-channel="home" data-label="Daily Mail+">
+                <a class="masthead-nav__link" href="#" aria-label="Daily Mail+">
+                  <svg class="masthead-nav__mplus-wordmark" aria-hidden="true"><use href="#logo-mplus-wordmark" /></svg><svg class="masthead-nav__mplus-lozenge" aria-hidden="true"><use href="#logo-mplus-lozenge" /></svg>
+                </a>
+                <div class="masthead-nav__panel masthead-nav__panel--end">
+                  <a class="masthead-nav__panel-channel" href="#">
+                    Daily Mail+
+                    <span class="icon icon--arrow-right-light" aria-hidden="true"></span>
+                  </a>
+                  <ul class="masthead-nav__panel-topics">
+                    <li><a class="masthead-nav__panel-topic" href="#">Puzzles</a></li>
+                  </ul>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="masthead-nav__actions">
+            <button type="button" class="masthead-sticky__round" aria-label="Share" popovertarget="share-sheet"><span class="icon icon--sharing-general" aria-hidden="true"></span></button>
+            <a class="masthead-sticky__btn masthead-sticky__btn--light" href="#comments"><span class="icon icon--speechbubble-ellipsis-line" aria-hidden="true"></span>317 comments</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <div class="masthead-sticky masthead--lifestyle" id="masthead-sticky">
+      <div class="masthead-sticky__left">
+        <a class="masthead-sticky__logo" href="#home" aria-label="Daily Mail home">
+          <img class="masthead-sticky__logo-dm" src="../../assets/images/logo-dailymail-white.svg" alt="" />
+          <svg class="masthead-sticky__logo-mplus" aria-hidden="true"><use href="#logo-mplus-wordmark" /></svg>
+        </a>
+      </div>
+      <nav class="masthead-sticky__center" aria-label="Channels">
+        <button type="button" class="masthead-sticky__edge masthead-sticky__edge--prev" aria-label="Scroll channels left" hidden><span class="icon icon--chevron-left" aria-hidden="true"></span></button>
+        <ul class="masthead-sticky__list">
+          <li><a class="masthead-sticky__link" href="#">Home</a></li>
+          <li><a class="masthead-sticky__link" href="#">News</a></li>
+          <li><a class="masthead-sticky__link" href="#">Royals</a></li>
+          <li><a class="masthead-sticky__link" href="#">US</a></li>
+          <li><a class="masthead-sticky__link" href="#">Sport</a></li>
+          <li><a class="masthead-sticky__link" href="#">Showbiz</a></li>
+          <li><a class="masthead-sticky__link" href="#" aria-current="page">Lifestyle</a></li>
+          <li><a class="masthead-sticky__link" href="#">Money</a></li>
+          <li><a class="masthead-sticky__link" href="#">Crime Desk</a></li>
+          <li><a class="masthead-sticky__link" href="#">Games</a></li>
+          <li><a class="masthead-sticky__link" href="#">Travel</a></li>
+          <li><a class="masthead-sticky__link" href="#">Buyline</a></li>
+          <li>
+            <a class="masthead-sticky__link" href="#" aria-label="Daily Mail+">
+              <svg class="masthead-sticky__mplus" aria-hidden="true"><use href="#logo-mplus-lozenge" /></svg>
+            </a>
+          </li>
+        </ul>
+        <button type="button" class="masthead-sticky__edge masthead-sticky__edge--next" aria-label="Scroll channels right" hidden><span class="icon icon--chevron-right" aria-hidden="true"></span></button>
+      </nav>
+      <div class="masthead-sticky__right">
+        <button type="button" class="masthead-sticky__btn masthead-sticky__btn--outline" popovertarget="share-sheet"><span class="icon icon--sharing-general" aria-hidden="true"></span>Share</button>
+        <a class="masthead-sticky__btn masthead-sticky__btn--light" href="#comments"><span class="icon icon--speechbubble-ellipsis-line" aria-hidden="true"></span>317 comments</a>
+      </div>
+    </div>
+
+    <main>
+      <nav class="navbar-l2 navbar-l2--lifestyle" aria-label="Lifestyle">
+        <div class="navbar-l2__inner">
+          <ul class="navbar-l2__list">
+            <li><a class="navbar-l2__link" href="#">You Mag</a></li>
+            <li><a class="navbar-l2__link" href="#">Femail</a></li>
+            <li><a class="navbar-l2__link" href="#">Health</a></li>
+            <li><a class="navbar-l2__link" href="#">Food &amp; Drink</a></li>
+            <li><a class="navbar-l2__link" href="#">Horoscopes</a></li>
+            <li><a class="navbar-l2__link" href="#">Gardening</a></li>
+            <li><a class="navbar-l2__link" href="#">Fitness &amp; Wellbeing</a></li>
+            <li><a class="navbar-l2__link" href="#">Homes</a></li>
+            <li><a class="navbar-l2__link" href="#">Fashion</a></li>
+            <li><a class="navbar-l2__link" href="#">Beauty</a></li>
+            <li><a class="navbar-l2__link" href="#">Love &amp; Sex</a></li>
+            <li><a class="navbar-l2__link" href="#">Books</a></li>
+            <li><a class="navbar-l2__link" href="#">Cars</a></li>
+            <li><a class="navbar-l2__link" href="#">Mail Shop</a></li>
+          </ul>
+          <button type="button" class="navbar-l2__edge navbar-l2__edge--prev" aria-label="Scroll subchannels left" hidden><span class="icon icon--chevron-left" aria-hidden="true"></span></button>
+          <button type="button" class="navbar-l2__edge navbar-l2__edge--next" aria-label="Scroll subchannels right" hidden><span class="icon icon--chevron-right" aria-hidden="true"></span></button>
+        </div>
+      </nav>
+
+      <div class="container ad-skin">
+        <div class="ad-rail ad-rail--left"><aside class="ad-slot ad-slot--side" aria-label="Advertisement"><img src="../../assets/images/ad-placeholder-160x600.jpg" alt="" /></aside></div>
+        <div class="ad-rail ad-rail--right"><aside class="ad-slot ad-slot--side" aria-label="Advertisement"><img src="../../assets/images/ad-placeholder-160x600.jpg" alt="" /></aside></div>
+
+
+        <section class="layout-full channel--lifestyle">
+          <div class="layout-split layout-split--center">
+            <div class="layout-alpha">
+              <header class="article-page-header">
+                <h1 class="h1 serif article-headline article-page-headline"><span class="badge badge--xl badge--highlight article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /><span class="badge__label">Exclusive</span></span> The £2 supermarket staple that can cut your risk of a heart attack - and it's also a natural alternative to heartburn medicine. I recommend it to ALL my patients</h1>
+                <div class="article-page-header__meta">
+                  <div class="article-page-columnist">
+                    <div class="article-page-columnist__info">
+                      <a class="h2 article-page-columnist__name" href="#author">Dr Philippa Kaye</a>
+                      <p class="label-xsm article-page-columnist__role">GP, Author and Campaigner</p>
+                      <button type="button" class="btn btn-neutral btn--xs article-page-columnist__follow" aria-controls="columnist-menu"><span class="icon icon--add-light" aria-hidden="true"></span>Follow<span class="article-page-columnist__first-name"> Dr Philippa</span></button>
+                      <div class="dropdown-menu article-page-columnist__menu" id="columnist-menu" hidden>
+                        <div class="dropdown-menu__list" role="menu" aria-label="Following Dr Philippa Kaye">
+                          <div class="dropdown-menu__group" role="presentation">New article alerts</div>
+                          <button class="dropdown-menu__item" type="button" role="menuitemcheckbox" aria-checked="false" data-alert="browser">
+                            <span class="icon icon--bell-outline" aria-hidden="true"></span>
+                            <span class="dropdown-menu__label">
+                              Browser notifications
+                              <span class="dropdown-menu__description article-page-columnist__blocked">Blocked by your browser · How to allow</span>
+                            </span>
+                            <span class="toggle toggle--sm" aria-hidden="true"><span class="toggle__disk" data-theme="light"></span></span>
+                          </button>
+                          <button class="dropdown-menu__item" type="button" role="menuitemcheckbox" aria-checked="false" data-alert="email">
+                            <span class="icon icon--email" aria-hidden="true"></span>
+                            Email alerts
+                            <span class="toggle toggle--sm" aria-hidden="true"><span class="toggle__disk" data-theme="light"></span></span>
+                          </button>
+                          <div class="dropdown-menu__separator" role="separator"></div>
+                          <button class="dropdown-menu__item dropdown-menu__item--negative article-page-columnist__unfollow" type="button" role="menuitem">
+                            <span class="icon icon--minus-round-circle" aria-hidden="true"></span>
+                            Unfollow
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                    <a class="columnist-photo columnist-photo--xl" href="#author" aria-hidden="true" tabindex="-1"><img class="columnist-photo__img" src="images/author-philippa-kaye.png" alt="" /></a>
+                  </div>
+                  <p class="label-xsm article-page-header__date"><span><b>Published:</b> 23:59, 31 December 2026</span> <span><b>Updated:</b> 23:59, 1 January 2027</span></p>
+                </div>
+                <div class="article-page-cta">
+                  <button type="button" class="btn btn-secondary-neutral btn--sm article-page-cta__listen" aria-label="Listen to article" aria-expanded="false" aria-controls="article-listener"><span class="icon icon--headphone-audiowave" aria-hidden="true"></span><span class="article-page-cta__label">Listen<span class="article-page-cta__duration"> · 4 min</span></span></button>
+                  <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share" popovertarget="share-sheet"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="article-page-cta__label">Share</span></button>
+                  <a class="btn btn-secondary-neutral btn--sm" href="#source"><img src="../../assets/images/google-g.svg" width="16" height="16" alt="" /><span class="article-page-cta__short">Add us</span><span class="article-page-cta__long">Preferred source</span></a>
+                  <a class="btn btn-brand btn--sm article-page-cta__comments" href="#comments"><span class="icon icon--speechbubble-ellipsis-outline" aria-hidden="true"></span>317 comments</a>
+                </div>
+                <div class="article-page-listener" id="article-listener" hidden>
+                  <button type="button" class="article-page-listener__play" aria-label="Play"><span class="icon icon--16 icon--media-play" aria-hidden="true"></span></button>
+                  <input type="range" class="video-player__range article-page-listener__progress" min="0" max="100" step="any" value="0" aria-label="Seek" />
+                  <span class="text-xxsm article-page-listener__time">00:00</span>
+                </div>
+              </header>
+              <div class="article-page-body">
+                <p>It feels as if there is a new superfood every week. Spirulina, sea moss, some pricey berry flown halfway round the world.</p>
+                <p>But the food I think has the best evidence behind it has sat quietly, and cheaply, in our supermarket fridges for decades. It’s plain yogurt – and Greek yogurt in particular.</p>
+                <p>I try to eat Greek yogurt every day. Why?</p>
+                <aside class="ad-slot ad-slot--mpu article-page-body__ad" aria-label="Advertisement">
+                  <picture>
+                    <source media="(min-width: 768px)" srcset="../../assets/images/ad-placeholder-728x90.jpg" />
+                    <img src="../../assets/images/ad-placeholder-300x250.jpg" alt="" />
+                  </picture>
+                </aside>
+                <aside class="article-page-newsletter article-page-body__float channel--health">
+                  <img src="images/newsletter-health.jpg" alt="Your Health" />
+                  <div class="article-page-newsletter__body">
+                    <h2 class="h4">Sign up for Health newsletter</h2>
+                    <p>Transform your health every Tuesday with expert guides, real-life stories and advice from top doctors</p>
+                    <form class="input input-group input--sm" onsubmit="return false">
+                      <input class="input__control" type="email" placeholder="Email address" aria-label="Email address" />
+                      <button type="submit" class="btn btn-brand btn--sm">Sign up</button>
+                    </form>
+                    <p class="article-page-newsletter__legal">By signing up, you will receive our newsletter as well as marketing emails with news, offers and updates from the Daily Mail. You can unsubscribe at any time. For more information, see our <a href="#privacy">Privacy Policy</a>.</p>
+                  </div>
+                </aside>
+                <p>Well, firstly it has clear benefits for the heart.</p>
+                <p>Heart attacks and strokes affect around 200,000 people every year, and around 170,000 people die every year as a result of heart disease.</p>
+                <p>One of the leading causes of heart problems is high blood pressure – where the force of blood pushing against the walls of the arteries can lead to lasting damage.</p>
+                <p>High blood pressure is almost always caused by lifestyle factors like poor diet, obesity and a lack of exercise.</p>
+                <p>And growing evidence suggests that yogurt – which is made by fermenting milk with live bacteria – could be key in the battle against blood pressure.</p>
+                <figure class="article-page-body__image">
+                  <div class="article-page-body__photos">
+                    <button type="button" data-gallery="article-gallery" data-gallery-index="0" aria-label="Open gallery at image 1 of 4"><img loading="lazy" src="images/columnist-yogurt.jpg" alt="" width="634" height="423" /></button>
+                    <span class="btn btn-tertiary-light btn--rect" aria-hidden="true"><span class="icon icon--photos-three"></span>4</span>
+                  </div>
+                  <figcaption class="label-sm">Growing evidence suggests that yogurt – which is made by fermenting milk with live bacteria – could be key in the battle against blood pressure</figcaption>
+                </figure>
+                <figure class="article-page-body__image">
+                  <div class="article-page-body__photos">
+                    <button type="button" data-gallery="article-gallery" data-gallery-index="1" aria-label="Open gallery at image 2 of 4"><img loading="lazy" src="images/columnist-heart.jpg" alt="" width="1200" height="675" /></button>
+                    <span class="btn btn-tertiary-light btn--rect" aria-hidden="true"><span class="icon icon--photos-three"></span>4</span>
+                  </div>
+                  <figcaption class="label-sm">Growing evidence suggests that yogurt – which is made by fermenting milk with live bacteria – could be key in the battle against blood pressure</figcaption>
+                </figure>
+                <section class="article-group" aria-label="Trending now">
+                  <div class="article-group__inner">
+                    <header class="section-header section-header--sm">
+                      <h2 class="section-header__title"><img class="section-header__icon" src="../../assets/icons/ico-ch-health-color.svg" alt="" />Trending now</h2>
+                    </header>
+                    <article class="article-card article-card--sm-left">
+                      <div class="article-card__media"><img loading="lazy" src="images/columnist-trending-1.jpg" alt="" /></div>
+                      <div class="article-card__body">
+                        <h3 class="h5 article-headline"><a class="article-card__link" href="#article"><span class="badge badge--sm badge--highlight article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /><span class="badge__label">Special report</span></span> The striking link between Mounjaro and dementia revealed</a></h3>
+                        <div class="article-card__metadata article-card-metadata"><a class="article-card-metadata__comments" href="#article-comments" aria-label="171 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>171<span class="article-card-metadata__comments-word"> comments</span></a></div>
+                      </div>
+                    </article>
+                    <article class="article-card article-card--sm-left">
+                      <div class="article-card__media"><img loading="lazy" src="images/columnist-trending-2.jpg" alt="" /></div>
+                      <div class="article-card__body">
+                        <h3 class="h5 article-headline"><a class="article-card__link" href="#article"><span class="badge badge--sm article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /></span> New 'natural Ozempic' helps shed a tenth of body weight in weeks</a></h3>
+                        <div class="article-card__metadata article-card-metadata"><a class="article-card-metadata__comments" href="#article-comments" aria-label="42 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>42<span class="article-card-metadata__comments-word"> comments</span></a></div>
+                      </div>
+                    </article>
+                    <article class="article-card article-card--sm-left">
+                      <div class="article-card__media"><img loading="lazy" src="images/columnist-trending-3.jpg" alt="" /></div>
+                      <div class="article-card__body">
+                        <h3 class="h5 article-headline"><a class="article-card__link" href="#article">DR SCURR: What actually causes the lump in your throat</a></h3>
+                        <div class="article-card__metadata article-card-metadata"><a class="article-card-metadata__comments" href="#article-comments" aria-label="25 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>25<span class="article-card-metadata__comments-word"> comments</span></a></div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+                <p>A major US study followed more than 73,000 people with high blood pressure for up to 30 years. Women who ate two or more servings of yogurt a week were 30 per cent less likely to have a heart attack than those who rarely ate it. For men, the figure was 19 per cent.</p>
+                <p>Other research suggests regular yogurt eaters are less likely to develop high blood pressure in the first place.</p>
+                <p>Yogurt may also protect against type 2 diabetes – a blood sugar condition which is on the rise and affects nearly five million Britons. It can lead to a number of life-changing complications including blindness, limb amputation and organ failure.</p>
+                <p>A Harvard analysis of more than 190,000 people found that a daily serving of yogurt was linked to an 18 per cent lower risk of the condition.</p>
+                <p>Why does yogurt appear to be so effective at protecting against these deadly conditions?</p>
+                <p>The leading theory is that it is high in protein, a nutrient that makes you feel full for longer, slows digestion and appears to control blood sugar. This means patients feel less hungry and – as a result – also eat less, reducing their weight.</p>
+                <p>This is why Greek yogurt is particularly attractive.</p>
+                <p>Greek yogurt is made by straining away excess liquid during the production process, meaning it is a more concentrated form of protein.</p>
+                <h2 class="h3">Subtle warning signs of a heart problem</h2>
+                <figure class="article-page-body__image article-page__wide">
+                  <div class="article-page-body__photos">
+                    <button type="button" data-gallery="article-gallery" data-gallery-index="2" aria-label="Open gallery at image 3 of 4"><img loading="lazy" src="images/columnist-infographic.jpg" alt="" width="997" height="2048" /></button>
+                    <span class="btn btn-tertiary-light btn--rect" aria-hidden="true"><span class="icon icon--photos-three"></span>4</span>
+                  </div>
+                </figure>
+                <p>As a result, it has roughly twice as much of the nutrient as regular yogurt.</p>
+                <p>However, the benefits of yogurt don’t appear to simply be about its protein content. Studies suggest that milk and cheese don’t seem to have the same benefits – despite having roughly similar levels of protein.</p>
+                <p>This might suggest that the heart and blood sugar benefits come, in part, from the bacteria used to make yogurt.</p>
+                <p>Growing evidence suggests that consuming fermented foods – made with so-called friendly bacteria – can boost gut health. This is crucial because a good gut is thought to lower inflammation in the body, reducing the risk of heart disease and even cancer.</p>
+                <p>But the benefits of yogurt don’t stop there.</p>
+                <p>Your bones benefit too. Osteoporosis affects more than three million people in the UK, four out of five of them women. One of the most important things women can do to prevent osteoporosis is to get enough calcium – a nutrient that boosts bone health.</p>
+                <p>And, crucially, a 200g (7oz) serving of yogurt provides roughly a third of an adult’s daily calcium. Fermented dairy has also been linked with fewer hip fractures in older women.</p>
+                <p>And then there’s heartburn. Millions of Britons suffer from the uncomfortable symptoms – a burning pain or discomfort in the chest, a sour or bitter taste in the mouth and nausea.</p>
+                <p>Many of them take tablets called proton pump inhibitors (PPIs), such as omeprazole and lansoprazole, which work by switching off acid production in the stomach.</p>
+                <p>They work well in the short term, but are meant for weeks, not years – and many patients stay on them indefinitely. The problem is that PPIs have been linked to long-term health issues including gut infections, vitamin deficiencies and bone fractures.</p>
+                <section class="article-page-related">
+                  <h2 class="h4">Read more</h2>
+                  <ul>
+                    <li><span class="icon icon--arrow-right-light" aria-hidden="true"></span><a class="h5" href="#article"><span class="badge badge--sm article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /></span> Flu cases soar by 36 per cent in a WEEK as hospital admissions surge past last winter's peak - and NHS chief warns of a 'horrible spike' still to come</a></li>
+                  </ul>
+                </section>
+                <figure class="article-page-body__image article-page-body__float">
+                  <div class="article-page-body__photos">
+                    <button type="button" data-gallery="article-gallery" data-gallery-index="3" aria-label="Open gallery at image 4 of 4"><img loading="lazy" src="images/columnist-portrait.jpg" alt="" width="306" height="316" /></button>
+                    <span class="btn btn-tertiary-light btn--rect" aria-hidden="true"><span class="icon icon--photos-three"></span>4</span>
+                  </div>
+                  <figcaption class="label-sm">GP, author and broadcaster Dr Philippa Kaye</figcaption>
+                </figure>
+                <p>That is why GPs no longer recommend them long term unless there is a clear reason, such as a history of stomach ulcers.</p>
+                <p>Instead, we recommend lifestyle changes. This includes avoiding alcohol, smoking, fatty and spicy foods as well as eating just before bed.</p>
+                <p>However, there is emerging research that suggests that, alongside these changes, fermented foods like yogurt can ease heartburn symptoms.</p>
+                <p>In Japanese trials, people who ate yogurt containing the probiotic strain Lactobacillus gasseri reported fewer reflux symptoms. A 2020 review found that in 11 out of 14 comparisons, probiotics – supplements that contain healthy bacteria – improved symptoms such as heartburn and regurgitation.</p>
+                <p>The studies are small, and the researchers called for larger trials.</p>
+                <p>Yogurt won’t replace medication for everyone. But for those looking to cut back on PPIs, it is a sensible, cheap addition. If full-fat dairy tends to set off your heartburn, then low fat Greek yogurt may be a better option.</p>
+                <p>However, for most, full-fat is the preferred choice. This is because low-fat yogurt tends to contain more sugar – often as much as a chocolate bar.</p>
+                <p>In turn, full-fat yogurt tends to be more filling and, crucially, has not been linked to heart disease.</p>
+                <p>It’s also worth knowing the difference between Greek and ‘Greek-style’. True Greek yogurt is strained to remove the liquid whey. Greek-style is often simply thickened, meaning it doesn’t have the added protein.</p>
+                <p>And it needn’t cost much. A 500g tub of supermarket own-brand Greek-style yogurt costs as little as 95p at Aldi, or £1.15 at Tesco and Sainsbury’s. Strained Greek yogurt from Tesco Finest costs around £2.35, while branded options such as Fage are typically £3 to £4.</p>
+                <p>Aim for around 150g to 200g a day – about a small pot – topped with berries, nuts or seeds rather than sugar or honey. That works out at as little as 30p a day.</p>
+                <p>Yogurt is one of the few foods with genuine evidence of benefit for the heart, blood sugar and bones. And it’s a lot cheaper than spirulina. So grab a spoon.</p>
+                <aside class="article-page-newsletter article-page-newsletter--landscape channel--health">
+                  <img src="images/newsletter-health.jpg" alt="Your Health" />
+                  <div class="article-page-newsletter__body">
+                    <h2 class="h4">Sign up for Health newsletter</h2>
+                    <p>Transform your health every Tuesday with expert guides, real-life stories and advice from top doctors</p>
+                    <form class="input input-group input--sm" onsubmit="return false">
+                      <input class="input__control" type="email" placeholder="Email address" aria-label="Email address" />
+                      <button type="submit" class="btn btn-brand btn--sm">Sign up</button>
+                    </form>
+                    <p class="article-page-newsletter__legal">By signing up, you will receive our newsletter as well as marketing emails with news, offers and updates from the Daily Mail. You can unsubscribe at any time. For more information, see our <a href="#privacy">Privacy Policy</a>.</p>
+                  </div>
+                </aside>
+              </div>
+              <footer class="article-page-footer">
+                <section class="article-page-footer__topics" aria-labelledby="topics-page">
+                  <h2 class="h5" id="topics-page">More about:</h2>
+                  <ul>
+                    <li><a class="btn btn-tertiary-brand btn--sm" href="#topic">Meghan Markle</a></li>
+                    <li><a class="btn btn-tertiary-brand btn--sm" href="#topic">Met Police</a></li>
+                    <li><a class="btn btn-tertiary-brand btn--sm" href="#topic">FBI</a></li>
+                    <li><a class="btn btn-tertiary-brand btn--sm" href="#topic">Prince Harry</a></li>
+                  </ul>
+                </section>
+                <div class="article-page-cta">
+                  <button type="button" class="btn btn-secondary-neutral btn--sm" popovertarget="share-sheet"><span class="icon icon--sharing-general" aria-hidden="true"></span>Share</button>
+                  <a class="btn btn-secondary-neutral btn--sm" href="#source"><img src="../../assets/images/google-g.svg" width="16" height="16" alt="" /><span class="article-page-cta__short">Add us</span><span class="article-page-cta__long">Add us as a preferred source</span></a>
+                  <a class="btn btn-brand btn--sm article-page-cta__comments" href="#comments"><span class="icon icon--speechbubble-ellipsis-outline" aria-hidden="true"></span>317 comments</a>
+                </div>
+                <div class="article-page-footer__comments">
+                  <a class="article-page-footer__comment" href="#comments">
+                    <p class="label-sm article-page-footer__badge"><span class="icon icon--arrow-up" aria-hidden="true"></span>Best rated <span>5.8k liked</span></p>
+                    <span class="article-page-footer__avatar" aria-hidden="true">U</span>
+                    <p class="label-xsm"><b>User_name</b>, Location</p>
+                    <p class="text-sm">Lorem ipsum dolor sit amet. Consectetur adipiscing elit. Quisque ut rutrum velit, quis fermentum elit. Vivamus mi purus, posuere in nunc vel, porta dignissim enim.</p>
+                  </a>
+                  <a class="article-page-footer__comment article-page-footer__comment--replied" href="#comments" inert>
+                    <p class="label-sm article-page-footer__badge"><span class="icon icon--arrow-turn-up-left" aria-hidden="true"></span>Most replied <span>78 replied</span></p>
+                    <span class="article-page-footer__avatar" aria-hidden="true">UN</span>
+                    <p class="label-xsm"><b>User Name</b>, Location</p>
+                    <p class="text-sm">Vivamus mi purus, posuere in nunc vel, porta dignissim enim.</p>
+                  </a>
+                </div>
+              </footer>
+            </div>
+          </div>
+        </section>
+
+        <!-- InBrain: its own Fullwidth section after Alpha + Beta (modules/inbrain/) -->
+        <section class="layout-full inbrain" aria-labelledby="inbrain-title">
+          <header class="section-header">
+            <h2 class="section-header__title" id="inbrain-title">More stories</h2>
+          </header>
+          <div class="inbrain__set">
+            <article class="article-card article-card--md">
+              <div class="article-card__media">
+                <img src="../../assets/images/inbrain-01.jpg" alt="" />
+                <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
+              </div>
+              <div class="article-card__body">
+                <h3 class="h5 article-headline"><a class="article-card__link" href="#article-1">ANDREW NEIL: Healey was too busy boasting to explain how he'll pay up</a></h3>
+                <div class="article-card__metadata article-card-metadata">
+                  <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                  <a class="article-card-metadata__comments" href="#comments-1" aria-label="819 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>819<span class="article-card-metadata__comments-word">comments</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="article-card article-card--md">
+              <div class="article-card__media"><img src="../../assets/images/inbrain-02.jpg" alt="" /></div>
+              <div class="article-card__body">
+                <h3 class="h5 article-headline"><a class="article-card__link" href="#article-2">'I can't lose you now': Katie Price begs her terminally ill mother to 'find the strength to stay'</a></h3>
+                <div class="article-card__metadata article-card-metadata">
+                  <span class="article-card-metadata__label">Ad Feature</span>
+                </div>
+              </div>
+            </article>
+            <article class="article-card article-card--sm-left">
+              <div class="article-card__media"><img src="../../assets/images/inbrain-03.jpg" alt="" /></div>
+              <div class="article-card__body">
+                <h3 class="h5 article-headline"><a class="article-card__link" href="#article-3"><span class="badge badge--sm badge--highlight article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /><span class="badge__label">Exclusive</span></span> Fury as Ingham family share video in Auschwitz and break filming rules</a></h3>
+                <div class="article-card__metadata article-card-metadata">
+                  <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                  <a class="article-card-metadata__comments" href="#comments-3" aria-label="616 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>616<span class="article-card-metadata__comments-word">comments</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="article-card article-card--sm-left">
+              <div class="article-card__media">
+                <img src="../../assets/images/inbrain-04.jpg" alt="" />
+                <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
+              </div>
+              <div class="article-card__body">
+                <h3 class="h5 article-headline"><a class="article-card__link" href="#article-4">BBC chief: Put our news bulletins on Netflix to justify household fee</a></h3>
+                <div class="article-card__metadata article-card-metadata">
+                  <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                  <a class="article-card-metadata__comments" href="#comments-4" aria-label="246 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>246<span class="article-card-metadata__comments-word">comments</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="article-card article-card--sm-left">
+              <div class="article-card__media"><img src="../../assets/images/inbrain-05.jpg" alt="" /></div>
+              <div class="article-card__body">
+                <h3 class="h5 article-headline"><a class="article-card__link" href="#article-5">Here's what we're shopping from the new Heal's autumn homeware edit</a></h3>
+                <div class="article-card__metadata article-card-metadata">
+                  <a class="article-card-metadata__affiliate" href="#affiliate" rel="sponsored noopener" target="_blank"><span class="article-card-metadata__affiliate-text">Affiliate Content</span><span class="icon icon--square-arrow-up-right article-card-metadata__affiliate-icon" aria-hidden="true"></span></a>
+                </div>
+              </div>
+            </article>
+            <article class="article-card article-card--sm-left">
+              <div class="article-card__media"><img src="../../assets/images/inbrain-06.jpg" alt="" /></div>
+              <div class="article-card__body">
+                <h3 class="h5 article-headline"><a class="article-card__link" href="#article-6"><span class="badge badge--sm article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /></span> How Putin's war has led to growth of 'Little Russia' on a Thai isle</a></h3>
+                <div class="article-card__metadata article-card-metadata">
+                  <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                  <a class="article-card-metadata__comments" href="#comments-6" aria-label="191 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>191<span class="article-card-metadata__comments-word">comments</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="article-card article-card--sm-left">
+              <div class="article-card__media"><img src="../../assets/images/inbrain-07.jpg" alt="" /></div>
+              <div class="article-card__body">
+                <h3 class="h5 article-headline"><a class="article-card__link" href="#article-7">What gives the BBC the right to censor Horrible Histories?</a></h3>
+                <div class="article-card__metadata article-card-metadata">
+                  <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                  <a class="article-card-metadata__comments" href="#comments-7" aria-label="26 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>26<span class="article-card-metadata__comments-word">comments</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="article-card article-card--sm-left">
+              <div class="article-card__media"><img src="../../assets/images/inbrain-08.jpg" alt="" /></div>
+              <div class="article-card__body">
+                <h3 class="h5 article-headline"><a class="article-card__link" href="#article-8">Helping families rise: The baking bus bringing families together</a></h3>
+                <div class="article-card__metadata article-card-metadata">
+                  <span class="article-card-metadata__label">Ad Feature</span>
+                  <a class="article-card-metadata__comments" href="#comments-8" aria-label="3 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>3<span class="article-card-metadata__comments-word">comments</span></a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <aside class="ad-slot ad-slot--mpu ad-slot--in-page" aria-label="Advertisement">
+            <picture>
+              <source media="(min-width: 1024px)" srcset="../../assets/images/ad-placeholder-970x250.jpg" />
+              <source media="(min-width: 768px)" srcset="../../assets/images/ad-placeholder-728x90.jpg" />
+              <img src="../../assets/images/ad-placeholder-300x250.jpg" alt="" />
+            </picture>
+          </aside>
+          <div class="inbrain__set">
+            <article class="article-card article-card--md">
+              <div class="article-card__media">
+                <img src="../../assets/images/inbrain-09.jpg" alt="" />
+                <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
+              </div>
+              <div class="article-card__body">
+                <h3 class="h5 article-headline"><a class="article-card__link" href="#article-9"><span class="badge badge--sm article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /></span> NADINE DORRIES: Lessons we must learn from Sir Ranulph's ordeal</a></h3>
+                <div class="article-card__metadata article-card-metadata">
+                  <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                  <a class="article-card-metadata__comments" href="#comments-9" aria-label="60 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>60<span class="article-card-metadata__comments-word">comments</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="article-card article-card--md">
+              <div class="article-card__media"><img src="../../assets/images/inbrain-10.jpg" alt="" /></div>
+              <div class="article-card__body">
+                <h3 class="h5 article-headline"><a class="article-card__link" href="#article-10"><span class="badge badge--sm badge--highlight article-headline__badge" data-theme="light"><span class="badge__label">Exclusive</span></span> Half of a semi-detached is illegally demolished by neighbour next door</a></h3>
+                <div class="article-card__metadata article-card-metadata">
+                  <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                  <a class="article-card-metadata__comments" href="#comments-10" aria-label="1.4k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>1.4k<span class="article-card-metadata__comments-word">comments</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="article-card article-card--sm-left">
+              <div class="article-card__media"><img src="../../assets/images/inbrain-11.jpg" alt="" /></div>
+              <div class="article-card__body">
+                <h3 class="h5 article-headline"><a class="article-card__link" href="#article-11"><span class="badge badge--sm article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /></span> DAVID PATRIKARAKOS: Iran's waging a shadow war against Britain</a></h3>
+                <div class="article-card__metadata article-card-metadata">
+                  <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="article-card article-card--sm-left">
+              <div class="article-card__media"><img src="../../assets/images/inbrain-12.jpg" alt="" /></div>
+              <div class="article-card__body">
+                <h3 class="h5 article-headline"><a class="article-card__link" href="#article-12">Labour figures pile pressure piles on PM to reverse Brexit immediately</a></h3>
+                <div class="article-card__metadata article-card-metadata">
+                  <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                  <a class="article-card-metadata__comments" href="#comments-12" aria-label="2.2k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>2.2k<span class="article-card-metadata__comments-word">comments</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="article-card article-card--sm-left">
+              <div class="article-card__media"><img src="../../assets/images/inbrain-13.jpg" alt="" /></div>
+              <div class="article-card__body">
+                <h3 class="h5 article-headline"><a class="article-card__link" href="#article-13">Disney On Ice returns next spring for an unforgettable live experience</a></h3>
+                <div class="article-card__metadata article-card-metadata">
+                  <span class="article-card-metadata__label">Ad Feature</span>
+                </div>
+              </div>
+            </article>
+            <article class="article-card article-card--sm-left">
+              <div class="article-card__media"><img src="../../assets/images/inbrain-14.jpg" alt="" /></div>
+              <div class="article-card__body">
+                <h3 class="h5 article-headline"><a class="article-card__link" href="#article-14">Top 10 travel ideas to put on your radar now</a></h3>
+                <div class="article-card__metadata article-card-metadata">
+                  <span class="article-card-metadata__label">Ad Feature</span>
+                </div>
+              </div>
+            </article>
+            <article class="article-card article-card--sm-left">
+              <div class="article-card__media"><img src="../../assets/images/inbrain-15.jpg" alt="" /></div>
+              <div class="article-card__body">
+                <h3 class="h5 article-headline"><a class="article-card__link" href="#article-15"><span class="badge badge--sm article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /></span> Paul Costelloe's son on being trained by the best</a></h3>
+                <div class="article-card__metadata article-card-metadata">
+                  <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="article-card article-card--sm-left">
+              <div class="article-card__media"><img src="../../assets/images/inbrain-16.jpg" alt="" /></div>
+              <div class="article-card__body">
+                <h3 class="h5 article-headline"><a class="article-card__link" href="#article-16">Ukraine uses 'zombie cars' to decimate Russian frontline positions</a></h3>
+                <div class="article-card__metadata article-card-metadata">
+                  <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                  <a class="article-card-metadata__comments" href="#comments-16" aria-label="240 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>240<span class="article-card-metadata__comments-word">comments</span></a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <aside class="ad-slot ad-slot--mpu ad-slot--in-page" aria-label="Advertisement">
+            <picture>
+              <source media="(min-width: 1024px)" srcset="../../assets/images/ad-placeholder-970x250.jpg" />
+              <source media="(min-width: 768px)" srcset="../../assets/images/ad-placeholder-728x90.jpg" />
+              <img src="../../assets/images/ad-placeholder-300x250.jpg" alt="" />
+            </picture>
+          </aside>
+          <div class="inbrain__set">
+            <article class="article-card article-card--md">
+              <div class="article-card__media"><img src="../../assets/images/inbrain-17.jpg" alt="" /></div>
+              <div class="article-card__body">
+                <h3 class="h5 article-headline"><a class="article-card__link" href="#article-17">Cindy Crawford praised 'warrior' son Presley Gerber as family rallied around him before death at 27</a></h3>
+                <div class="article-card__metadata article-card-metadata">
+                  <a class="article-card-metadata__channel" href="#showbiz"><span class="article-card-metadata__channel-text">Showbiz</span></a>
+                  <a class="article-card-metadata__comments" href="#comments-17" aria-label="215 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>215<span class="article-card-metadata__comments-word">comments</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="article-card article-card--md">
+              <div class="article-card__media"><img src="../../assets/images/inbrain-18.jpg" alt="" /></div>
+              <div class="article-card__body">
+                <h3 class="h5 article-headline"><a class="article-card__link" href="#article-18">Harry's 'respect' for William following late Queen's death shows not all hope is lost, says expert</a></h3>
+                <div class="article-card__metadata article-card-metadata">
+                  <a class="article-card-metadata__channel" href="#royals"><span class="article-card-metadata__channel-text">Royals</span></a>
+                  <a class="article-card-metadata__comments" href="#comments-18" aria-label="690 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>690<span class="article-card-metadata__comments-word">comments</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="article-card article-card--sm-left">
+              <div class="article-card__media"><img src="../../assets/images/inbrain-19.jpg" alt="" /></div>
+              <div class="article-card__body">
+                <h3 class="h5 article-headline"><a class="article-card__link" href="#article-19"><span class="badge badge--sm article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /></span> US Open viewers praise ESPN director for 'absolute cinema' moment with Pierce Brosnan</a></h3>
+                <div class="article-card__metadata article-card-metadata">
+                  <a class="article-card-metadata__channel" href="#sport"><span class="article-card-metadata__channel-text">Sport</span></a>
+                  <a class="article-card-metadata__comments" href="#comments-19" aria-label="102 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>102<span class="article-card-metadata__comments-word">comments</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="article-card article-card--sm-left">
+              <div class="article-card__media">
+                <img src="../../assets/images/inbrain-20.jpg" alt="" />
+                <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
+              </div>
+              <div class="article-card__body">
+                <h3 class="h5 article-headline"><a class="article-card__link" href="#article-20">Trump slams Zelensky for war tactic claiming Ukrainian leader is 'hurting the world'</a></h3>
+                <div class="article-card__metadata article-card-metadata">
+                  <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                  <a class="article-card-metadata__comments" href="#comments-20" aria-label="1.5k comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>1.5k<span class="article-card-metadata__comments-word">comments</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="article-card article-card--sm-left">
+              <div class="article-card__media"><img src="../../assets/images/inbrain-21.jpg" alt="" /></div>
+              <div class="article-card__body">
+                <h3 class="h5 article-headline"><a class="article-card__link" href="#article-21">Muddy autumn walks and red wine spills? This on-sale Hoover carpet cleaner could save your carpets</a></h3>
+                <div class="article-card__metadata article-card-metadata">
+                  <a class="article-card-metadata__affiliate" href="#affiliate" rel="sponsored noopener" target="_blank"><span class="article-card-metadata__affiliate-text">Affiliate Content</span><span class="icon icon--square-arrow-up-right article-card-metadata__affiliate-icon" aria-hidden="true"></span></a>
+                </div>
+              </div>
+            </article>
+            <article class="article-card article-card--sm-left">
+              <div class="article-card__media"><img src="../../assets/images/inbrain-22.jpg" alt="" /></div>
+              <div class="article-card__body">
+                <h3 class="h5 article-headline"><a class="article-card__link" href="#article-22">The award-winning body oil that promises younger-looking limbs has been dubbed 'confidence in a bottle' - and it's on sale</a></h3>
+                <div class="article-card__metadata article-card-metadata">
+                  <span class="article-card-metadata__label">Ad Feature</span>
+                </div>
+              </div>
+            </article>
+            <article class="article-card article-card--sm-left">
+              <div class="article-card__media"><img src="../../assets/images/inbrain-23.jpg" alt="" /></div>
+              <div class="article-card__body">
+                <h3 class="h5 article-headline"><a class="article-card__link" href="#article-23"><span class="badge badge--sm article-headline__badge" data-theme="light"><img class="badge__mplus" src="../../assets/images/mail-plus-lozenge.svg" alt="M+" /></span> NIGEL FARAGE: The State pension is not a handout. To break the contract with retirees now is a betrayal</a></h3>
+                <div class="article-card__metadata article-card-metadata">
+                  <a class="article-card-metadata__channel" href="#news"><span class="article-card-metadata__channel-text">News</span></a>
+                  <a class="article-card-metadata__comments" href="#comments-23" aria-label="423 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>423<span class="article-card-metadata__comments-word">comments</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="article-card article-card--sm-left">
+              <div class="article-card__media">
+                <img src="../../assets/images/inbrain-24.jpg" alt="" />
+                <span class="article-card__video" data-theme="light" aria-hidden="true"><span class="video-play"><span class="icon icon--media-play" aria-hidden="true"></span></span></span>
+              </div>
+              <div class="article-card__body">
+                <h3 class="h5 article-headline"><a class="article-card__link" href="#article-24">Dakota Johnson appears to run out of patience as Anne Hathaway takes charge on Verity red carpet</a></h3>
+                <div class="article-card__metadata article-card-metadata">
+                  <a class="article-card-metadata__channel" href="#showbiz"><span class="article-card-metadata__channel-text">Showbiz</span></a>
+                  <a class="article-card-metadata__comments" href="#comments-24" aria-label="251 comments"><span class="icon icon--speechbubble-ellipsis article-card-metadata__comments-icon" aria-hidden="true"></span>251<span class="article-card-metadata__comments-word">comments</span></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- User Comments: to come (after InBrain, as the other pages) -->
+
+      </div>
+    </main>
+
+    <div class="container article-page__footer">
+      <footer class="footer">
+        <div class="footer__top">
+          <a class="footer__logo" href="/" aria-label="Daily Mail home"></a>
+          <div class="footer__social">
+            <p class="footer__follow">Follow us on:</p>
+            <a class="btn btn-secondary-neutral btn--icon-only" href="#" aria-label="Facebook"><span class="icon icon--sn-facebook" aria-hidden="true"></span></a>
+            <a class="btn btn-secondary-neutral btn--icon-only" href="#" aria-label="TikTok"><span class="icon icon--sn-tiktok" aria-hidden="true"></span></a>
+            <a class="btn btn-secondary-neutral btn--icon-only" href="#" aria-label="Instagram"><span class="icon icon--sn-instagram" aria-hidden="true"></span></a>
+            <a class="btn btn-secondary-neutral btn--icon-only" href="#" aria-label="Snapchat"><span class="icon icon--sn-snapchat" aria-hidden="true"></span></a>
+            <a class="btn btn-secondary-neutral btn--icon-only" href="#" aria-label="YouTube"><span class="icon icon--sn-youtube" aria-hidden="true"></span></a>
+          </div>
+          <a class="btn btn-quaternary-neutral btn--sm" href="#top">
+            Back to top
+            <span class="icon icon--chevron-up" aria-hidden="true"></span>
+          </a>
+        </div>
+
+        <div class="footer__menus">
+          <details class="footer__menu">
+            <summary class="footer__heading">
+              Company
+              <span class="icon icon--chevron-down" aria-hidden="true"></span>
+            </summary>
+            <ul class="footer__links">
+              <li><a href="#">DMG Media</a></li>
+              <li><a href="#">Leadership Team</a></li>
+              <li><a href="#">This is Money</a></li>
+              <li><a href="#">Metro</a></li>
+              <li><a href="#">Newzit</a></li>
+              <li><a href="#">Mail Travel</a></li>
+              <li><a href="#">About Daily Mail</a></li>
+            </ul>
+          </details>
+          <details class="footer__menu">
+            <summary class="footer__heading">
+              Channels
+              <span class="icon icon--chevron-down" aria-hidden="true"></span>
+            </summary>
+            <ul class="footer__links">
+              <li><a href="#">Home</a></li>
+              <li><a href="#">News</a></li>
+              <li><a href="#">Royals</a></li>
+              <li><a href="#">Showbiz</a></li>
+              <li><a href="#">Sport</a></li>
+              <li><a href="#">TV</a></li>
+              <li><a href="#">Femail</a></li>
+              <li><a href="#">Health</a></li>
+              <li><a href="#">Science</a></li>
+              <li><a href="#">Money</a></li>
+              <li><a href="#">Travel</a></li>
+              <li><a href="#">Podcasts</a></li>
+              <li><a href="#">Shopping</a></li>
+              <li><a href="#">DailyMail+</a></li>
+            </ul>
+          </details>
+          <details class="footer__menu">
+            <summary class="footer__heading">
+              Terms of Use
+              <span class="icon icon--chevron-down" aria-hidden="true"></span>
+            </summary>
+            <ul class="footer__links">
+              <li><a href="#">Website Terms</a></li>
+              <li><a href="#">Privacy Settings</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Subscription Terms &amp; Conditions</a></li>
+              <li><a href="#">Do Not Sell My Information</a></li>
+              <li><a href="#">CA Privacy</a></li>
+              <li><a href="#">Text-Based Site</a></li>
+              <li><a href="#">Contributors</a></li>
+            </ul>
+          </details>
+          <details class="footer__menu">
+            <summary class="footer__heading">
+              Get in Touch
+              <span class="icon icon--chevron-down" aria-hidden="true"></span>
+            </summary>
+            <ul class="footer__links">
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">How to Complain</a></li>
+              <li><a href="#">Work With Us</a></li>
+              <li><a href="#">Advertise With Us</a></li>
+              <li><a href="#">Mail Subscriptions Help &amp; FAQs</a></li>
+            </ul>
+          </details>
+          <details class="footer__menu">
+            <summary class="footer__heading">
+              More
+              <span class="icon icon--chevron-down" aria-hidden="true"></span>
+            </summary>
+            <ul class="footer__links">
+              <li><a href="#">Site Map</a></li>
+              <li><a href="#">RSS</a></li>
+              <li><a href="#">Archive</a></li>
+              <li><a href="#">Video Archive</a></li>
+              <li><a href="#">Authors</a></li>
+              <li><a href="#">Topic Index</a></li>
+            </ul>
+          </details>
+        </div>
+
+        <p class="footer__copyright">© 2025 Associated Newspapers Limited</p>
+      </footer>
+    </div>
+
+    <dialog class="article-page-gallery" id="article-gallery" aria-label="Gallery" tabindex="-1" data-theme="light">
+      <button type="button" class="article-page-gallery__counter btn btn-quaternary-dark btn--lg" title="Thumbnails" aria-expanded="true" aria-controls="article-gallery-thumbs"><span aria-live="polite">1 of 4</span><span class="icon icon--chevron-down" aria-hidden="true"></span></button>
+      <div class="article-page-gallery__zoom" role="group" aria-label="Zoom">
+        <button type="button" class="btn btn-quaternary-dark btn--icon-only" data-zoom="in" aria-label="Zoom in"><span class="icon icon--magnifier-plus" aria-hidden="true"></span></button>
+        <button type="button" class="btn btn-quaternary-dark btn--icon-only" data-zoom="out" aria-label="Zoom out"><span class="icon icon--magnifier-minus" aria-hidden="true"></span></button>
+        <button type="button" class="btn btn-quaternary-dark btn--icon-only" data-zoom="reset" aria-label="Actual size" disabled><span class="icon icon--square-dashed" aria-hidden="true"></span></button>
+      </div>
+      <button type="button" class="article-page-gallery__close btn btn-tertiary-light btn--xl btn--icon-only" aria-label="Close gallery"><span class="icon icon--xmark-light" aria-hidden="true"></span></button>
+      <div class="article-page-gallery__carousel carousel carousel--slide">
+        <div class="carousel__track">
+          <figure class="article-page-gallery__slide">
+            <img loading="lazy" class="article-page-gallery__media" style="--gallery-ratio: 634 / 423" src="images/columnist-yogurt.jpg" alt="" width="634" height="423" />
+            <figcaption class="article-page-gallery__caption text-md">Growing evidence suggests that yogurt – which is made by fermenting milk with live bacteria – could be key in the battle against blood pressure</figcaption>
+          </figure>
+          <figure class="article-page-gallery__slide">
+            <img loading="lazy" class="article-page-gallery__media" style="--gallery-ratio: 1200 / 675" src="images/columnist-heart.jpg" alt="" width="1200" height="675" />
+            <figcaption class="article-page-gallery__caption text-md">Growing evidence suggests that yogurt – which is made by fermenting milk with live bacteria – could be key in the battle against blood pressure</figcaption>
+          </figure>
+          <figure class="article-page-gallery__slide">
+            <img loading="lazy" class="article-page-gallery__media" style="--gallery-ratio: 997 / 2048" src="images/columnist-infographic.jpg" alt="" width="997" height="2048" />
+            <figcaption class="article-page-gallery__caption text-md">Subtle warning signs of a heart problem</figcaption>
+          </figure>
+          <figure class="article-page-gallery__slide">
+            <img loading="lazy" class="article-page-gallery__media" style="--gallery-ratio: 306 / 316" src="images/columnist-portrait.jpg" alt="" width="306" height="316" />
+            <figcaption class="article-page-gallery__caption text-md">GP, author and broadcaster Dr Philippa Kaye</figcaption>
+          </figure>
+          <section class="article-page-gallery__slide article-page-gallery__end" data-theme="dark" aria-labelledby="article-gallery-more">
+            <header class="section-header">
+              <h2 class="section-header__title" id="article-gallery-more"><span class="icon icon--photos-three section-header__icon" aria-hidden="true"></span>Popular gallery</h2>
+            </header>
+            <div class="article-page-gallery__more">
+              <section class="article-page-gallery__next">
+                <header class="section-header section-header--sm">
+                  <h2 class="section-header__title"><a class="section-header__link" href="#next-gallery"><span class="section-header__text">Next gallery<span class="section-header__arrow btn btn-quaternary-neutral btn--icon-only" aria-hidden="true"><span class="icon icon--arrow-right-light" aria-hidden="true"></span></span></span></a></h2>
+                </header>
+                <article class="article-card article-card--sm-left article-card--no-keyline">
+                  <div class="article-card__media"><img loading="lazy" src="../../assets/images/inbrain-01.jpg" alt="" /></div>
+                  <div class="article-card__body">
+                    <h3 class="h6 article-headline"><a class="article-card__link" href="#next-gallery">ANDREW NEIL: Healey was too busy boasting to explain how he'll pay up</a></h3>
+                  </div>
+                </article>
+              </section>
+              <article class="article-card article-card--no-keyline">
+                <div class="article-page-gallery__preview">
+                  <img loading="lazy" src="../../assets/images/inbrain-02.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/inbrain-03.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/inbrain-04.jpg" alt="" />
+                  <span class="btn btn-tertiary-light" data-theme="light"><span class="icon icon--20 icon--photos-three" aria-hidden="true"></span>99</span>
+                </div>
+                <div class="article-card__body">
+                  <h3 class="h5 article-headline"><a class="article-card__link" href="#gallery-1">'I can't lose you now': Katie Price begs her terminally ill mother to 'find the strength to stay'</a></h3>
+                </div>
+              </article>
+              <article class="article-card article-card--no-keyline">
+                <div class="article-page-gallery__preview">
+                  <img loading="lazy" src="../../assets/images/inbrain-05.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/inbrain-06.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/inbrain-07.jpg" alt="" />
+                  <span class="btn btn-tertiary-light" data-theme="light"><span class="icon icon--20 icon--photos-three" aria-hidden="true"></span>99</span>
+                </div>
+                <div class="article-card__body">
+                  <h3 class="h5 article-headline"><a class="article-card__link" href="#gallery-2">Here's what we're shopping from the new Heal's autumn homeware edit</a></h3>
+                </div>
+              </article>
+              <article class="article-card article-card--no-keyline">
+                <div class="article-page-gallery__preview">
+                  <img loading="lazy" src="../../assets/images/inbrain-08.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/inbrain-09.jpg" alt="" />
+                  <img loading="lazy" src="../../assets/images/inbrain-10.jpg" alt="" />
+                  <span class="btn btn-tertiary-light" data-theme="light"><span class="icon icon--20 icon--photos-three" aria-hidden="true"></span>99</span>
+                </div>
+                <div class="article-card__body">
+                  <h3 class="h5 article-headline"><a class="article-card__link" href="#gallery-3">Helping families rise: The baking bus bringing families together</a></h3>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+        <div class="carousel__nav carousel__nav--prev"><button type="button" class="btn btn-tertiary-neutral btn--icon-only" aria-label="Previous"><span class="icon icon--arrow-left-light" aria-hidden="true"></span></button></div>
+        <div class="carousel__nav carousel__nav--next"><button type="button" class="btn btn-tertiary-neutral btn--icon-only" aria-label="Next"><span class="icon icon--arrow-right-light" aria-hidden="true"></span></button></div>
+      </div>
+      <div class="article-page-gallery__thumbs" id="article-gallery-thumbs">
+        <button type="button" aria-label="Go to image 1 of 4"><img loading="lazy" src="images/columnist-yogurt.jpg" alt="" width="64" height="64" /></button>
+        <button type="button" aria-label="Go to image 2 of 4"><img loading="lazy" src="images/columnist-heart.jpg" alt="" width="64" height="64" /></button>
+        <button type="button" aria-label="Go to image 3 of 4"><img loading="lazy" src="images/columnist-infographic.jpg" alt="" width="64" height="64" /></button>
+        <button type="button" aria-label="Go to image 4 of 4"><img loading="lazy" src="images/columnist-portrait.jpg" alt="" width="64" height="64" /></button>
+        <button type="button" class="btn btn-quaternary-dark btn--sm btn--icon-only article-page-gallery__hide" aria-label="Hide thumbnails" aria-controls="article-gallery-thumbs"><span class="icon icon--chevron-down" aria-hidden="true"></span></button>
+      </div>
+    </dialog>
+
+    <div class="ad-sticky-bottom">
+      <aside class="ad-slot ad-slot--mobile" aria-label="Advertisement"><img src="images/ad-whatsapp-320x50.jpg" alt="" /></aside>
+    </div>
+
+    <script src="../../scripts/modules/masthead.js"></script>
+    <section class="toast-region" popover="manual" aria-label="Notifications" aria-live="polite"></section>
+  </body>
+</html>
+

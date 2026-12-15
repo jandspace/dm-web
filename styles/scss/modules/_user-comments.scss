@@ -25,7 +25,8 @@
 //     div.text-xsm.user-comment__actions  time, Reply, div.user-comment__vote (up, down:
 //                                         aria-pressed; outline arrow, filled once voted)
 //     ul.user-comment__replies            replies: li.user-comment, one level. A long thread ends with
-//       li > button.label-xsm.user-comment__view       "View 97 more replies", after 2 replies
+//       li > button.label-xsm.user-comment__view       "View 97 more replies", after 2 replies;
+//                                                      "Collapse replies" once all are shown
 //
 // Behaviour: scripts/modules/user-comments.js
 //
@@ -232,12 +233,12 @@
   }
 }
 
-// The Article Page Footer's avatar (initials on a 32 disc), in solid grey
+// The Article Page Footer's avatar (initials on a 32 disc), in blue
 .user-comment__avatar {
   @extend .article-page-footer__avatar;
 
   grid-area: 1 / 1 / span 2;
-  background-color: var(--color-background-neutral-grey-light);
+  background-color: var(--color-background-semantic-info-subtle);
 
   // Anonymous
   .icon {
@@ -497,7 +498,7 @@
   }
 }
 
-// "View 97 more replies"
+// "View 97 more replies"; "Collapse replies" (aria-expanded) in grey
 .user-comment__view {
   --icon-color: currentColor;
 
@@ -516,6 +517,14 @@
     color: var(--color-text-interaction-primary-hover);
   }
 
+  &[aria-expanded='true'] {
+    color: var(--color-text-neutral-grey-dark);
+  }
+
+  &[aria-expanded='true']:hover {
+    color: var(--color-text-neutral-darker);
+  }
+
   .icon {
     width: 14px;
     height: 14px;
@@ -524,8 +533,11 @@
 
 // ── Modal ─────────────────────────────────────────────────────────────────────
 // A link to #comments opens the section in a dialog.modal.user-comments-modal
-// (made by the script). The top part stays (header to sort; below MD the form
-// sits at the bottom); __body scrolls.
+// (made by the script).
+//   SM-XS   the whole section scrolls: the header stays at the top, the
+//           article block scrolls away, the sort row sticks under the header
+//           and the form stays at the bottom
+//   MD+     the top part stays (header to sort); __body scrolls
 //   SM-XS   full screen; the page keeps no section
 //   MD+     over the Alpha column (--user-comments-left / -width, set by the
 //           script), the viewport's height, no scrim, not modal (Beta and
@@ -571,21 +583,47 @@
     display: flex;
     flex-direction: column;
     height: 100%;
+    overflow-y: auto; // SM-XS: all of it scrolls
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
 
     > * {
       flex-shrink: 0;
     }
+
+    @include bp.respond-to(md) {
+      overflow-y: visible;
+    }
+  }
+
+  // Stuck while the rest scrolls (SM-XS; MD+ nothing scrolls past them)
+  .user-comments__header,
+  .user-comments__sort {
+    position: sticky;
+    z-index: 1;
+    background-color: var(--color-background-neutral-lightest);
+  }
+
+  .user-comments__header {
+    top: 0;
+  }
+
+  .user-comments__sort {
+    top: 58px; // under the header: 16 + Button SM 34 + 8
   }
 
   .user-comments__body {
-    flex: 1 1 0;
-    min-height: 0;
     margin-inline: calc(-1 * var(--spacing-16)); // scrollbar at the box's edge
     padding-inline: var(--spacing-16);
-    overflow-y: auto;
     padding-bottom: var(--spacing-16); // room under the last line
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
+
+    @include bp.respond-to(md) {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+    }
   }
 
   .user-comments__close {
@@ -617,14 +655,18 @@
 
   // Below MD: the form at the bottom, on grey; no Show more or terms (Figma)
   .user-comments__form {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
     order: 1;
-    margin-inline: calc(-1 * var(--spacing-16));
+    margin: auto calc(-1 * var(--spacing-16)) 0; // at the bottom, also with few comments
     padding: var(--spacing-16);
     background-color: var(--color-background-neutral-light);
 
     @include bp.respond-to(md) {
+      position: static;
       order: 0;
-      margin-inline: 0;
+      margin: 0;
       padding-inline: 0;
       background-color: transparent;
     }

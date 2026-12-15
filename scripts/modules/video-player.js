@@ -7,6 +7,9 @@
 //   Progress, volume        native range inputs; --value draws the filled part.
 //                           Progress is disabled while ready (before play)
 //   Fullscreen              the video's own fullscreen
+//   video[data-preview]     optional animated preview over the video: taken
+//                           away on the first play (its loop on screen comes
+//                           from article-card-media.js, as every preview)
 //
 // Call VideoPlayer.init(root) again after adding players to the page —
 // players already set up are skipped.
@@ -22,7 +25,8 @@
   const fill = (range) => range.style.setProperty('--value', `${(range.value / range.max) * 100}%`);
 
   const initPlayer = (player) => {
-    const video = player.querySelector('video');
+    const video = player.querySelector('video:not([data-preview])');
+    const preview = player.querySelector('video[data-preview]');
     const surface = player.querySelector('.video-player__surface');
     const play = player.querySelector('[data-action="play"]');
     const mute = player.querySelector('[data-action="mute"]');
@@ -88,6 +92,7 @@
     // The video's own events set the state, so a blocked play() never shows
     // as playing
     video.addEventListener('play', () => setState('playing'));
+    if (preview) video.addEventListener('play', () => preview.remove(), { once: true });
     video.addEventListener('pause', () => !video.ended && setState('paused'));
     video.addEventListener('ended', () => {
       video.currentTime = 0;

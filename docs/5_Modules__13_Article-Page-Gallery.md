@@ -2,7 +2,7 @@
 
 The article's images and videos, full screen over the page. A click on an image in the article, the lead photo included (Article Page Header), opens it at that item. After the last item: Popular gallery and Next gallery. Article page only, so it carries the `article-page-` prefix.
 
-Figma: Web UI Kit › Article Page - Media Gallery (`9964:135193`). Video: Article Card Media - Video (`5279:13909`).
+Figma: Web UI Kit › Article Page - Media Gallery (`9964:135193`; zoom tool and thumbnail chevron: `10361:156291`). Video: Article Card Media - Video (`5279:13909`).
 Code: `styles/scss/modules/_article-page-gallery.scss` · script `scripts/modules/article-page-gallery.js` · demo `modules/article-page-gallery/`.
 
 ---
@@ -12,6 +12,11 @@ Code: `styles/scss/modules/_article-page-gallery.scss` · script `scripts/module
 ```html
 <dialog class="article-page-gallery" id="gallery-1" aria-label="Gallery" tabindex="-1" data-theme="light">
   <button type="button" class="article-page-gallery__counter btn btn-quaternary-dark btn--lg" title="Thumbnails" aria-expanded="true" aria-controls="gallery-1-thumbs"><span aria-live="polite">1 of 7</span><span class="icon icon--chevron-down" aria-hidden="true"></span></button>
+  <div class="article-page-gallery__zoom" role="group" aria-label="Zoom">
+    <button type="button" class="btn btn-quaternary-dark btn--icon-only" data-zoom="in" aria-label="Zoom in"><span class="icon icon--magnifier-plus" aria-hidden="true"></span></button>
+    <button type="button" class="btn btn-quaternary-dark btn--icon-only" data-zoom="out" aria-label="Zoom out"><span class="icon icon--magnifier-minus" aria-hidden="true"></span></button>
+    <button type="button" class="btn btn-quaternary-dark btn--icon-only" data-zoom="reset" aria-label="Actual size" disabled><span class="icon icon--square-dashed" aria-hidden="true"></span></button>
+  </div>
   <button type="button" class="article-page-gallery__close btn btn-tertiary-light btn--xl btn--icon-only" aria-label="Close gallery"><span class="icon icon--xmark-light" aria-hidden="true"></span></button>
   <div class="article-page-gallery__carousel carousel carousel--slide">
     <div class="carousel__track">
@@ -32,6 +37,7 @@ Code: `styles/scss/modules/_article-page-gallery.scss` · script `scripts/module
     <button type="button" aria-label="Go to image 1 of 7"><img loading="lazy" src="…" alt="" width="64" height="64" /></button>
     <button type="button" aria-label="Go to video 2 of 7"><img loading="lazy" src="…" alt="" width="64" height="64" /><span class="video-play" aria-hidden="true"><span class="icon icon--media-play"></span></span></button>
     …
+    <button type="button" class="btn btn-quaternary-dark btn--sm btn--icon-only article-page-gallery__hide" aria-label="Hide thumbnails" aria-controls="gallery-1-thumbs"><span class="icon icon--chevron-down" aria-hidden="true"></span></button>
   </div>
 </dialog>
 
@@ -44,6 +50,7 @@ Code: `styles/scss/modules/_article-page-gallery.scss` · script `scripts/module
 | Dialog | `dialog.article-page-gallery` | Native `<dialog>` (`showModal()`): Esc, focus trap, top layer. Full screen, no box. **Theme Pinned** light |
 | Scrim | `::backdrop` | `color/effect/translucent-dark/thick` + 16px backdrop blur (the page shows through, blurred) |
 | Counter | `__counter.btn` | "n of total" + chevron. Button Quaternary Dark, LG (46, label 18). Shows and hides the thumbnails; the chevron points up while they show. Top centre, level with the close button. Total leaves out the end slide. Hidden on the end slide |
+| Zoom | `__zoom` | Floating pill under the counter (§ 5a) |
 | Close | `__close` | Button Tertiary Light, XL (52), icon only, `xmark-light`. 16px from the top and right |
 | Carousel | `__carousel.carousel.carousel--slide` | Carousel component — **arrows, swipe and stepping only** (§ 3) |
 | Slide | `__slide` | One item: media + caption, centred in the screen |
@@ -61,6 +68,7 @@ The hardest part: the media is as large as it can be, but media + caption never 
 | Top | 88px: 32 + the Figma "Empty field" 48 + 8. The header (close 52 + 16 × 2 = 84) stays clear |
 | Bottom | 32px, or 112px while the thumbnails show (the row's height) |
 | Sides | SM-XS 0 (full bleed, no arrows) · MD 32 · LG 64 (8 + arrow 40 + 16: clear of the arrows) |
+| Phones | SM-XS and a phone on its side: the media **always runs the full width**, at most 640. A picture taller than the screen scrolls up and down; the rules below are for MD and up |
 | Max | **1280 × 1280** (media); caption at most 664 wide |
 
 The media and caption are centred on the screen as one block; when the block is too tall for that, it moves up or down until it touches the top or bottom above. So on a phone a landscape picture stays where it is when the thumbnails show or hide. The media fills as much of it as it can, **larger than its file too** (a small file is scaled up and may look soft), up to 1280 × 1280. The caption keeps its height; the media gives up height to it and keeps its ratio.
@@ -96,11 +104,27 @@ Shown when the gallery opens. The counter hides them, for a larger picture, and 
 | Item in view | 80 × 80 at every breakpoint, with a 2px `color/border/neutral/lightest` ring (`aria-current`), kept in the middle of the row |
 | Video | Its poster image with a play button (Video Player play, XS) |
 
+Hide: also the chevron at the row's end (Button Quaternary Dark SM, icon only, `chevron-down`, 8 after the last thumbnail). It goes with the row, so the counter brings it back.
+
 Show and hide: the row slides up from the bottom edge and back down (250ms) while the picture makes room and the chevron turns. Reduced motion: instant.
 
 A click jumps to the item, without the arrows' glide. Hidden on the end slide, like the counter.
 
 Files: small square crops of their own (160 × 160, about 4 KB). Not the gallery's files: the row would download every picture at once.
+
+## 5a. Zoom
+
+Images only: hidden on a video and on the end slide.
+
+| | Value |
+|---|---|
+| Tool | Pill under the counter, centred, 92 from the top (8 under the 84 header). `color/effect/translucent-dark/deep` + 4px blur, 2px gap. Three Button Quaternary Dark, icon only: `magnifier-plus` · `magnifier-minus` · `square-dashed` (back to 100%) |
+| Steps | 50 · 75 · **100** · 125 · 150% of the fitted size. Each step glides (250ms, ease); the point in the middle of the screen stays there. Another item, resize, close: instant. A button at its end fades to the Button's disabled look (20%), as Figma's dimmed zoom-in |
+| What grows | The media only. The caption, the counter and every label keep their size. The caption stays centred on the screen while the picture scrolls sideways (sticky) |
+| Larger than the screen | The slide scrolls; a mouse drag pans the picture, touch scrolls it |
+| Swipe | Locked while zoomed, so a finger pans the picture instead of turning to the next item. Arrows, ← / → and the thumbnails still turn (and go back to 100%) |
+| Back to 100% | Another item, a window resize, close |
+| Fade | No mouse movement for 2s: fades out (250ms). Any movement: shows at once. Stays while one of its buttons has focus. Reduced motion: no fade, and the steps change at once |
 
 ## 6. End slide — Popular gallery
 
@@ -139,7 +163,11 @@ Videos keep `preload="none"`. The lead photo in the article is not lazy: it is t
 ## 9. Notes / open points
 
 - **Thumbnails, not in Figma:** the video thumbnail and the end slide. Decided 2026-12-14, with the first state (shown).
-- **Phone on its side with thumbnails showing:** header, caption and row leave little height for the picture (about 110 of 390). To decide: hide the row there, or drop the caption.
+- **Phone on its side with thumbnails showing:** the picture now runs the full width (at most 640) and scrolls, so the row covers its lower part. To decide: hide the row there by default.
+- **Mouse drag (demo only):** the scaffolding drag-swipe (`scripts/scaffolding/demo-drag-swipe.js`) drags the gallery at SM-XS only, where it stands in for the finger: sideways turns the page, up and down scrolls a tall picture and its caption. MD and up it turns with the arrows and keys only (2026-12-15).
+- **Slide scroll:** up and down only (`overflow: hidden auto`), so a sideways swipe always reaches the carousel.
+- **Zoom on phones:** the tool shows on touch too (a tap wakes it), next to the browser's own pinch zoom. To decide whether phones need it.
+- **Zoom, not in Figma:** how a zoomed picture moves (scroll and drag) and the fade timing (250ms). Trial, 2026-12-15.
 - **Card surface token:** Figma uses `effect/translucent-dark/subtle` (black 20%). Inside the dark-pinned end slide that token turns white 20%, so `background/shade/pale` (black 20% in dark) draws the same colour.
 - **Counter on the end slide:** hidden, as the desktop frame. The SM-XS end frame still shows "1 of 7", which looks like a leftover. To confirm.
 - **Side padding at LG (64):** Figma's desktop frame shows the media at 1024 max with 171px on each side. With the 1280 max, 64px keeps the arrows off the media.

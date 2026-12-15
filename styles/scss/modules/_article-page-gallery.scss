@@ -7,6 +7,9 @@
 //     button.article-page-gallery__counter.btn   "1 of 7" (aria-live) + chevron, top centre:
 //                                       shows and hides the thumbnails. Hidden on the end slide
 //     button.article-page-gallery__close   Button Tertiary Light XL, icon only, top right
+//     .article-page-gallery__zoom[role=group]   floating pill under the counter:
+//       button.btn.btn-quaternary-dark.btn--icon-only[data-zoom=in|out|reset]
+//                                       magnifier-plus · magnifier-minus · square-dashed (100%)
 //     .article-page-gallery__carousel.carousel.carousel--slide
 //       .carousel__track
 //         figure.article-page-gallery__slide         × n
@@ -20,6 +23,7 @@
 //       .carousel__nav--prev / --next                from Carousel — arrows only (MD+)
 //     .article-page-gallery__thumbs                  thumbnails along the bottom ([hidden]: put away)
 //       button[aria-current] > img (+ .video-play)   one per item: SM-XS 80 · MD+ 64, the one in view 80
+//       button.article-page-gallery__hide.btn   chevron-down at the row's end: hides it
 //
 // Carousel: only the arrows, swipe and stepping are borrowed. No dots, no
 // autoplay — the counter says where the reader is.
@@ -37,8 +41,18 @@
 //   caption leaves (flex shrink); aspect-ratio gives the width. Same rule for
 //   image and video.
 //
+// Phones (SM-XS, and a phone on its side): the media always runs the full
+// width, at most 640 (the cap mostly matters on its side); a picture taller
+// than the screen scrolls. MD+ (not a phone on its side): the fit above.
+//
 // Side padding: SM-XS 0 (full bleed; no arrows: swipe) · MD 32
 // · LG 64 (clear of the arrows: 8 + 40 + 16).
+//
+// Zoom (images): 50 · 75 · 100 · 125 · 150% of the fitted size, which the script
+// measures (--gallery-fit-width / -height) and multiplies by --gallery-zoom.
+// Only the media grows: the caption keeps its size. Zoomed in, the slide
+// scrolls ([data-zoom]). The tool fades out after 2s without the mouse moving
+// ([data-idle] on the dialog) and comes back at once when it moves.
 //
 // End slide: "Popular gallery" — three gallery cards and Next gallery.
 // Below LG stacked, Next first · LG three columns, Next under the third card.
@@ -56,6 +70,8 @@
   --gallery-top: 88px; // 32 + Figma "Empty field" 48 + 8: clear of the 84px header
   --gallery-bottom: var(--spacing-32);
   --gallery-max: 1280px;
+  --gallery-phone-max: 640px; // SM-XS: full width up to this
+  --gallery-zoom: 1;
 
   width: 100%;
   max-width: none;
@@ -135,8 +151,34 @@ html:not(:has(.article-page-gallery[open]))::view-transition-new(gallery-photo) 
   }
 }
 
-.article-page-gallery[data-end] :is(.article-page-gallery__counter, .article-page-gallery__thumbs) {
+.article-page-gallery[data-end] :is(.article-page-gallery__counter, .article-page-gallery__thumbs, .article-page-gallery__zoom),
+.article-page-gallery[data-video] .article-page-gallery__zoom {
   visibility: hidden;
+}
+
+// Zoom tool: a pill under the counter (Figma Zoom tool, 10361:156306)
+.article-page-gallery__zoom {
+  position: absolute;
+  top: 92px; // under the 84px header, 8 clear
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  gap: var(--spacing-2);
+  overflow: clip;
+  border-radius: var(--border-radius-full);
+  background-color: var(--color-effect-translucent-dark-deep);
+  transform: translateX(-50%);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+// No mouse movement for 2s: it fades out; it comes back at once (no transition)
+.article-page-gallery[data-idle] .article-page-gallery__zoom:not(:focus-within) {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 250ms ease,
+    visibility 0s 250ms;
 }
 
 .article-page-gallery__close {
@@ -163,11 +205,15 @@ html:not(:has(.article-page-gallery[open]))::view-transition-new(gallery-photo) 
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center;
   gap: var(--spacing-8);
   height: 100%;
   margin: 0;
   padding: 0 var(--gallery-side);
+  // SM-XS: a picture taller than the screen scrolls up and down. Sideways it
+  // does not scroll (hidden), so a sideways swipe still reaches the carousel
+  overflow: hidden auto;
+  overscroll-behavior-y: contain;
 
   // The room above and below: equal, so the block is centred on the screen,
   // until one side is down to its minimum (8 less here: the flex gap)
@@ -187,18 +233,63 @@ html:not(:has(.article-page-gallery[open]))::view-transition-new(gallery-photo) 
   }
 }
 
+// Phones: full width (at most 640); a tall picture scrolls the slide
+@mixin full-width {
+  flex: none;
+  width: min(100%, var(--gallery-phone-max));
+}
+
 .article-page-gallery__media {
-  flex: 0 1 min(var(--gallery-max), min(100cqw, var(--gallery-max)) / (var(--gallery-ratio, 16 / 9)));
-  min-height: 0;
+  @include full-width;
+
   aspect-ratio: var(--gallery-ratio, 16 / 9);
   box-shadow: var(--elevation-5);
+
+  // MD+: fit to the screen
+  @include bp.respond-to(md) {
+    flex: 0 1 min(var(--gallery-max), min(100cqw, var(--gallery-max)) / (var(--gallery-ratio, 16 / 9)));
+    width: auto; // not the width / height attributes: the box sizes it
+    min-height: 0;
+  }
+
+  @include bp.phone-landscape {
+    @include full-width;
+  }
 }
 
 img.article-page-gallery__media {
   display: block;
-  width: auto; // not the width / height attributes: the box sizes it
   height: auto;
   object-fit: cover; // the box takes the file's ratio: nothing is cut
+}
+
+// Zoomed: the swipe to the next item is locked (the finger pans the picture);
+// the arrows, keys and thumbnails still page
+.article-page-gallery:has(.article-page-gallery__slide[data-zoom]) .carousel__track {
+  overflow-x: hidden;
+}
+
+// Zoomed: the fitted size × the step; the slide scrolls round it
+.article-page-gallery__slide[data-zoom] {
+  justify-content: safe center;
+  align-items: safe center;
+  overflow: auto;
+  cursor: grab;
+
+  > .article-page-gallery__media {
+    flex: none;
+    width: calc(var(--gallery-fit-width) * var(--gallery-zoom));
+    height: calc(var(--gallery-fit-height) * var(--gallery-zoom));
+    transition:
+      width 250ms ease,
+      height 250ms ease; // a zoom step glides (the script keeps the centre)
+  }
+
+  // The caption stays centred on the screen while the picture scrolls sideways
+  > .article-page-gallery__caption {
+    position: sticky;
+    left: max(0px, (100cqw - 664px) / 2);
+  }
 }
 
 // Video: the Article Card Media player (modules/_article-card-media.scss)
@@ -254,7 +345,7 @@ img.article-page-gallery__media {
     translate: 0 100%;
   }
 
-  > button {
+  > button:not(.btn) {
     position: relative;
     flex: none;
     width: 80px;
@@ -281,6 +372,11 @@ img.article-page-gallery__media {
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  // Hide: chevron at the row's end, 8 after the last thumbnail
+  > .article-page-gallery__hide {
+    flex: none;
   }
 
   .video-play {
@@ -380,7 +476,9 @@ img.article-page-gallery__media {
 @media (prefers-reduced-motion: reduce) {
   .article-page-gallery__thumbs,
   .article-page-gallery__slide::after,
-  .article-page-gallery__counter .icon {
+  .article-page-gallery__counter .icon,
+  .article-page-gallery[data-idle] .article-page-gallery__zoom:not(:focus-within),
+  .article-page-gallery__slide[data-zoom] > .article-page-gallery__media {
     transition: none;
   }
 

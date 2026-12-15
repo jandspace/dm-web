@@ -63,6 +63,7 @@ Code: `styles/scss/modules/_user-comments.scss` · demo `modules/user-comments/`
 | Anonymous | `icon--person` in the avatar instead of initials |
 | Has replies | `ul.user-comment__replies` inside the comment. One level |
 | View replies | Three replies or more: the first 2, then `li > button.user-comment__view`. `data-replies` on the list is the total |
+| Collapse replies | The same button once every reply is shown: `aria-expanded="true"`, `icon--chevron-up` |
 | My comment | `.user-comment--mine`: `background/home-blue/subtlest`, 4px `border/home-blue/base` bar |
 | My comment, pending | `span.user-comment__pending` above the text |
 
@@ -71,8 +72,8 @@ Code: `styles/scss/modules/_user-comments.scss` · demo `modules/user-comments/`
 - **Vote count:** short from 1,000, lower-case k as in Article Card Metadata: 999, 4.8k, 12k. The exact number is in `data-votes` (put it in the markup from 1,000) and in the `aria-label` ("Vote up, 4,812").
 - **Vote motion:** the arrow crouches, jumps the way it points at 150% and lands (500ms). From the top of the jump a second arrow flies on, growing to 400% as it fades (550ms). The new number slides in. On hover the arrow leans 2px the way it points. Taking a vote back has no motion; none at all with reduced motion.
 - **Mobile:** below MD voting works in the modal (§ 3).
-- **View replies:** a thread shows 2 replies. "View 97 more replies" fills it up to 20 (the 2 included), then 20 more each time, and counts what is left. It goes away when every reply is shown.
-- No Collapse replies: a Figma variant (`4505:25676`), dropped on 2026-12-14.
+- **View replies:** a thread shows 2 replies. "View 97 more replies" fills it up to 20 (the 2 included), then 20 more each time, and counts what is left.
+- **Collapse replies** (`4505:25676`): once every reply is shown, the same button reads "Collapse replies" with `chevron-up`, in `text/neutral/grey-dark` (`aria-expanded="true"`). A tap takes the thread back to its first 2 replies and to "View 97 more replies", and scrolls the button into view.
 - The prototype copies its sample replies to make up the number; in production the next 20 come from the server.
 - Vote: up `text/interaction-positive`, down `text/interaction-negative`; 149 wide, narrower when the row is short of room.
 - Keyline between comments, end to end inside the module's 16 inset. None between a comment and its replies.
@@ -96,8 +97,8 @@ Every link to `#comments` (Article Page CTA, Sticky Navbar, the footer's comment
 | Rest of the page | Covered | Clickable: Beta links, Side Ads. The script opens it with `show()`, not `showModal()`, so the page is not inert; Esc is handled by the script |
 | Opens | Slides up from the bottom, 450ms (slower than the Modal's 200: it covers the whole height); none with reduced motion | Same |
 | Before it opens | — | The page scrolls to the top of the Alpha column, unless it is already past it |
-| Stays in place | Header, article, sort; the form at the bottom on `background/neutral/light` | Header, article, form, sort |
-| Scrolls (`__body`, 16 at the bottom) | Comments, then the Ellipsis loader (infinite scroll, no Show more) | Comments, Show more, disclaimer, Terms · Privacy · Feedback |
+| Stays in place | Header at the top, then the sort row sticks under it once the article block has scrolled away; the form at the bottom on `background/neutral/light` | Header, article, form, sort |
+| Scrolls | The whole section (`.user-comments`): article block, comments, then the Ellipsis loader (infinite scroll, no Show more) | `__body` (16 at the bottom): comments, Show more, disclaimer, Terms · Privacy · Feedback |
 
 - `div.user-comments__body` wraps the list, Show more and terms; in the page it adds nothing.
 - The page does not scroll while the modal is open (Modal component), and the Sticky Navbar slides up out of view with its own hide transition (Figma). The script adds the (closed) dialog before the auto-scroll, so the bar does not appear on the way down and leave again.
@@ -116,4 +117,4 @@ Every link to `#comments` (Article Page CTA, Sticky Navbar, the footer's comment
 - **Width:** Comment Preview MD is drawn at 664; on the page the module fills the Fullwidth section.
 - **Input:** `background/neutral/lighter` in Figma; built with the Input component's default, white.
 - **Pending line:** SF Pro and an SF Symbol in Figma (copied from iOS); built in Inter with `info-circle-outline`.
-- **Avatar:** grey (`background/neutral/grey-light`) in Comment Preview, blue in the component; built grey. The Article Page Footer's avatar is a darker grey (`effect/translucent-dark/moderate`).
+- **Avatar:** blue (`background/semantic-info/subtle`), as User Comment Avatar (`4505:25526`): MD 32 (initials label-xsm, person icon 14), LG 44 (label-lg, icon 18). Its SM (24) is not used here, so not built. The Article Page Footer's avatar stays darker grey (`effect/translucent-dark/moderate`).

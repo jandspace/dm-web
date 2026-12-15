@@ -11,6 +11,10 @@
 //   release  a row that snaps (Carousel): the item nearest the start snaps
 //            there; a drag of more than 40px goes at least one item on, in that
 //            direction. Other rows stay where they were let go
+//   gallery  Article Page Gallery: SM-XS only (MD+ turns with the arrows and
+//            keys), and not while a picture is zoomed (it pans instead). A drag
+//            more up/down than sideways scrolls the slide (a tall picture, its
+//            caption), as a finger would
 //   click    a drag is not a click — links and the card click-through don't fire.
 //            The pointer is captured only once it has moved 5px, so a plain
 //            click still lands on a button inside the row (e.g. a card's vote)
@@ -30,11 +34,15 @@
   ].join(', ');
   const MOVE_PX = 5; // less than this is a click
   const FLICK_PX = 40; // more than this moves at least one item on
+  const galleryDrag = matchMedia('(max-width: 767px)'); // SM-XS: the gallery swipes
 
   let track = null;
   let snaps = false;
   let startX = 0;
   let startScroll = 0;
+  let startY = 0;
+  let slide = null; // gallery slide under the pointer: an up/down drag scrolls it
+  let vertical = false;
   let moved = false;
   let pointer = null; // captured once the drag starts, so a plain click still reaches its button
 
@@ -52,8 +60,14 @@
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
     const row = event.target.closest(ROWS);
     if (!row || !overflows(row)) return;
+    if (row.closest('.article-page-gallery') && row.matches('.carousel__track')) {
+      if (!galleryDrag.matches || row.querySelector('[data-zoom]')) return;
+      slide = event.target.closest('.article-page-gallery__slide');
+    } else slide = null;
     event.preventDefault(); // no image ghost drag, no text selection
     track = row;
+    startY = event.clientY;
+    vertical = false;
     snaps = getComputedStyle(row).scrollSnapType !== 'none';
     startX = event.clientX;
     startScroll = row.scrollLeft;
@@ -64,13 +78,17 @@
   document.addEventListener('pointermove', (event) => {
     if (!track) return;
     const dx = event.clientX - startX;
-    if (!moved && Math.abs(dx) < MOVE_PX) return;
+    const dy = event.clientY - startY;
+    if (!moved && Math.max(Math.abs(dx), slide ? Math.abs(dy) : 0) < MOVE_PX) return;
     if (!moved) {
       moved = true;
-      track.toggleAttribute('data-dragging', true);
+      vertical = !!slide && Math.abs(dy) > Math.abs(dx);
+      if (vertical) startScroll = slide.scrollTop;
+      else track.toggleAttribute('data-dragging', true);
       track.setPointerCapture(pointer);
     }
-    track.scrollLeft = startScroll - dx;
+    if (vertical) slide.scrollTop = startScroll - dy;
+    else track.scrollLeft = startScroll - dx;
   });
 
   const release = (event) => {
@@ -80,7 +98,7 @@
     if (!moved) return;
     dragged.removeAttribute('data-dragging');
     setTimeout(() => (moved = false)); // after the click that ends the drag
-    if (!snaps) return;
+    if (!snaps || vertical) return;
 
     // Scroll positions that put each item at the start (the track's left padding)
     const inset = parseFloat(getComputedStyle(dragged).paddingLeft);
