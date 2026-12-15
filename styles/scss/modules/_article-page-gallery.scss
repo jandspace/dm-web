@@ -191,7 +191,6 @@ html:not(:has(.article-page-gallery[open]))::view-transition-new(gallery-photo) 
   flex: 0 1 min(var(--gallery-max), min(100cqw, var(--gallery-max)) / (var(--gallery-ratio, 16 / 9)));
   min-height: 0;
   aspect-ratio: var(--gallery-ratio, 16 / 9);
-  border-radius: var(--border-radius-4);
   box-shadow: var(--elevation-5);
 }
 

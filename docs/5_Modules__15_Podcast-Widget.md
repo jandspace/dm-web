@@ -53,7 +53,7 @@ Code: `styles/scss/modules/_podcast-widget.scss` · behaviour `scripts/modules/c
 
 ## 2. Size and breakpoints
 
-The widget takes the width of its column; the box is 32 narrower (16 each side). The player and the episode row follow it. There is one layout at every breakpoint: the two Figma variants differ only in the H3 size (20 SM-XS, 21 MD, 22 LG). That size comes from the token, so it follows the window, not the widget width.
+The widget takes the width of its column; the box is 32 narrower (16 each side). Inside Article Page Body the body's inset stands in for those 16, so the box is as wide as the text. The player and the episode row follow it. There is one layout at every breakpoint: the two Figma variants differ only in the H3 size (20 SM-XS, 21 MD, 22 LG). That size comes from the token, so it follows the window, not the widget width.
 
 ## 3. Behaviour
 

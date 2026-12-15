@@ -14,6 +14,7 @@
     <script src="../../scripts/scaffolding/demo-nav.js" defer></script>
     <script src="../../scripts/modules/video-player.js" defer></script>
     <script src="../../scripts/modules/article-page-listener.js" defer></script>
+    <script src="../../scripts/modules/share-sheet.js" defer></script>
     <script src="../../scripts/modules/tooltip.js" defer></script>
     <script src="../../scripts/modules/toast.js" defer></script>
     <script src="../../scripts/modules/article-page-columnist.js" defer></script>
@@ -90,7 +91,7 @@
               <h1 class="h1 article-headline article-page-headline">Article headline lorem ipsum dolor sit amet, consectetur adipiscing elit - Phasellus cursus a magna nec venenatis</h1>
               <div class="article-page-cta">
                 <button type="button" class="btn btn-secondary-neutral btn--sm article-page-cta__listen" aria-label="Listen to article" aria-expanded="false" aria-controls="article-listener-1"><span class="icon icon--headphone-audiowave" aria-hidden="true"></span><span class="article-page-cta__label">Listen<span class="article-page-cta__duration"> · 2 min</span></span></button>
-                <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="article-page-cta__label">Share</span></button>
+                <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share" popovertarget="share-sheet"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="article-page-cta__label">Share</span></button>
                 <a class="btn btn-secondary-neutral btn--sm" href="#source"><img src="../../assets/images/google-g.svg" width="16" height="16" alt="" /><span class="article-page-cta__short">Add us</span><span class="article-page-cta__long">Preferred source</span></a>
                 <a class="btn btn-brand btn--sm article-page-cta__comments" href="#comments"><span class="icon icon--speechbubble-ellipsis-outline" aria-hidden="true"></span>1.9k comments</a>
               </div>
@@ -132,7 +133,7 @@
                   <div class="tooltip" id="byline-tip-1-7" role="tooltip" popover="manual" data-placement="top">Email Fourth Author</div>
                   <div class="tooltip" id="byline-tip-1-8" role="tooltip" popover="manual" data-placement="top">Email Fifth Author</div>
                 </div>
-                <p class="label-xsm article-page-header__date"><b>Published:</b> 23:59, 31 December 2025 <span class="article-page-header__updated"><b>Updated:</b> 23:59, 1 January 2026</span></p>
+                <p class="label-xsm article-page-header__date"><span><b>Published:</b> 23:59, 31 December 2025</span> <span><b>Updated:</b> 23:59, 1 January 2026</span></p>
               </div>
               <figure class="article-page-header__media">
                 <button type="button" class="media media--large" data-gallery="article-gallery" data-gallery-index="0" aria-label="Open gallery at image 1 of 7"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></button>
@@ -160,7 +161,7 @@
             <header class="article-page-header">
               <div class="article-page-cta">
                 <button type="button" class="btn btn-secondary-neutral btn--sm article-page-cta__listen" aria-label="Listen to article" aria-expanded="false" aria-controls="article-listener-2"><span class="icon icon--headphone-audiowave" aria-hidden="true"></span><span class="article-page-cta__label">Listen<span class="article-page-cta__duration"> · 2 min</span></span></button>
-                <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="article-page-cta__label">Share</span></button>
+                <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share" popovertarget="share-sheet"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="article-page-cta__label">Share</span></button>
                 <a class="btn btn-secondary-neutral btn--sm" href="#source"><img src="../../assets/images/google-g.svg" width="16" height="16" alt="" /><span class="article-page-cta__short">Add us</span><span class="article-page-cta__long">Preferred source</span></a>
                 <a class="btn btn-brand btn--sm article-page-cta__comments" href="#comments"><span class="icon icon--speechbubble-ellipsis-outline" aria-hidden="true"></span>1.9k comments</a>
               </div>
@@ -202,7 +203,7 @@
                   <div class="tooltip" id="byline-tip-2-7" role="tooltip" popover="manual" data-placement="top">Email Fourth Author</div>
                   <div class="tooltip" id="byline-tip-2-8" role="tooltip" popover="manual" data-placement="top">Email Fifth Author</div>
                 </div>
-                <p class="label-xsm article-page-header__date"><b>Published:</b> 23:59, 31 December 2025 <span class="article-page-header__updated"><b>Updated:</b> 23:59, 1 January 2026</span></p>
+                <p class="label-xsm article-page-header__date"><span><b>Published:</b> 23:59, 31 December 2025</span> <span><b>Updated:</b> 23:59, 1 January 2026</span></p>
               </div>
               <figure class="article-page-header__media">
                 <button type="button" class="media media--large" data-gallery="article-gallery" data-gallery-index="0" aria-label="Open gallery at image 1 of 7"><img src="../../assets/images/article-card-placeholder.jpg" alt="" /></button>
@@ -253,7 +254,7 @@
             <header class="article-page-header">
               <div class="article-page-cta">
                 <button type="button" class="btn btn-secondary-neutral btn--sm article-page-cta__listen" aria-label="Listen to article" aria-expanded="false" aria-controls="article-listener-3"><span class="icon icon--headphone-audiowave" aria-hidden="true"></span><span class="article-page-cta__label">Listen<span class="article-page-cta__duration"> · 2 min</span></span></button>
-                <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="article-page-cta__label">Share</span></button>
+                <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share" popovertarget="share-sheet"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="article-page-cta__label">Share</span></button>
                 <a class="btn btn-secondary-neutral btn--sm" href="#source"><img src="../../assets/images/google-g.svg" width="16" height="16" alt="" /><span class="article-page-cta__short">Add us</span><span class="article-page-cta__long">Preferred source</span></a>
                 <a class="btn btn-brand btn--sm article-page-cta__comments" href="#comments"><span class="icon icon--speechbubble-ellipsis-outline" aria-hidden="true"></span>1.9k comments</a>
               </div>
@@ -295,7 +296,7 @@
                   <div class="tooltip" id="byline-tip-3-7" role="tooltip" popover="manual" data-placement="top">Email Fourth Author</div>
                   <div class="tooltip" id="byline-tip-3-8" role="tooltip" popover="manual" data-placement="top">Email Fifth Author</div>
                 </div>
-                <p class="label-xsm article-page-header__date"><b>Published:</b> 23:59, 31 December 2025 <span class="article-page-header__updated"><b>Updated:</b> 23:59, 1 January 2026</span></p>
+                <p class="label-xsm article-page-header__date"><span><b>Published:</b> 23:59, 31 December 2025</span> <span><b>Updated:</b> 23:59, 1 January 2026</span></p>
               </div>
               <ul class="text-md article-page-header__bullets">
                 <li>First Bullet, lorem ipsum dolor sit amet, consectetur adipiscing elit - <a href="#link">Hyperlink</a></li>
@@ -349,11 +350,11 @@
                   </div>
                   <a class="columnist-photo columnist-photo--xl" href="#author" aria-hidden="true" tabindex="-1"><img class="columnist-photo__img" src="../../assets/images/columnist-placeholder.png" alt="" /></a>
                 </div>
-                <p class="label-xsm article-page-header__date"><b>Published:</b> 23:59, 31 December 2025 <span class="article-page-header__updated"><b>Updated:</b> 23:59, 1 January 2026</span></p>
+                <p class="label-xsm article-page-header__date"><span><b>Published:</b> 23:59, 31 December 2025</span> <span><b>Updated:</b> 23:59, 1 January 2026</span></p>
               </div>
               <div class="article-page-cta">
                 <button type="button" class="btn btn-secondary-neutral btn--sm article-page-cta__listen" aria-label="Listen to article" aria-expanded="false" aria-controls="article-listener-4"><span class="icon icon--headphone-audiowave" aria-hidden="true"></span><span class="article-page-cta__label">Listen<span class="article-page-cta__duration"> · 2 min</span></span></button>
-                <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="article-page-cta__label">Share</span></button>
+                <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share" popovertarget="share-sheet"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="article-page-cta__label">Share</span></button>
                 <a class="btn btn-secondary-neutral btn--sm" href="#source"><img src="../../assets/images/google-g.svg" width="16" height="16" alt="" /><span class="article-page-cta__short">Add us</span><span class="article-page-cta__long">Preferred source</span></a>
                 <a class="btn btn-brand btn--sm article-page-cta__comments" href="#comments"><span class="icon icon--speechbubble-ellipsis-outline" aria-hidden="true"></span>1.9k comments</a>
               </div>

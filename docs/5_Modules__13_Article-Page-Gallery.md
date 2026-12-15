@@ -47,7 +47,7 @@ Code: `styles/scss/modules/_article-page-gallery.scss` · script `scripts/module
 | Close | `__close` | Button Tertiary Light, XL (52), icon only, `xmark-light`. 16px from the top and right |
 | Carousel | `__carousel.carousel.carousel--slide` | Carousel component — **arrows, swipe and stepping only** (§ 3) |
 | Slide | `__slide` | One item: media + caption, centred in the screen |
-| Media | `__media` | `<img>`, or the Article Card Media video player (§ 4). `--gallery-ratio` from the file (§ 2). 4px corners, Elevation 5 |
+| Media | `__media` | `<img>`, or the Article Card Media video player (§ 4). `--gallery-ratio` from the file (§ 2). Square corners, Elevation 5 |
 | Thumbnails | `__thumbs` | One button per item along the bottom (§ 5) |
 | Caption | `__caption.text-md` | Body 16, `color/text/neutral/lightest`, centred, 16px side padding, 8px under the media. At most 664 wide (632 of text): the article column at LG, so lines run as long as in the body text, not across a 1280 picture |
 | End slide | `__end` | Popular gallery (§ 6) |

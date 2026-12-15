@@ -14,6 +14,7 @@
     <script src="../../scripts/scaffolding/demo-nav.js" defer></script>
     <script src="../../scripts/modules/video-player.js" defer></script>
     <script src="../../scripts/modules/article-page-listener.js" defer></script>
+    <script src="../../scripts/modules/share-sheet.js" defer></script>
     <script src="../../scripts/modules/tooltip.js" defer></script>
     <script src="../../scripts/modules/toast.js" defer></script>
     <script src="../../scripts/modules/article-page-columnist.js" defer></script>
@@ -96,7 +97,7 @@
             <header class="article-page-header">
               <div class="article-page-cta">
                 <button type="button" class="btn btn-secondary-neutral btn--sm article-page-cta__listen" aria-label="Listen to article" aria-expanded="false" aria-controls="demo-listener-1"><span class="icon icon--headphone-audiowave" aria-hidden="true"></span><span class="article-page-cta__label">Listen<span class="article-page-cta__duration"> · 2 min</span></span></button>
-                <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="article-page-cta__label">Share</span></button>
+                <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share" popovertarget="share-sheet"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="article-page-cta__label">Share</span></button>
                 <a class="btn btn-secondary-neutral btn--sm" href="#source"><img src="../../assets/images/google-g.svg" width="16" height="16" alt="" /><span class="article-page-cta__short">Add us</span><span class="article-page-cta__long">Preferred source</span></a>
                 <a class="btn btn-brand btn--sm article-page-cta__comments" href="#comments"><span class="icon icon--speechbubble-ellipsis-outline" aria-hidden="true"></span>1.9k comments</a>
               </div>
@@ -116,7 +117,7 @@
             <header class="article-page-header">
               <div class="article-page-cta">
                 <button type="button" class="btn btn-secondary-neutral btn--sm article-page-cta__listen" aria-label="Listen to article" aria-expanded="true" aria-controls="demo-listener-2"><span class="icon icon--headphone-audiowave" aria-hidden="true"></span><span class="article-page-cta__label">Listen<span class="article-page-cta__duration"> · 2 min</span></span></button>
-                <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="article-page-cta__label">Share</span></button>
+                <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share" popovertarget="share-sheet"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="article-page-cta__label">Share</span></button>
                 <a class="btn btn-secondary-neutral btn--sm" href="#source"><img src="../../assets/images/google-g.svg" width="16" height="16" alt="" /><span class="article-page-cta__short">Add us</span><span class="article-page-cta__long">Preferred source</span></a>
                 <a class="btn btn-brand btn--sm article-page-cta__comments" href="#comments"><span class="icon icon--speechbubble-ellipsis-outline" aria-hidden="true"></span>1.9k comments</a>
               </div>
@@ -135,7 +136,7 @@
           <div class="demo-anatomy__specimen">
             <header class="article-page-header">
               <div class="article-page-cta">
-                <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="article-page-cta__label">Share</span></button>
+                <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share" popovertarget="share-sheet"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="article-page-cta__label">Share</span></button>
                 <a class="btn btn-secondary-neutral btn--sm" href="#source"><img src="../../assets/images/google-g.svg" width="16" height="16" alt="" /><span class="article-page-cta__short">Add us</span><span class="article-page-cta__long">Preferred source</span></a>
                 <a class="btn btn-brand btn--sm article-page-cta__comments" href="#comments"><span class="icon icon--speechbubble-ellipsis-outline" aria-hidden="true"></span>1.9k comments</a>
               </div>
@@ -150,7 +151,7 @@
             <header class="article-page-header">
               <div class="article-page-cta">
                 <button type="button" class="btn btn-secondary-neutral btn--sm article-page-cta__listen" aria-label="Listen to article" aria-expanded="false" aria-controls="demo-listener-3"><span class="icon icon--headphone-audiowave" aria-hidden="true"></span><span class="article-page-cta__label">Listen<span class="article-page-cta__duration"> · 2 min</span></span></button>
-                <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="article-page-cta__label">Share</span></button>
+                <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share" popovertarget="share-sheet"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="article-page-cta__label">Share</span></button>
                 <a class="btn btn-secondary-neutral btn--sm" href="#source"><img src="../../assets/images/google-g.svg" width="16" height="16" alt="" /><span class="article-page-cta__short">Add us</span><span class="article-page-cta__long">Preferred source</span></a>
                 <a class="btn btn-brand btn--sm article-page-cta__comments" href="#comments"><span class="icon icon--speechbubble-ellipsis-outline" aria-hidden="true"></span>Comment</a>
               </div>
@@ -522,12 +523,12 @@
         </figure>
       </div>
       <h3 class="demo-subsection-title">7. Date</h3>
-      <p class="demo-anatomy__note">Label XSM, labels Semibold. Updated is optional; it follows a 12px keyline and wraps as a whole.</p>
+      <p class="demo-anatomy__note">Label XSM, labels Semibold. Updated is optional: after a 12px keyline on one line; on its own line it starts at the left edge, without the keyline.</p>
       <div class="demo-anatomy__row">
         <figure class="demo-anatomy__item demo-anatomy__item--wide">
           <div class="demo-anatomy__specimen">
             <header class="article-page-header">
-              <p class="label-xsm article-page-header__date"><b>Published:</b> 23:59, 31 December 2025</p>
+              <p class="label-xsm article-page-header__date"><span><b>Published:</b> 23:59, 31 December 2025</span></p>
             </header>
           </div>
           <figcaption><span class="demo-anatomy__name">Date</span><code class="demo-anatomy__class">.article-page-header__date</code></figcaption>
@@ -537,10 +538,10 @@
         <figure class="demo-anatomy__item demo-anatomy__item--wide">
           <div class="demo-anatomy__specimen">
             <header class="article-page-header">
-              <p class="label-xsm article-page-header__date"><b>Published:</b> 23:59, 31 December 2025 <span class="article-page-header__updated"><b>Updated:</b> 23:59, 1 January 2026</span></p>
+              <p class="label-xsm article-page-header__date"><span><b>Published:</b> 23:59, 31 December 2025</span> <span><b>Updated:</b> 23:59, 1 January 2026</span></p>
             </header>
           </div>
-          <figcaption><span class="demo-anatomy__name">Date — updated</span><code class="demo-anatomy__class">.article-page-header__updated</code></figcaption>
+          <figcaption><span class="demo-anatomy__name">Date — updated</span><code class="demo-anatomy__class">.article-page-header__date &gt; span + span</code></figcaption>
         </figure>
       </div>
       <h3 class="demo-subsection-title">8. Media</h3>
@@ -598,7 +599,7 @@
             <header class="article-page-header">
               <div class="article-page-cta">
                 <button type="button" class="btn btn-secondary-neutral btn--sm article-page-cta__listen" aria-label="Listen to article" aria-expanded="false" aria-controls="demo-listener-4"><span class="icon icon--headphone-audiowave" aria-hidden="true"></span><span class="article-page-cta__label">Listen<span class="article-page-cta__duration"> · 2 min</span></span></button>
-                <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="article-page-cta__label">Share</span></button>
+                <button type="button" class="btn btn-secondary-neutral btn--sm" aria-label="Share" popovertarget="share-sheet"><span class="icon icon--sharing-general" aria-hidden="true"></span><span class="article-page-cta__label">Share</span></button>
                 <a class="btn btn-secondary-neutral btn--sm" href="#source"><img src="../../assets/images/google-g.svg" width="16" height="16" alt="" /><span class="article-page-cta__short">Add us</span><span class="article-page-cta__long">Preferred source</span></a>
                 <a class="btn btn-brand btn--sm article-page-cta__comments" href="#comments"><span class="icon icon--speechbubble-ellipsis-outline" aria-hidden="true"></span>1.9k comments</a>
               </div>

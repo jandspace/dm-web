@@ -490,7 +490,7 @@ Depending on the button hierarchy, this may include: Surface tint introduction, 
 
 ///// IMAGE /////
 
-The pressed state provides immediate feedback when a user activates the button. This state confirms that the interaction has been registered and helps users understand the system response.
+The pressed state provides immediate feedback when a user activates the button. This state confirms that the interaction has been registered and helps users understand the system response. A Secondary Neutral button that opens something (a menu, the Share Sheet) stays pressed while it is open: `aria-expanded="true"`.
 
 Typical visual cues include: Surface opacity change, Subtle tonal shift, Depth or contrast change
 

@@ -7,7 +7,7 @@
 //         [aria-label="Listen to article"][aria-expanded][aria-controls]
 //       icon headphone-audiowave + span.article-page-cta__label
 //         "Listen" + span.article-page-cta__duration " · 2 min"
-//     button.btn.btn-secondary-neutral.btn--sm[aria-label="Share"]
+//     button.btn.btn-secondary-neutral.btn--sm[aria-label="Share"][popovertarget="share-sheet"]
 //       icon sharing-general + span.article-page-cta__label "Share"
 //     a.btn.btn-secondary-neutral.btn--sm        img google-g (16) +
 //       span.article-page-cta__short "Add us" + span.article-page-cta__long "Preferred source"
@@ -64,11 +64,4 @@
 .article-page-cta__duration {
   font-weight: var(--typography-font-weight-regular);
   color: var(--color-text-neutral-grey-dark);
-}
-
-// Listen while the player is open: stays pressed (Button secondary neutral,
-// pressed state; .is-pressed would block the click that closes it)
-.article-page-cta__listen[aria-expanded='true'] {
-  background-color: var(--color-effect-translucent-dark-pale);
-  box-shadow: inset 0 1px 1px 0 var(--color-effect-translucent-dark-moderate);
 }

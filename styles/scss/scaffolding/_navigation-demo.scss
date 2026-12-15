@@ -48,7 +48,7 @@
 }
 
 // Switched-off variants (user type, Subscribe for Mail+ subscribers)
-.demo-nav-page .masthead [hidden] {
+.demo-nav-page :is(.masthead, .masthead-sticky) [hidden] {
   display: none;
 }
 
@@ -126,6 +126,22 @@
   padding: var(--spacing-12) var(--spacing-20);
   border-radius: var(--border-radius-8);
   background-color: var(--color-background-neutral-lightest);
+}
+
+// Sticky Navbar: whole bars and parts stand in place, on the channel colour
+.demo-anatomy-page .masthead-sticky {
+  position: relative;
+  transform: none;
+  visibility: visible;
+}
+
+.demo-anatomy__context--sticky {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-12) var(--spacing-20);
+  border-radius: var(--border-radius-8);
+  background-color: var(--masthead-color);
+  font-family: var(--typography-font-family-sans);
 }
 
 // Open states need room for what they open

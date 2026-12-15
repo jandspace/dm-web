@@ -6,9 +6,14 @@
 //   .masthead-sticky.masthead--{section}   48px, channel colour (--masthead-color);
 //                                           .masthead-sticky--mplus: Mail+ gradient
 //     __left     256px, down to the logo's width when the channels need the room —
-//                Daily Mail logo 107×22 (Mail+: Daily Mail+ logo 125×22)
-//     __center   L1 channels — centred when they fit; otherwise left-aligned and
-//                scrollable, with chevron edges on the side(s) that can scroll
+//                Daily Mail logo 107×22 (Mail+: Daily Mail+ logo 125×22),
+//                or a.__logo--symbol (the M; a house on hover), alone or with
+//                a.__channel (the channel's name)
+//     __center   nav > ul.__list — L1 channels, centred when they fit; otherwise
+//                left-aligned and scrollable, with chevron edges on the side(s)
+//                that can scroll. ul.__list--sub: the channel's subchannels, or a
+//                topic package (a.__link.__topic, a.__link.__live, then topics).
+//                Or p.__center.__headline: the article's headline, one line
 //     __right    256px — right-aligned buttons; which ones depends on the page
 //                and the user (the page renders only those it needs)
 //
@@ -77,6 +82,16 @@
 }
 
 // 32px tall, 8px side padding; hover: translucent-light/pale pill
+@mixin symbol-hover {
+  img {
+    display: none;
+  }
+
+  .icon {
+    display: block;
+  }
+}
+
 .masthead-sticky__logo {
   display: flex;
   align-items: center;
@@ -110,13 +125,71 @@
   }
 }
 
-.masthead-sticky--mplus .masthead-sticky__logo {
+.masthead-sticky--mplus .masthead-sticky__logo:not(.masthead-sticky__logo--symbol) {
   img {
     display: none;
   }
 
   svg {
     display: block;
+  }
+}
+
+// M symbol: 30 wide in a 32 circle; hover: a house in its place
+.masthead-sticky__logo--symbol {
+  justify-content: center;
+  width: 32px;
+  padding: 0;
+
+  img {
+    width: 30px;
+    object-fit: contain;
+  }
+
+  .icon {
+    --icon-color: currentColor;
+
+    display: none;
+    width: 18px;
+    height: 18px;
+  }
+
+  &:focus-visible,
+  &.is-hover {
+    @include symbol-hover;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      @include symbol-hover;
+    }
+  }
+}
+
+// Channel name after the M: label-xl Regular, the logo's height and hover pill
+.masthead-sticky__channel {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  margin-left: 2px;
+  padding-inline: var(--spacing-12);
+  border-radius: var(--border-radius-full);
+  font-size: var(--typography-font-size-label-xl);
+  line-height: var(--typography-line-height-narrow);
+  color: var(--color-text-neutral-lightest);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.15s;
+
+  &:focus-visible,
+  &.is-hover {
+    background-color: var(--color-effect-translucent-light-pale);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-effect-translucent-light-pale);
+    }
   }
 }
 
@@ -200,6 +273,73 @@
   }
 }
 
+// Subchannels and topics: Regular, a thin line 3px up — hover 1px, current 2px
+// and Semibold
+.masthead-sticky__list--sub .masthead-sticky__link {
+  font-weight: var(--typography-font-weight-regular);
+
+  &::after {
+    bottom: 3px;
+    height: 1px;
+  }
+
+  &:focus-visible::after,
+  &.is-hover::after {
+    opacity: 1;
+  }
+
+  @media (hover: hover) {
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+
+  &[aria-current='page'] {
+    font-weight: var(--typography-font-weight-semibold);
+
+    &::after {
+      height: 2px;
+    }
+  }
+}
+
+// Topic package head: the topic (chevron 12 after it) and its live coverage
+.masthead-sticky__list--sub :is(.masthead-sticky__topic, .masthead-sticky__live) {
+  font-weight: var(--typography-font-weight-semibold);
+}
+
+.masthead-sticky__topic {
+  margin-right: var(--spacing-12); // room for the chevron
+
+  .icon {
+    --icon-color: var(--color-effect-translucent-light-moderate);
+
+    position: absolute;
+    left: 100%;
+    width: 12px;
+    height: 12px;
+  }
+}
+
+.masthead-sticky__live {
+  --badge-dot: 8px;
+
+  gap: var(--spacing-4);
+}
+
+// Article headline in place of the links: one line, cut off with an ellipsis
+.masthead-sticky__headline {
+  align-self: center;
+  padding-inline: var(--spacing-16);
+  overflow: hidden;
+  font-size: var(--typography-font-size-label-sm);
+  font-weight: var(--typography-font-weight-semibold);
+  line-height: var(--typography-line-height-narrow);
+  color: var(--color-text-neutral-lightest);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
 // Daily Mail+ item — M+ lozenge 28×12
 .masthead-sticky__mplus {
   width: 28px;
@@ -252,12 +392,16 @@
   gap: 5px;
   height: 34px;
   padding-inline: var(--spacing-12);
+  border: 0;
   border-radius: var(--border-radius-full);
+  background-color: transparent;
+  font-family: inherit; // Share is a <button>
   font-size: var(--typography-font-size-label-sm);
   font-weight: var(--typography-font-weight-semibold);
   line-height: var(--typography-line-height-narrow);
   white-space: nowrap;
   text-decoration: none;
+  cursor: pointer;
   transition: background-color 0.15s;
 
   .icon {
@@ -404,8 +548,21 @@
   }
 }
 
+// Pressed, and while what the button opens is open (Share Sheet, Edition menu):
+// the Button's pressed state on a dark surface / Neutral Inverse
+:is(.masthead-sticky__btn--outline, .masthead-sticky__round):is(:active, .is-pressed, [aria-expanded='true']) {
+  background-color: var(--color-effect-translucent-light-pale);
+  box-shadow: inset 0 1px 1px 0 var(--color-effect-translucent-dark-moderate);
+}
+
+.masthead-sticky__btn--light:is(:active, .is-pressed) {
+  background-color: var(--color-background-neutral-lighter);
+  box-shadow: inset 0 1px 1px 0 var(--color-effect-translucent-dark-moderate);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .masthead-sticky__logo,
+  .masthead-sticky__channel,
   .masthead-sticky__link::after,
   .masthead-sticky__btn,
   .masthead-sticky__round {

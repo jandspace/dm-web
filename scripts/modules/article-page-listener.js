@@ -10,14 +10,33 @@
 //   data-state     loading → playing ⇄ paused (on the player)
 //
 // The live site plays an AI voice file. This prototype reads with the
-// browser's own voice (Web Speech API): the article headline and bullets, in
-// the closest section. One article reads at a time.
+// browser's own voice (Web Speech API), in the closest section. One article
+// reads at a time.
+//
+//   Voice      a calm female voice, British if the device has one (VOICES)
+//   Order      headline → "By" the authors → summary bullets → the body's
+//              paragraphs and list items
+//   Not read   dates, image captions, headings, quotes, disclaimers and every
+//              insert or module in the body (Read more, Factbox, Poll…)
 
 (() => {
   const speech = window.speechSynthesis;
   const LOADING = 800; // ms, stands in for the voice file loading
-  const PACE = 14; // characters a second: the voice's rough speed (the live file knows its own length)
+  const PACE = 16; // characters a second: the voice's rough speed (the live file knows its own length)
+  const RATE = 0.95; // a little slower than the voice's own speed: calmer
+  // First one the device has, best first; none: the device's own en-GB voice.
+  // Not "Google UK English Female": it reports no position, so the progress would stand still
+  const VOICES = [
+    'Serena', 'Kate', 'Microsoft Sonia', 'Microsoft Libby', 'Martha', 'Microsoft Hazel', 'Microsoft Susan', // British
+    'Samantha', 'Karen', 'Microsoft Zira', // US, Australian, US
+  ];
   let current = null; // the player reading now
+
+  speech.getVoices(); // the list loads in the background: ask early
+  const findVoice = () => {
+    const voices = speech.getVoices();
+    return VOICES.map((name) => voices.find((voice) => voice.name.startsWith(name))).find(Boolean) || null;
+  };
 
   const clock = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
@@ -28,11 +47,21 @@
     listen: document.querySelector(`[aria-controls="${player.id}"]`),
   });
 
-  const articleText = (player) => {
+  // What is read, in this order: one block per element, the voice pauses between
+  const BODY = '.layout-alpha > .article-page-body >';
+  const READ = [
+    '.article-page-headline',
+    '.article-page-byline__author',
+    '.article-page-header__bullets li',
+    `${BODY} p:not(.article-page-body__disclaimer), ${BODY} .article-page-body__bullets > li, ${BODY} .article-page-body__columns > div > p`,
+  ];
+
+  const articleBlocks = (player) => {
     const article = player.closest('section') || document;
-    return [...article.querySelectorAll('.article-page-headline, .article-page-header__bullets li')]
-      .map((el) => el.textContent.trim())
-      .join('. ');
+    const [headline, authors, ...rest] = READ.map((selector) =>
+      [...article.querySelectorAll(selector)].map((el) => el.textContent.trim().replace(/\s+/g, ' ')),
+    );
+    return [headline, authors.length ? `By ${authors.join(', ')}` : [], rest].flat(2);
   };
 
   // State on the player; CSS swaps the icon (ring while loading, pause while playing)
@@ -51,19 +80,34 @@
 
   // Read from a character, to the end
   const speakFrom = (player, from) => {
-    const text = player.text;
-    const utterance = new SpeechSynthesisUtterance(text.slice(from));
-    utterance.lang = 'en-GB';
-    utterance.onboundary = (e) => setProgress(player, ((from + e.charIndex) / text.length) * 100);
-    utterance.onend = () => {
-      if (player.utterance !== utterance) return; // replaced by a seek or a stop
+    const voice = findVoice();
+    let start = 0; // where the block starts in player.text
+    const utterances = player.blocks.flatMap((block) => {
+      const offset = start;
+      start += block.length + 1;
+      const skip = Math.max(0, from - offset);
+      if (skip >= block.length) return []; // before the reading point
+      const utterance = new SpeechSynthesisUtterance(block.slice(skip));
+      utterance.lang = voice?.lang || 'en-GB';
+      utterance.voice = voice;
+      utterance.rate = RATE;
+      utterance.onboundary = (e) => {
+        if (player.utterances !== utterances) return; // replaced by a seek or a stop
+        setProgress(player, ((offset + skip + e.charIndex) / player.text.length) * 100);
+      };
+      return utterance;
+    });
+    const end = () => {
+      if (player.utterances !== utterances) return;
       setProgress(player, 100);
       setState(player, 'paused');
       player.done = true;
     };
-    player.utterance = utterance;
+    player.utterances = utterances;
     speech.cancel();
-    speech.speak(utterance);
+    if (!utterances.length) return end();
+    utterances.at(-1).onend = end;
+    utterances.forEach((utterance) => speech.speak(utterance));
     setState(player, 'playing');
   };
 
@@ -73,7 +117,8 @@
     const { listen } = parts(player);
     player.hidden = false;
     listen.setAttribute('aria-expanded', 'true');
-    player.text = articleText(player);
+    player.blocks = articleBlocks(player);
+    player.text = player.blocks.join(' ');
     player.total = player.text.length / PACE;
     player.done = false;
     setProgress(player, 0);
@@ -83,7 +128,7 @@
 
   const close = (player) => {
     clearTimeout(player.loading);
-    player.utterance = null;
+    player.utterances = null;
     speech.cancel();
     player.hidden = true;
     parts(player).listen.setAttribute('aria-expanded', 'false');

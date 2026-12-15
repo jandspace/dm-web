@@ -63,6 +63,7 @@
 @use 'modules/poll';
 @use 'modules/inbrain';
 @use 'modules/user-comments';
+@use 'modules/share-sheet';
 @use 'modules/masthead';
 @use 'modules/masthead-sheet';
 @use 'modules/masthead-sticky';
@@ -112,6 +113,7 @@
 @use 'scaffolding/poll-demo';
 @use 'scaffolding/inbrain-demo';
 @use 'scaffolding/user-comments-demo';
+@use 'scaffolding/share-sheet-demo';
 @use 'scaffolding/navigation-demo';
 @use 'scaffolding/breaking-news-alerts-demo';
 @use 'scaffolding/footer-demo';
@@ -126,3 +128,4 @@
 // Experiments (A/B tests and page trials — prototype only, never shipped; a
 // settled change moves to components/ or modules/)
 @use 'experiments/homepage';
+@use 'experiments/article-page';

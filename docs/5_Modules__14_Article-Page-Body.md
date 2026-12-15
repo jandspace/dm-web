@@ -36,7 +36,7 @@ Both sit in Alpha, after `header.article-page-header`. Each carries its own 16px
       <ul><li><a class="btn btn-tertiary-brand btn--sm" href="…">Topic</a></li></ul>
     </section>
     <div class="article-page-cta">
-      <button type="button" class="btn btn-secondary-neutral btn--sm"><span class="icon icon--sharing-general" aria-hidden="true"></span>Share</button>
+      <button type="button" class="btn btn-secondary-neutral btn--sm" popovertarget="share-sheet"><span class="icon icon--sharing-general" aria-hidden="true"></span>Share</button>
       <a class="btn btn-secondary-neutral btn--sm" href="…"><img src="google-g.svg" width="16" height="16" alt="" /><span class="article-page-cta__short">Add us</span><span class="article-page-cta__long">Add us as a preferred source</span></a>
       <a class="btn btn-brand btn--sm article-page-cta__comments" href="#comments"><span class="icon icon--speechbubble-ellipsis-outline" aria-hidden="true"></span>1.9k comments</a>
     </div>
@@ -93,6 +93,7 @@ Boxes the editor drops between blocks. Each gets 16 more space above (32), like 
 | Shopping Card | `article.article-card.article-page-shopping[--landscape]` | Article Card (hover, keyline, whole card links) pulled out 16 each side so the text lines up. Image at its own ratio; text Label XSM at every breakpoint; price row: now price `span.h3`, then free text by the editor (`<s>RRP</s>`, "Save £10.00"); Shop now Button Primary SM. Double: MD+ square image left |
 | Poll | `aside.poll[.poll--landscape]` | The Poll module (`docs/5_Modules__16_Poll.md`), also used on channel landing pages. Image optional; Double: MD+ image left. The body gives it 32 above like the other inserts |
 | Article Group | `section.article-group` | The Article Group module (`docs/5_Modules__11_Article-Group.md`). The body's inset stands in for its own 16; Light takes the channel colour, Dark (`--dark`) keeps its own. 3 Columns from MD, a list at SM-XS |
+| Podcast Widget | `section.podcast-widget` | The Podcast Widget module (`docs/5_Modules__15_Podcast-Widget.md`). The body's inset stands in for its own 16 left and right: the box and the keyline line up with the text |
 | Two Columns | `div.article-page-body__columns` > `div` (paragraphs) + one Single insert | MD+ two equal columns, 32 apart; SM-XS stacked |
 | Page Break | `hr.article-page-body__break` | Dashed 1px `border/translucent-dark/subtle`, 8 more space above (24), 16 below. A thematic break, so `hr` (keylines are pseudo-elements; this is not a keyline) |
 | Connatix player | `video.article-page-body__video` | 1200:676 on `background/neutral/lighter` |

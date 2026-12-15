@@ -1,0 +1,436 @@
+// ── Experiment: Article page (prototype only) ─────────────────────────────────
+// Page styles for experiments/202612-exp-article-page/, shared by its demos:
+// Billboard › Masthead › article (Alpha + Beta) › InBrain › User Comments › Footer.
+//
+//   body.article-page
+//     aside.layout-beta                 LG only: below it InBrain follows the article
+//       section.article-page__sticky    two screens tall; its div stays in view
+//       aside.ad-slot--mpu.ad-slot--sticky
+//       section.article-page__fill      takes the height Alpha leaves; what does not
+//                                       fit is hidden (article-page.js)
+//
+// Reference: Figma Web UI Kit › Regular article (News) — Dweb (9851:163789) ·
+// Mweb (9552:114504). Tablet has no Figma frame: one column, 768 wide
+
+@use "../foundation/breakpoints" as bp;
+
+.article-page {
+  --ad-sticky-top: calc(var(--spacing-48) + var(--spacing-16)); // under the Sticky Navbar
+
+  // SM-XS: room for the bottom ad bar (320×50 + 4 above and below + keyline)
+  padding-bottom: calc(50px + 2 * var(--spacing-4) + 1px);
+
+  @include bp.respond-to(md) {
+    padding-bottom: 0;
+  }
+
+  // Billboard underlay, as 202611-exp-homepage: it stays at the top of the window
+  // and the masthead (z 50), <main> and the footer slide over it. <main> has no
+  // z-index, so the Side Ads keep theirs over the masthead
+  .ad-billboard {
+    position: sticky;
+    top: 0;
+  }
+
+  main,
+  .article-page__footer {
+    position: relative;
+    background-color: var(--color-background-neutral-lightest);
+
+    // Narrower than the window: the surface still spans it (spread shadow, clipped
+    // to its own height), so the billboard never shows beside it
+    @include bp.respond-to(md) {
+      box-shadow: 0 0 0 100vmax var(--color-background-neutral-lightest);
+      clip-path: inset(0 -100vmax);
+    }
+  }
+
+  // Tablet: one column, as wide as Alpha reads well
+  main {
+    @include bp.respond-to(md) {
+      max-width: 768px;
+      margin-inline: auto;
+    }
+
+    @include bp.respond-to(lg) {
+      max-width: none;
+      box-shadow: none;
+      clip-path: none;
+    }
+  }
+
+  .layout-beta {
+    display: none;
+
+    @include bp.respond-to(lg) {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  // Side Ads start beside the masthead (154) and Navbar L2 (60), 29 under its top
+  .ad-rail {
+    top: -185px;
+    z-index: 51; // over the masthead (50)
+  }
+
+  .ad-slot img {
+    display: block;
+  }
+}
+
+// Scroll-driven, no script: the masthead's top edge lifts off the billboard
+// (Elevation Lv-3 in the first 16px) and the band darkens as it is covered.
+// The shadow is clipped to what lies above the masthead
+@supports (animation-timeline: scroll()) {
+  @include bp.respond-to(md) {
+    .article-page .masthead::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      clip-path: inset(-16px 0 100%);
+      pointer-events: none;
+      animation: article-page-lift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 16px;
+    }
+
+    .article-page .ad-billboard {
+      animation: article-page-sink linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 250px;
+    }
+  }
+}
+
+@keyframes article-page-lift {
+  from {
+    box-shadow: none;
+  }
+
+  to {
+    box-shadow: var(--elevation-3);
+  }
+}
+
+@keyframes article-page-sink {
+  from {
+    background-color: var(--color-background-neutral-lighter);
+  }
+
+  to {
+    background-color: var(--color-background-neutral-light);
+  }
+}
+
+// ── Beta ──
+
+// Two screens tall, 2000 at most so a tall window leaves room for Don't miss.
+// The block sticks under the Sticky Navbar; one taller than the window sticks
+// by its bottom edge, so the last card can be read
+.article-page__sticky {
+  flex: none;
+  height: min(200vh, 2000px);
+
+  > div {
+    position: sticky;
+    top: min(var(--spacing-48), 100vh - var(--sticky-height, 0px));
+  }
+}
+
+.article-page__fill {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: clip;
+
+  > [hidden],
+  > :not(:has(~ :not([hidden])))::after { // the last card in view: no keyline
+    display: none;
+  }
+}
+
+// ── Body ──
+
+// Ads between the blocks: SM-XS the MPU (library), MD the 728×90, none from LG
+// (Beta has them). The one inside Two Columns stays SM-XS only
+.article-page .article-page-body > .article-page-body__ad {
+  @include bp.respond-to(md) {
+    --ad-width: 728px;
+    --ad-height: 90px;
+
+    display: flex;
+  }
+
+  @include bp.respond-to(lg) {
+    display: none;
+  }
+}
+
+.article-page .article-page-body > .article-page__ad-md {
+  display: none;
+
+  @include bp.respond-to(md) {
+    display: flex;
+  }
+
+  @include bp.respond-to(lg) {
+    display: none;
+  }
+}
+
+// SM-XS: no Read more beside the text
+.article-page .article-page-body__columns > .article-page-read-more {
+  display: none;
+
+  @include bp.respond-to(md) {
+    display: block;
+  }
+}
+
+// SM-XS: the Connatix player moves down the article, after .article-page__video-slot
+.article-page-body > .article-page__video-slot ~ * {
+  order: 2;
+
+  @include bp.respond-to(md) {
+    order: 0;
+  }
+}
+
+.article-page .article-page-body__video {
+  order: 1;
+
+  @include bp.respond-to(md) {
+    order: 0;
+  }
+}
+
+.article-page__video {
+  aspect-ratio: 16 / 9;
+
+  > .article-card-player {
+    position: relative;
+    flex: 1;
+  }
+
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// Once it plays, the footage is shown whole on black, as in the Video Player:
+// portrait (9:16) is pillarboxed, never cropped. Body and gallery
+.article-page :is(.article-page__video, .article-page-gallery__slide) .article-card-player {
+  background-color: var(--color-background-neutral-black);
+
+  &:not([data-state='ready']) video {
+    object-fit: contain;
+  }
+}
+
+// ── Test: live site grid (regular-article-news-964.html, body.article-page-live-grid) ──
+// The article in the grid the live site runs (LG+), as 202611-exp-homepage
+// index-current-grid: page 964, Alpha 636 + Beta 308, 20 apart. Blocks lose
+// their 16px side inset and their keylines run end to end; Beta has no
+// vertical keyline. InBrain: columns 20 apart (leads 472, cards 308).
+.article-page-live-grid {
+  @include bp.respond-to(lg) {
+    main > .container {
+      max-width: 964px;
+    }
+
+    // Side Ads 984 apart: 10px off the container (library 8)
+    .ad-rail {
+      --ad-rail-gap: var(--spacing-10);
+    }
+
+    .layout-split {
+      gap: var(--spacing-20);
+    }
+
+    .layout-alpha {
+      flex: 0 0 636px;
+    }
+
+    .layout-beta::before {
+      content: none;
+    }
+
+    .inbrain__set {
+      column-gap: var(--spacing-20);
+
+      > :nth-child(2)::after {
+        left: calc(-100% - var(--spacing-20));
+      }
+
+      > :nth-child(5)::after {
+        left: calc(-200% - 2 * var(--spacing-20));
+      }
+    }
+
+    // Blocks: no side inset, keylines end to end
+    .layout-alpha > *,
+    .layout-beta :is(.section-header, .article-card, .ad-slot),
+    .inbrain :is(.section-header, .article-card, .ad-slot),
+    .user-comments {
+      padding-inline: 0;
+
+      &::after {
+        inset-inline: 0;
+      }
+    }
+
+    .layout-full::after,
+    .inbrain__set::after {
+      inset-inline: 0;
+    }
+
+    // Card hover surface reaches 8px past the content, into the gap
+    :is(.layout-beta, .inbrain) .article-card::before {
+      inset-inline: calc(-1 * var(--spacing-8));
+    }
+  }
+}
+
+// ── Device frame (regular-article-news-mobile.html, body.article-page-device) ──
+// The mobile article in an iPhone 14, for review on a desktop browser, on
+// #191919 (Theme Pinned light, so it stays). Screen 390 × 844 (corners 47):
+// status bar 47 with the notch (162 × 34) in the masthead's News colour, the
+// page in an iframe (so it takes its SM-XS layout), then a simple iOS Safari
+// toolbar (address bar, four disabled buttons, home indicator), 130 in all.
+// A window too short for the phone (878 with bezel and frame) zooms it down;
+// tan(atan2()) turns the length ratio into a number.
+.article-page-device {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: var(--spacing-24);
+  background-color: var(--color-background-neutral-darker);
+}
+
+.device-iphone {
+  zoom: min(1, tan(atan2(100vh - 48px, 878px)));
+  margin: 0;
+}
+
+.device-iphone__screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 390px;
+  height: 844px;
+  overflow: hidden;
+  border-radius: 47px;
+  background-color: var(--color-background-neutral-lightest);
+  box-shadow:
+    0 0 0 14px var(--color-background-neutral-black), // bezel
+    0 0 0 17px var(--color-border-neutral-grey-dark); // frame
+
+  // Notch
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 1;
+    width: 162px;
+    height: 34px;
+    border-radius: 0 0 20px 20px;
+    background-color: var(--color-background-neutral-black);
+    transform: translateX(-50%);
+  }
+
+  // Home indicator, in the toolbar's bottom inset
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: var(--spacing-8);
+    left: 50%;
+    width: 134px;
+    height: 5px;
+    border-radius: 3px;
+    background-color: var(--color-background-neutral-black);
+    transform: translateX(-50%);
+  }
+
+  iframe {
+    flex: 1;
+    width: 100%;
+    border: 0;
+  }
+}
+
+// Time and icons centred in the space either side of the notch
+.device-iphone__status {
+  display: grid;
+  grid-template-columns: 1fr 162px 1fr;
+  align-items: center;
+  flex: none;
+  height: 47px;
+  background-color: var(--color-background-news-cyan-base);
+  color: var(--color-text-neutral-white);
+  fill: currentColor;
+}
+
+.device-iphone__time {
+  justify-self: center;
+  font-weight: var(--typography-font-weight-semibold);
+}
+
+.device-iphone__icons {
+  grid-column: 3;
+  justify-self: center;
+}
+
+.device-iphone__toolbar {
+  flex: none;
+  height: 130px; // address 56 + buttons 40 + home indicator inset 34
+  overflow: hidden;
+  border-top: 1px solid var(--color-border-translucent-dark-pale);
+  background-color: var(--color-background-neutral-lighter);
+  color: var(--color-icon-neutral-darker);
+  transition: height 250ms ease;
+
+  // Scrolled down: the address alone, small text over the home indicator inset
+  &[data-compact] {
+    height: 58px;
+
+    .device-iphone__address {
+      justify-content: center;
+      height: 24px;
+      margin: 0;
+      background: none;
+      box-shadow: none;
+      font-size: var(--typography-font-size-label-xsm);
+
+      .icon {
+        display: none;
+      }
+    }
+
+    .device-iphone__buttons {
+      visibility: hidden;
+    }
+  }
+}
+
+.device-iphone__address {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  margin: var(--spacing-6) var(--spacing-12);
+  padding-inline: var(--spacing-12);
+  border-radius: var(--border-radius-12);
+  background-color: var(--color-background-neutral-lightest);
+  box-shadow: var(--elevation-1);
+}
+
+.device-iphone__buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 40px;
+  --icon-color: var(--color-icon-neutral-grey-light); // disabled: the frame is not a browser
+}

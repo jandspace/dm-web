@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="../../styles/css/main.css" />
     <script src="../../scripts/scaffolding/demo-nav.js" defer></script>
     <script src="../../scripts/modules/scroll-row.js" defer></script>
+    <script src="../../scripts/modules/share-sheet.js" defer></script>
     <script src="../../scripts/scaffolding/demo-drag-swipe.js" defer></script>
   </head>
   <body class="demo-page-body demo-anatomy-page">
@@ -29,7 +30,7 @@
 
     <h1 class="demo-page-h1">Navigation — Anatomy</h1>
     <p class="demo-page-intro">
-      Every part of the <a href="index.html">Navigation</a> — Masthead and Navbar L2 — on its own, with its class. Desktop parts (≥768) are shown on
+      Every part of the <a href="index.html">Navigation</a> — Masthead, Navbar L2 and Sticky Navbar — on its own, with its class. Desktop parts (≥768) are shown on
       this page; Mweb parts (&lt;768) in a 390px frame below, so their real Mweb styles apply. Hover and open states are
       shown with the static helpers <code>.is-hover</code> / <code>.is-open</code>.
     </p>
@@ -419,11 +420,398 @@
           <figcaption><span class="demo-anatomy__name">Live</span><code class="demo-anatomy__class">.navbar-l2__live + .badge__live</code></figcaption>
         </figure>
       </div>
+      <h3 class="demo-subsection-title">5. Sticky Navbar</h3>
+      <p class="demo-anatomy__note">48px bar in the channel colour, MD and up: a left, a centre and a right option, put together per page.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="masthead-sticky masthead--home">
+              <div class="masthead-sticky__left">
+                <a class="masthead-sticky__logo" href="#t" aria-label="Daily Mail home"><img src="../../assets/images/logo-dailymail-white.svg" alt="" /></a>
+              </div>
+              <nav class="masthead-sticky__center" aria-label="Channels">
+                <button type="button" class="masthead-sticky__edge masthead-sticky__edge--prev" aria-label="Scroll left" hidden><span class="icon icon--chevron-left" aria-hidden="true"></span></button>
+                <ul class="masthead-sticky__list">
+                  <li><a class="masthead-sticky__link" href="#t" aria-current="page">Home</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">News</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Royals</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">US</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Sport</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Showbiz</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Lifestyle</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Money</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Crime Desk</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Games</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Travel</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Buyline</a></li>
+                  <li><a class="masthead-sticky__link" href="#t" aria-label="Daily Mail+"><svg class="masthead-sticky__mplus" aria-hidden="true"><use href="#logo-mplus-lozenge" /></svg></a></li>
+                </ul>
+                <button type="button" class="masthead-sticky__edge masthead-sticky__edge--next" aria-label="Scroll right" hidden><span class="icon icon--chevron-right" aria-hidden="true"></span></button>
+              </nav>
+              <div class="masthead-sticky__right">
+                <a class="masthead-sticky__btn masthead-sticky__btn--light masthead-sticky__btn--subscribe" href="#t"><span class="icon icon--ch-mailplus" aria-hidden="true"></span>Subscribe</a>
+                <button type="button" class="masthead-sticky__round masthead-sticky__edition" aria-label="Edition: UK"><img src="../../assets/icons/ico-flag-united-kingdom.svg" alt="" /><span class="icon icon--chevron-down" aria-hidden="true"></span></button>
+                <a class="masthead-sticky__round" href="#t" aria-label="Login"><span class="icon icon--person-outline" aria-hidden="true"></span></a>
+              </div>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Logo · L1 channels · Subscribe, Edition, Login</span><code class="demo-anatomy__class">.masthead-sticky</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="masthead-sticky masthead--sport">
+              <div class="masthead-sticky__left">
+                <a class="masthead-sticky__logo masthead-sticky__logo--symbol" href="#t" aria-label="Daily Mail home"><img src="../../assets/images/logo-m-white.svg" alt="" /><span class="icon icon--ch-home" aria-hidden="true"></span></a>
+                <a class="masthead-sticky__channel" href="#t">Sport</a>
+              </div>
+              <nav class="masthead-sticky__center" aria-label="Sport">
+                <button type="button" class="masthead-sticky__edge masthead-sticky__edge--prev" aria-label="Scroll left" hidden><span class="icon icon--chevron-left" aria-hidden="true"></span></button>
+                <ul class="masthead-sticky__list masthead-sticky__list--sub">
+                  <li><a class="masthead-sticky__link" href="#t" aria-current="page">Football</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Premier League</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Boxing</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">F1</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Rugby</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Tennis</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Cricket</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Golf</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Racing</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">UFC</a></li>
+                </ul>
+                <button type="button" class="masthead-sticky__edge masthead-sticky__edge--next" aria-label="Scroll right" hidden><span class="icon icon--chevron-right" aria-hidden="true"></span></button>
+              </nav>
+              <div class="masthead-sticky__right">
+                <a class="masthead-sticky__btn masthead-sticky__btn--light masthead-sticky__btn--subscribe" href="#t"><span class="icon icon--ch-mailplus" aria-hidden="true"></span>Subscribe</a>
+                <button type="button" class="masthead-sticky__round masthead-sticky__edition" aria-label="Edition: UK"><img src="../../assets/icons/ico-flag-united-kingdom.svg" alt="" /><span class="icon icon--chevron-down" aria-hidden="true"></span></button>
+                <a class="masthead-sticky__round" href="#t" aria-label="Login"><span class="icon icon--person-outline" aria-hidden="true"></span></a>
+              </div>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">M symbol + Channel · L2 subchannels · Subscribe, Edition, Login</span><code class="demo-anatomy__class">.masthead-sticky__channel + .masthead-sticky__list--sub</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="masthead-sticky masthead--news">
+              <div class="masthead-sticky__left">
+                <a class="masthead-sticky__logo masthead-sticky__logo--symbol" href="#t" aria-label="Daily Mail home"><img src="../../assets/images/logo-m-white.svg" alt="" /><span class="icon icon--ch-home" aria-hidden="true"></span></a>
+              </div>
+              <nav class="masthead-sticky__center" aria-label="Trump and Putin Admit">
+                <button type="button" class="masthead-sticky__edge masthead-sticky__edge--prev" aria-label="Scroll left" hidden><span class="icon icon--chevron-left" aria-hidden="true"></span></button>
+                <ul class="masthead-sticky__list masthead-sticky__list--sub">
+                  <li><a class="masthead-sticky__link masthead-sticky__topic" href="#t">Trump and Putin Admit<span class="icon icon--chevron-right" aria-hidden="true"></span></a></li>
+                  <li><a class="masthead-sticky__link masthead-sticky__live" href="#t"><span class="badge__live" aria-hidden="true"></span>Live</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Ukraine Peace Deal</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">NATO Security Shift</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Bilateral Security Pact</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Global Trade Tariffs</a></li>
+                </ul>
+                <button type="button" class="masthead-sticky__edge masthead-sticky__edge--next" aria-label="Scroll right" hidden><span class="icon icon--chevron-right" aria-hidden="true"></span></button>
+              </nav>
+              <div class="masthead-sticky__right masthead-sticky__right--actions">
+                <button type="button" class="masthead-sticky__btn masthead-sticky__btn--outline" popovertarget="share-sheet"><span class="icon icon--sharing-general" aria-hidden="true"></span>Share</button>
+                <a class="masthead-sticky__btn masthead-sticky__btn--light" href="#t"><span class="icon icon--speechbubble-ellipsis-line" aria-hidden="true"></span>999 comments</a>
+              </div>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">M symbol · Topic package · Share, Comments</span><code class="demo-anatomy__class">.masthead-sticky__topic + .masthead-sticky__live</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="masthead-sticky masthead--lifestyle">
+              <div class="masthead-sticky__left">
+                <a class="masthead-sticky__logo" href="#t" aria-label="Daily Mail home"><img src="../../assets/images/logo-dailymail-white.svg" alt="" /></a>
+              </div>
+              <p class="masthead-sticky__center masthead-sticky__headline">How Gap became cool again: '90s mall nostalgia' brand now loved by Gwyneth Paltrow and Hailey Bieber</p>
+              <div class="masthead-sticky__right masthead-sticky__right--actions">
+                <button type="button" class="masthead-sticky__btn masthead-sticky__btn--outline" popovertarget="share-sheet"><span class="icon icon--sharing-general" aria-hidden="true"></span>Share</button>
+                <a class="masthead-sticky__btn masthead-sticky__btn--light" href="#t"><span class="icon icon--speechbubble-ellipsis-line" aria-hidden="true"></span>999 comments</a>
+              </div>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Logo · Article headline (one line, cut off when long) · Share, Comments</span><code class="demo-anatomy__class">.masthead-sticky__headline</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item demo-anatomy__item--wide">
+          <div class="demo-anatomy__specimen">
+            <div class="masthead-sticky masthead--home masthead-sticky--mplus">
+              <div class="masthead-sticky__left">
+                <a class="masthead-sticky__logo" href="#t" aria-label="Daily Mail+ home"><svg aria-hidden="true"><use href="#logo-mplus-wordmark" /></svg></a>
+              </div>
+              <nav class="masthead-sticky__center" aria-label="Channels">
+                <button type="button" class="masthead-sticky__edge masthead-sticky__edge--prev" aria-label="Scroll left" hidden><span class="icon icon--chevron-left" aria-hidden="true"></span></button>
+                <ul class="masthead-sticky__list">
+                  <li><a class="masthead-sticky__link" href="#t">Home</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">News</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Royals</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">US</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Sport</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Showbiz</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Lifestyle</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Money</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Crime Desk</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Games</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Travel</a></li>
+                  <li><a class="masthead-sticky__link" href="#t">Buyline</a></li>
+                  <li><a class="masthead-sticky__link" href="#t" aria-label="Daily Mail+" aria-current="page"><svg class="masthead-sticky__mplus" aria-hidden="true"><use href="#logo-mplus-lozenge" /></svg></a></li>
+                </ul>
+                <button type="button" class="masthead-sticky__edge masthead-sticky__edge--next" aria-label="Scroll right" hidden><span class="icon icon--chevron-right" aria-hidden="true"></span></button>
+              </nav>
+              <div class="masthead-sticky__right masthead-sticky__right--actions">
+                <a class="masthead-sticky__btn masthead-sticky__btn--light masthead-sticky__btn--subscribe" href="#t"><span class="icon icon--ch-mailplus" aria-hidden="true"></span>Subscribe</a>
+                <a class="masthead-sticky__btn masthead-sticky__btn--light" href="#t" aria-label="999 comments"><span class="icon icon--speechbubble-ellipsis-line" aria-hidden="true"></span>999</a>
+              </div>
+            </div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Daily Mail+ · L1 channels · Subscribe, comment count</span><code class="demo-anatomy__class">.masthead-sticky--mplus</code></figcaption>
+        </figure>
+      </div>
+      <p class="demo-anatomy__note">Left options. The M turns into a house on hover.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><a class="masthead-sticky__logo" href="#t" aria-label="Daily Mail home"><img src="../../assets/images/logo-dailymail-white.svg" alt="" /></a></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Daily Mail</span><code class="demo-anatomy__class">.masthead-sticky__logo</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><a class="masthead-sticky__logo is-hover" href="#t" aria-label="Daily Mail home"><img src="../../assets/images/logo-dailymail-white.svg" alt="" /></a></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Daily Mail — Hover</span><code class="demo-anatomy__class">.is-hover</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home masthead-sticky--mplus"><a class="masthead-sticky__logo" href="#t" aria-label="Daily Mail+ home"><svg aria-hidden="true"><use href="#logo-mplus-wordmark" /></svg></a></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Daily Mail+</span><code class="demo-anatomy__class">.masthead-sticky--mplus .masthead-sticky__logo</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home masthead-sticky--mplus"><a class="masthead-sticky__logo is-hover" href="#t" aria-label="Daily Mail+ home"><svg aria-hidden="true"><use href="#logo-mplus-wordmark" /></svg></a></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Daily Mail+ — Hover</span><code class="demo-anatomy__class">.is-hover</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><a class="masthead-sticky__logo masthead-sticky__logo--symbol" href="#t" aria-label="Daily Mail home"><img src="../../assets/images/logo-m-white.svg" alt="" /><span class="icon icon--ch-home" aria-hidden="true"></span></a></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">M symbol</span><code class="demo-anatomy__class">.masthead-sticky__logo--symbol</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><a class="masthead-sticky__logo masthead-sticky__logo--symbol is-hover" href="#t" aria-label="Daily Mail home"><img src="../../assets/images/logo-m-white.svg" alt="" /><span class="icon icon--ch-home" aria-hidden="true"></span></a></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">M symbol — Hover</span><code class="demo-anatomy__class">.is-hover</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><a class="masthead-sticky__logo masthead-sticky__logo--symbol" href="#t" aria-label="This is Money home"><img src="../../assets/images/logo-m-this-is-money-white.svg" alt="" /><span class="icon icon--ch-home" aria-hidden="true"></span></a></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">M symbol, This is Money</span><code class="demo-anatomy__class">logo-m-this-is-money-white.svg</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><a class="masthead-sticky__channel" href="#t">Channel</a></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Channel</span><code class="demo-anatomy__class">.masthead-sticky__channel</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><a class="masthead-sticky__channel is-hover" href="#t">Channel</a></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Channel — Hover</span><code class="demo-anatomy__class">.is-hover</code></figcaption>
+        </figure>
+      </div>
+      <p class="demo-anatomy__note">Centre items: channels (L1), subchannels and topics (L2), topic package head.</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><ul class="demo-anatomy__list"><li><a class="masthead-sticky__link" href="#t">Label</a></li></ul></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Channel</span><code class="demo-anatomy__class">.masthead-sticky__link</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><ul class="demo-anatomy__list"><li><a class="masthead-sticky__link is-hover" href="#t">Label</a></li></ul></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Channel — Hover</span><code class="demo-anatomy__class">.is-hover</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><ul class="demo-anatomy__list"><li><a class="masthead-sticky__link" href="#t" aria-current="page">Label</a></li></ul></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Channel — Current</span><code class="demo-anatomy__class">[aria-current="page"]</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><ul class="demo-anatomy__list"><li><a class="masthead-sticky__link" href="#t" aria-label="Daily Mail+"><svg class="masthead-sticky__mplus" aria-hidden="true"><use href="#logo-mplus-lozenge" /></svg></a></li></ul></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Daily Mail+</span><code class="demo-anatomy__class">.masthead-sticky__mplus</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><ul class="demo-anatomy__list masthead-sticky__list--sub"><li><a class="masthead-sticky__link" href="#t">Label</a></li></ul></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Subchannel</span><code class="demo-anatomy__class">.masthead-sticky__list--sub .masthead-sticky__link</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><ul class="demo-anatomy__list masthead-sticky__list--sub"><li><a class="masthead-sticky__link is-hover" href="#t">Label</a></li></ul></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Subchannel — Hover</span><code class="demo-anatomy__class">.is-hover</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><ul class="demo-anatomy__list masthead-sticky__list--sub"><li><a class="masthead-sticky__link" href="#t" aria-current="page">Label</a></li></ul></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Subchannel — Current</span><code class="demo-anatomy__class">[aria-current="page"]</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><ul class="demo-anatomy__list masthead-sticky__list--sub"><li><a class="masthead-sticky__link masthead-sticky__topic" href="#t">Topic Header<span class="icon icon--chevron-right" aria-hidden="true"></span></a></li></ul></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Topic</span><code class="demo-anatomy__class">.masthead-sticky__topic</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><ul class="demo-anatomy__list masthead-sticky__list--sub"><li><a class="masthead-sticky__link masthead-sticky__live" href="#t"><span class="badge__live" aria-hidden="true"></span>Live</a></li></ul></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Live</span><code class="demo-anatomy__class">.masthead-sticky__live + .badge__live</code></figcaption>
+        </figure>
+      </div>
+      <p class="demo-anatomy__note">Right options. Share and Edition stay pressed while the Share Sheet or the menu is open (<code>aria-expanded="true"</code>).</p>
+      <div class="demo-anatomy__row">
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><a class="masthead-sticky__btn masthead-sticky__btn--light masthead-sticky__btn--subscribe" href="#t"><span class="icon icon--ch-mailplus" aria-hidden="true"></span>Subscribe</a></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Subscribe</span><code class="demo-anatomy__class">.masthead-sticky__btn--subscribe</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><a class="masthead-sticky__btn masthead-sticky__btn--light masthead-sticky__btn--subscribe is-hover" href="#t"><span class="icon icon--ch-mailplus" aria-hidden="true"></span>Subscribe</a></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Subscribe — Hover</span><code class="demo-anatomy__class">.is-hover</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><a class="masthead-sticky__btn masthead-sticky__btn--light masthead-sticky__btn--subscribe is-pressed" href="#t"><span class="icon icon--ch-mailplus" aria-hidden="true"></span>Subscribe</a></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Subscribe — Pressed</span><code class="demo-anatomy__class">.is-pressed</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><button type="button" class="masthead-sticky__btn masthead-sticky__btn--outline" popovertarget="share-sheet"><span class="icon icon--sharing-general" aria-hidden="true"></span>Share</button></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Share</span><code class="demo-anatomy__class">.masthead-sticky__btn--outline</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><button type="button" class="masthead-sticky__btn masthead-sticky__btn--outline is-hover"><span class="icon icon--sharing-general" aria-hidden="true"></span>Share</button></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Share — Hover</span><code class="demo-anatomy__class">.is-hover</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><button type="button" class="masthead-sticky__btn masthead-sticky__btn--outline is-pressed"><span class="icon icon--sharing-general" aria-hidden="true"></span>Share</button></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Share — Pressed</span><code class="demo-anatomy__class">.is-pressed</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><a class="masthead-sticky__btn masthead-sticky__btn--light" href="#t"><span class="icon icon--speechbubble-ellipsis-line" aria-hidden="true"></span>999 comments</a></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Comments</span><code class="demo-anatomy__class">.masthead-sticky__btn--light</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><a class="masthead-sticky__btn masthead-sticky__btn--light is-hover" href="#t"><span class="icon icon--speechbubble-ellipsis-line" aria-hidden="true"></span>999 comments</a></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Comments — Hover</span><code class="demo-anatomy__class">.is-hover</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><a class="masthead-sticky__btn masthead-sticky__btn--light is-pressed" href="#t"><span class="icon icon--speechbubble-ellipsis-line" aria-hidden="true"></span>999 comments</a></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Comments — Pressed</span><code class="demo-anatomy__class">.is-pressed</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><a class="masthead-sticky__btn masthead-sticky__btn--light" href="#t" aria-label="999 comments"><span class="icon icon--speechbubble-ellipsis-line" aria-hidden="true"></span>999</a></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Comment count</span><code class="demo-anatomy__class">.masthead-sticky__btn--light</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><a class="masthead-sticky__btn masthead-sticky__btn--light is-hover" href="#t" aria-label="999 comments"><span class="icon icon--speechbubble-ellipsis-line" aria-hidden="true"></span>999</a></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Comment count — Hover</span><code class="demo-anatomy__class">.is-hover</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><a class="masthead-sticky__btn masthead-sticky__btn--light is-pressed" href="#t" aria-label="999 comments"><span class="icon icon--speechbubble-ellipsis-line" aria-hidden="true"></span>999</a></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Comment count — Pressed</span><code class="demo-anatomy__class">.is-pressed</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><button type="button" class="masthead-sticky__round masthead-sticky__edition" aria-label="Edition: UK"><img src="../../assets/icons/ico-flag-united-kingdom.svg" alt="" /><span class="icon icon--chevron-down" aria-hidden="true"></span></button></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Edition</span><code class="demo-anatomy__class">.masthead-sticky__edition</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><button type="button" class="masthead-sticky__round masthead-sticky__edition is-hover" aria-label="Edition: UK"><img src="../../assets/icons/ico-flag-united-kingdom.svg" alt="" /><span class="icon icon--chevron-down" aria-hidden="true"></span></button></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Edition — Hover</span><code class="demo-anatomy__class">.is-hover</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><button type="button" class="masthead-sticky__round masthead-sticky__edition is-pressed" aria-label="Edition: UK"><img src="../../assets/icons/ico-flag-united-kingdom.svg" alt="" /><span class="icon icon--chevron-down" aria-hidden="true"></span></button></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Edition — Pressed</span><code class="demo-anatomy__class">.is-pressed</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><a class="masthead-sticky__round" href="#t" aria-label="Login"><span class="icon icon--person-outline" aria-hidden="true"></span></a></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Login</span><code class="demo-anatomy__class">.masthead-sticky__round</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><a class="masthead-sticky__round is-hover" href="#t" aria-label="Login"><span class="icon icon--person-outline" aria-hidden="true"></span></a></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Login — Hover</span><code class="demo-anatomy__class">.is-hover</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><a class="masthead-sticky__round" href="#t" aria-label="My account">ME</a></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Logged in</span><code class="demo-anatomy__class">.masthead-sticky__round</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><a class="masthead-sticky__round is-hover" href="#t" aria-label="My account">ME</a></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Logged in — Hover</span><code class="demo-anatomy__class">.is-hover</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><a class="masthead-sticky__round masthead-sticky__round--mplus" href="#t" aria-label="My account">ME</a></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Mail+ subscriber</span><code class="demo-anatomy__class">.masthead-sticky__round--mplus</code></figcaption>
+        </figure>
+        <figure class="demo-anatomy__item">
+          <div class="demo-anatomy__specimen">
+            <div class="demo-anatomy__context--sticky masthead--home"><a class="masthead-sticky__round masthead-sticky__round--mplus is-hover" href="#t" aria-label="My account">ME</a></div>
+          </div>
+          <figcaption><span class="demo-anatomy__name">Mail+ subscriber — Hover</span><code class="demo-anatomy__class">.is-hover</code></figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="demo-anatomy" id="demo-anatomy-mobile">
       <h2 class="demo-section-title">Mweb</h2>
-      <h3 class="demo-subsection-title">5. Mweb masthead</h3>
+      <h3 class="demo-subsection-title">6. Mweb masthead</h3>
       <p class="demo-anatomy__note">Below 768 the masthead takes the channel colour. White logo, Subscribe pill (primary on dark), round login (secondary on dark), burger and white labels; the current channel gets a 4px white pill.</p>
       <div class="demo-anatomy__row">
         <figure class="demo-anatomy__item">
@@ -528,7 +916,7 @@
         </figure>
       </div>
 
-      <h3 class="demo-subsection-title">6. Nav Sheet</h3>
+      <h3 class="demo-subsection-title">7. Nav Sheet</h3>
       <p class="demo-anatomy__note">Opened by the burger. Full-screen, lightest.</p>
       <div class="demo-anatomy__row">
         <figure class="demo-anatomy__item">
@@ -610,7 +998,7 @@
           <figcaption><span class="demo-anatomy__name">Daily Mail+ row (full logo, no submenu)</span><code class="demo-anatomy__class">.masthead-sheet__mplus-logo</code></figcaption>
         </figure>
       </div>
-      <h3 class="demo-subsection-title">7. Mweb Navbar L2</h3>
+      <h3 class="demo-subsection-title">8. Mweb Navbar L2</h3>
       <p class="demo-anatomy__note">Full width, 48px row from the left (16px in) and a 4px channel bar. The right edge fades; swipe to scroll (on this page a mouse can drag it).</p>
       <div class="demo-anatomy__row">
         <figure class="demo-anatomy__item demo-anatomy__item--wide">

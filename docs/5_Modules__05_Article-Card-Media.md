@@ -33,7 +33,7 @@ The aspect ratio comes from the card type (see Article Card § 2 and Media). Cor
 | Video | `video` | `muted playsinline preload="none"`, `src` with `#t=0.1` so the first frame shows as the still (loaded a screen ahead — see Lazy load). Another time (`#t=13`) shows that frame as the still — and play starts there |
 | Surface | `button.article-card-player__surface` | Covers the media: play / pause. `aria-label` follows the state |
 | Centre | `.article-card-player__play` | Video Player `.video-play` lg 56 + `.video-timer` 8px below. Decorative |
-| Actions | `.article-card-player__actions` | Right edge, 29px above the bottom: Full screen (`arrows-expand`) · Sound (`speaker-off` / `speaker-on`) · Share (`sharing-android`) — `.btn.btn-tertiary-light.btn--icon-only`, 16px gap (8px when the media is under 215px high) |
+| Actions | `.article-card-player__actions` | Right edge, 29px above the bottom: Full screen (`arrows-expand`) · Sound (`speaker-off` / `speaker-on`) · Share (the script sets the platform's icon, whatever the markup has: `sharing-android` on Android, `sharing-ios` on iPhone / iPad, `sharing-general` elsewhere) — `.btn.btn-tertiary-light.btn--icon-only`, 16px gap (8px when the media is under 215px high) |
 | Progress | `.video-progress.video-progress--inline` | Elapsed · 8px track · remaining, one row, 8 / 16 padding, on the dark gradient. The track is the seek slider: `role="slider" aria-label="Seek" tabindex="0"` (see Seek) |
 
 ### States (`data-state`)
@@ -63,7 +63,7 @@ At the end the video goes back to `ready`.
 
 ### Sharing
 
-`navigator.share` with the article URL (the card link); where it is not available, the URL is copied.
+`navigator.share` with the article URL (the card link). Where it is not available (most desktop browsers) the URL is copied and the button shows `tick` with the label "Link copied" for 2s. A player for the page's own article (a video in the article body) takes `popovertarget="share-sheet"` instead and opens the Share Sheet (`docs/5_Modules__19_Share-Sheet.md`); not inside the gallery, a modal dialog the sheet cannot sit over.
 
 ## 3. Carousel
 

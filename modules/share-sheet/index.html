@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Share Sheet</title>
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../tokens/dm_tokens.css" />
+    <link rel="stylesheet" href="../../tokens/dm_typography_web_tokens.css" />
+    <link rel="stylesheet" href="../../styles/css/main.css" />
+    <script src="../../scripts/scaffolding/demo-nav.js" defer></script>
+    <script src="../../scripts/modules/share-sheet.js" defer></script>
+  </head>
+  <body class="demo-page-body">
+
+    <h1 class="demo-page-h1">Share Sheet</h1>
+    <p class="demo-page-intro">
+      Figma: Web UI Kit › Share sheet (1451:40241). Opens from every Share button for the article: Article Page Header, the mobile masthead row and the Sticky Navbar.
+      iPhone, iPad and Android open the phone's own share dialog; everywhere else the sheet opens under the button.
+      Doc: <code>docs/5_Modules__19_Share-Sheet.md</code>.
+    </p>
+
+    <h2 class="demo-section-title">Try it</h2>
+    <p>The sheet lines up with the left of its button and stays inside the window; with no room below it opens above. The button again, a click outside, Esc or the close button closes it.</p>
+    <div class="demo-share-sheet__row">
+      <button type="button" class="btn btn-secondary-neutral btn--sm" popovertarget="share-sheet"><span class="icon icon--sharing-general" aria-hidden="true"></span>Share</button>
+      <button type="button" class="btn btn-secondary-neutral btn--sm" popovertarget="share-sheet"><span class="icon icon--sharing-general" aria-hidden="true"></span>Share</button>
+      <button type="button" class="btn btn-secondary-neutral btn--sm" popovertarget="share-sheet"><span class="icon icon--sharing-general" aria-hidden="true"></span>Share</button>
+    </div>
+
+    <h2 class="demo-section-title">Sample</h2>
+    <p>One size: 392 wide, or the window less 8 on each side on a small screen.</p>
+    <div id="demo-sample"></div>
+
+    <script>
+      // Sample: a copy of the sheet the module script builds
+      document.addEventListener('DOMContentLoaded', () => {
+        const copy = document.getElementById('share-sheet').cloneNode(true);
+        copy.querySelector('[popovertarget]').removeAttribute('popovertarget');
+        ['popover', 'id', 'role', 'aria-labelledby'].forEach((name) => copy.removeAttribute(name));
+        copy.querySelector('[id]').removeAttribute('id');
+        document.getElementById('demo-sample').append(copy);
+      });
+    </script>
+  </body>
+</html>

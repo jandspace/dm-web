@@ -82,6 +82,7 @@
         { name: 'Podcast Widget', path: 'modules/podcast-widget/', figma: { 'Podcast Widget': '9573:24123', 'Button - episode link': '9585:25382', 'Player Platform': '9585:25419' } },
         { name: 'Poll', path: 'modules/poll/', figma: { 'Poll': '10225:53976', 'Poll widget - Option': '10218:53239' } },
         { name: 'Section Header', path: 'modules/section-header/', figma: { 'Section Header': '7648:22288', 'Section Header - Branded': '6416:109910' } },
+        { name: 'Share Sheet', path: 'modules/share-sheet/', figma: { 'Share Sheet': '1451:40241', 'Share platform button': '3128:4213' } },
         { name: 'Shorts Signpost', path: 'modules/shorts-signpost/', figma: { 'Shorts Signpost': '151:3722' } },
         { name: 'User Comments', path: 'modules/user-comments/', figma: { 'User Comments': '149:3077', 'Comment Preview': '10114:94123', 'Comment items': '4505:25621', 'User Comment Avatar': '4505:25526' } },
         { name: 'Video Player', path: 'modules/video-player/', figma: { 'Video Player': '198:5783' } },

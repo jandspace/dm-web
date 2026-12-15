@@ -642,6 +642,53 @@
   }
 }
 
+// Mweb article row (optional): Share + Comments, the Sticky Navbar's buttons
+// (_masthead-sticky.scss). They take the channels' place while the masthead is
+// stuck (.is-stuck: scrolled down past the logo block); the burger stays
+.masthead-nav__actions {
+  position: absolute;
+  inset: 0 var(--spacing-12) 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  visibility: hidden;
+  opacity: 0;
+
+  &[hidden] {
+    display: none;
+  }
+
+  @include bp.respond-to(md) {
+    display: none;
+  }
+}
+
+.masthead-nav__actions,
+.masthead-nav__scroller {
+  transition: opacity 0.2s, visibility 0.2s;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.masthead.is-stuck {
+  .masthead-nav__actions {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .masthead-nav__scroller:has(+ .masthead-nav__actions:not([hidden])) {
+    visibility: hidden;
+    opacity: 0;
+
+    @include bp.respond-to(md) {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+}
+
 .masthead-nav__list {
   display: flex;
   gap: 1px;

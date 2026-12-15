@@ -182,7 +182,9 @@ window.mastheadRevealCurrent = () => {
 
 // Scroll behaviour (reference for the build):
 //   · Mweb (<768): the masthead sticks with only its nav row in view; scrolling
-//     down hides the logo block, scrolling up brings it back (.is-revealed)
+//     down hides the logo block, scrolling up brings it back (.is-revealed).
+//     .is-stuck: scrolled down past the logo block — an article's Share and
+//     Comments (.masthead-nav__actions) take the channels' place
 //   · MD+: the Sticky Navbar slides down once the masthead has left the screen
 //     and slides back up when the masthead returns
 //   · Sticky Navbar channels: chevrons on the side(s) that can scroll
@@ -200,6 +202,7 @@ window.mastheadRevealCurrent = () => {
   // Mweb: reveal the logo block when scrolling up (past it), hide it when scrolling down
   const THRESHOLD = 4; // px of movement before the direction counts
   let lastY = window.scrollY;
+  masthead.classList.toggle('is-stuck', lastY > navRow.offsetTop); // reloaded part-way down
   window.addEventListener(
     'scroll',
     () => {
@@ -207,6 +210,8 @@ window.mastheadRevealCurrent = () => {
       if (y <= 0) masthead.classList.remove('is-revealed');
       else if (y > lastY + THRESHOLD) masthead.classList.remove('is-revealed');
       else if (y < lastY - THRESHOLD && y > navRow.offsetTop) masthead.classList.add('is-revealed');
+      if (y <= navRow.offsetTop || y < lastY - THRESHOLD) masthead.classList.remove('is-stuck');
+      else if (y > lastY + THRESHOLD) masthead.classList.add('is-stuck');
       if (Math.abs(y - lastY) > THRESHOLD) lastY = y;
     },
     { passive: true },
@@ -218,6 +223,17 @@ window.mastheadRevealCurrent = () => {
     const box = entry.boundingClientRect;
     sticky.classList.toggle('is-visible', !entry.isIntersecting && box.height > 0 && box.bottom <= 0);
   }).observe(masthead);
+
+  // Share, in the Mweb row and the Sticky Navbar: the platform's own icon; any
+  // other platform keeps the curved arrow (sharing-general) from the markup.
+  // iPadOS calls itself a Mac, so a Mac with touch is an iPad
+  const { userAgent: ua, maxTouchPoints } = navigator;
+  const platform = /android/i.test(ua) ? 'android' : /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && maxTouchPoints > 1) ? 'ios' : null;
+  if (platform) {
+    document
+      .querySelectorAll('.masthead .icon--sharing-general, .masthead-sticky .icon--sharing-general')
+      .forEach((icon) => icon.classList.replace('icon--sharing-general', `icon--sharing-${platform}`));
+  }
 
   // Sticky Navbar channels: chevron edges — scripts/modules/scroll-row.js
 })();

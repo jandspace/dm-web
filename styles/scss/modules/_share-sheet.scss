@@ -1,0 +1,88 @@
+// ── Share Sheet ───────────────────────────────────────────────────────────────
+// Where to share the article: copy the link, email it, or a social platform.
+// Opens under the Share button that was clicked (Article Page Header, the Mweb
+// masthead row, Sticky Navbar). On iOS and Android the phone's own share dialog
+// opens instead.
+//
+//   button[popovertarget="share-sheet"]     any Share button; nothing else to add
+//
+//   div.share-sheet#share-sheet[popover][role=dialog]    built by the script, one per page
+//     h2.h4.share-sheet__title              icon sharing-general (18) + "Share"
+//     button.btn.btn-quaternary-neutral.btn--sm.btn--icon-only.share-sheet__close
+//     div.share-sheet__list                 4 columns
+//       button | a.label-xsm.share-sheet__item      84 wide: circle + label
+//         span.btn.btn-tertiary-neutral.btn--xl.btn--icon-only > .icon
+//
+// Native popover: the button toggles it, an outside click and Esc close it. The
+// script places it (--x / --y).
+//
+// Behaviour: scripts/modules/share-sheet.js
+// Reference: Figma Web UI Kit › Share sheet (1451:40241), Share platform button (3128:4213)
+
+.share-sheet {
+  position: relative; // in-page samples; [popover] is fixed (below)
+  width: 392px;
+  max-width: calc(100vw - 2 * var(--spacing-8));
+  padding: 0 0 var(--spacing-16);
+  border: 0;
+  border-radius: var(--border-radius-8);
+  background-color: var(--color-background-neutral-lightest);
+  box-shadow: var(--elevation-4);
+
+  &[popover] {
+    position: fixed;
+    inset: var(--y, 0) auto auto var(--x, 0);
+    max-height: calc(100dvh - var(--spacing-64)); // under a 48 sticky bar on a short screen: scrolls inside
+    margin: 0;
+    overflow-y: auto;
+  }
+}
+
+.share-sheet__title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-20) var(--spacing-16) var(--spacing-8);
+  color: var(--color-text-neutral-darker);
+
+  .icon {
+    --icon-color: currentColor;
+
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.share-sheet__close {
+  position: absolute;
+  top: var(--spacing-8);
+  right: var(--spacing-8);
+}
+
+// 84 each at 392, narrower on a small screen
+.share-sheet__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-16) var(--spacing-8);
+  padding: var(--spacing-16);
+}
+
+.share-sheet__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: 0 0 var(--spacing-8);
+  border: 0;
+  border-radius: var(--border-radius-8);
+  background: none;
+  font-weight: var(--typography-font-weight-regular);
+  color: var(--color-text-neutral-darker);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover .btn {
+    background-color: var(--color-background-neutral-light);
+  }
+}

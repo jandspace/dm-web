@@ -89,8 +89,15 @@ Figma: Sticky Navbar (2844:3780) · parts (2858:9061) · right side (2891:31679)
 
 - **When:** hidden at first; once the whole masthead has scrolled above the screen it slides down from the top (translateY −100% → 0, 0.3s), and slides back up when the masthead returns. No motion with reduced motion.
 - **Bar:** fixed, full width, 48px, Elevation Lv-1 (0 1 4 `translucent-dark/pale`). Background `color/background/{channel}/base`; **Daily Mail+ pages: horizontal Mail+ gradient** (`mplus-dark-blue` → `mplus-solid-blue`, `.masthead-sticky--mplus`).
-- **Left (256px, or less):** Daily Mail logo 107×22, white, 20px from the edge (12 + 8). When the channels don't fit beside two 256px columns, the left column shrinks first — down to the logo's width (hug) — before the centre starts to scroll. The right column stays 256px. Daily Mail+ pages: Daily Mail+ logo 125×22. Hover: `translucent-light/pale` pill.
-- **Center (the rest):** L1 channels — label-sm Semibold `neutral/lightest`, 38px tall, 10px side padding, 1px apart, 20px row padding; 4px white indicator at the bottom (current: 100%, hover: 40%); Daily Mail+ item: M+ lozenge 28×12. **Centred while they fit; when they don't, left-aligned and scrollable** with 32px chevron edges (fading from the bar colour) on the side(s) that can scroll; a click scrolls ~80%. Only L1 for now — L2 / topic / headline content later.
+- **Left (256px, or less):** Daily Mail logo 107×22, white, 20px from the edge (12 + 8). When the channels don't fit beside two 256px columns, the left column shrinks first — down to the logo's width (hug) — before the centre starts to scroll. The right column stays 256px. Hover: `translucent-light/pale` pill. Options:
+  - **Daily Mail** (default), **Daily Mail+** 125×22 on Daily Mail+ pages.
+  - **M symbol** (`.masthead-sticky__logo--symbol`): the M 30×22 (`logo-m-white.svg`; This is Money: `logo-m-this-is-money-white.svg`) in a 32px circle; on hover the house (`ch-home` 18) takes its place.
+  - **M symbol + Channel** (`.masthead-sticky__channel`, 2px after the M): the channel name, label-xl Regular, 32px tall, 12px side padding; its own hover pill, links to the channel.
+- **Center (the rest):** L1 channels — label-sm Semibold `neutral/lightest`, 38px tall, 10px side padding, 1px apart, 20px row padding; 4px white indicator at the bottom (current: 100%, hover: 40%); Daily Mail+ item: M+ lozenge 28×12. **Centred while they fit; when they don't, left-aligned and scrollable** with 32px chevron edges (fading from the bar colour) on the side(s) that can scroll; a click scrolls ~80%. Options:
+  - **L1 channels** (default).
+  - **L2 subchannels** (`.masthead-sticky__list--sub`): label-sm Regular; a white line 3px above the bottom, hover 1px, current 2px with a Semibold label.
+  - **Topic package** (`--sub` too): `.masthead-sticky__topic` (Semibold, chevron 12 in `translucent-light/moderate`) and the optional `.masthead-sticky__live` (Semibold, live ring), then the topics as subchannels.
+  - **Article headline** (`p.masthead-sticky__center.masthead-sticky__headline`, no links): label-sm Semibold, left-aligned, 16px side padding, one line with an ellipsis.
 - **Right (256px):** 34px buttons, right-aligned; the page renders only those it needs.
 
 | Page | Buttons | Spacing |
@@ -99,19 +106,31 @@ Figma: Sticky Navbar (2844:3780) · parts (2858:9061) · right side (2891:31679)
 | Article | Share · *999 comments* | 8px apart, 16px from the edge |
 | Daily Mail+ article, reader not subscribed | Subscribe · *999* (comment count) — comments stay open, Subscribe invites them to join | 8px apart, 16px from the edge |
 
-- **Buttons:** Subscribe / Comments — `neutral/lightest` pill, `neutral/darker` label-sm Semibold, 14px icon, 5px gap (Subscribe: M+ mark, 10px gap, 16px left padding); hover `neutral/light`. Share — 1px `translucent-light/moderate` outline, lightest label and icon; hover `translucent-light/pale`.
+- **Buttons:** Subscribe / Comments — `neutral/lightest` pill, `neutral/darker` label-sm Semibold, 14px icon, 5px gap (Subscribe: M+ mark, 10px gap, 16px left padding); hover `neutral/light`, pressed `neutral/lighter` + inset shadow. Share — 1px `translucent-light/moderate` outline, lightest label and icon; hover `translucent-light/pale`, pressed the same + inset shadow (Button, pressed on a dark surface). Share and Edition stay pressed while their sheet or menu is open (`aria-expanded="true"`).
 - **Edition / Login (circles, 34px, 1px `translucent-light/moderate`):** Edition — flag 18 + chevron 8, 4px gap, 8px padding; it opens the same Edition menu as the Topbar, under it on the right. Login by user: logged out — person icon 14; logged in — initials (label-xxsm Semibold); Mail+ subscriber — initials on the Mail+ gradient (hover `home-blue/deep`). Others hover `translucent-light/pale`. Mail+ subscribers get no Subscribe button.
 
 ### 8-B. Mweb (<768) — sticky masthead
 
 - The masthead sticks with only its nav row (burger + channels) in view: its top sits `--masthead-collapse` (the height above the nav row, set by the script) above the screen, so the logo block scrolls away and the nav row stays.
 - **Scrolling up** (past the logo block) adds `.is-revealed` — `top: 0`, the logo block slides back down (0.3s). **Scrolling down** removes it again. At the very top it is simply in place.
-- The nav row is the existing Mweb L1 row. The other Mweb row contents in Figma (L2 tabs, topic header, article share / comments) come later.
+- The nav row is the existing Mweb L1 row. The other Mweb row contents in Figma (L2 tabs, topic header) come later.
+- **Article** (Figma `Location=Article`, 2920:6859): while the masthead is stuck (`.is-stuck`: scrolled down past the logo block) **Share and Comments take the channels' place**, right-aligned, 12px apart and 12px from the edge; the burger stays. Scrolling up brings the logo block and the channels back. A 0.2s fade, none with reduced motion. Markup: `.masthead-nav__actions` straight after `.masthead-nav__scroller`, article pages only. Share is `.masthead-sticky__round`, Comments `.masthead-sticky__btn--light`.
+
+```html
+<div class="masthead-nav__actions">
+  <button type="button" class="masthead-sticky__round" aria-label="Share" popovertarget="share-sheet"><span class="icon icon--sharing-general" aria-hidden="true"></span></button>
+  <a class="masthead-sticky__btn masthead-sticky__btn--light" href="#comments"><span class="icon icon--speechbubble-ellipsis-line" aria-hidden="true"></span>999 comments</a>
+</div>
+```
+
+- **Share** (this row and the Sticky Navbar) opens the Share Sheet, or the phone's own share dialog on iOS and Android: `popovertarget="share-sheet"`, `docs/5_Modules__19_Share-Sheet.md`.
+- **Share icon by platform** (this row and the Sticky Navbar; `masthead.js` swaps it): Android `sharing-android` · iOS and iPadOS `sharing-ios` · any other platform `sharing-general` (the curved arrow, in the markup).
 
 ### 8-C. Demo
 
 - One toolbar drives everything (masthead, Sticky Navbar preview, Nav Sheet): **Location** (Home · Channel landing · Daily Mail+ landing · Article (General) · Article (Daily Mail+)) and **User type** (Non-logged-in user · Logged-in user · M+ subscriber). **Channel** appears beside Location for Channel landing and both article locations; Home and Daily Mail+ landing set their own channel.
-- **Sticky Navbar preview** under the masthead: the bar in place at the chosen viewport. Right side — Home / Channel landing / Daily Mail+ landing: Subscribe · Edition · Login; Article (General), or Article (Daily Mail+) for an M+ subscriber: Share · Comments; Article (Daily Mail+) for anyone else: Subscribe · comment count. The Daily Mail+ landing uses the Mail+ bar and logo; Article (Daily Mail+) looks like Article (General) apart from the right side.
+- **Sticky Navbar centre** (L1 · L2 subchannels · Topic package) and **Sticky Navbar right** (Subscribe + Edition + Profile · Share + Comments · Subscribe + Comment count) switch its options. Changing Location or User type sets the right side back to what that page uses. Share + Comments and Subscribe + Comment count only exist on article pages, so choosing one switches Location to Article (General), unless the page already has that side; M+ subscribers never see Subscribe. Crime Desk has no subchannels, so it shows L1. The left options and the article headline are in the Anatomy only.
+- **Sticky Navbar preview** under the masthead: the bar in place at the chosen viewport. Right side by page — Home / Channel landing / Daily Mail+ landing: Subscribe · Edition · Login; Article (General), or Article (Daily Mail+) for an M+ subscriber: Share · Comments; Article (Daily Mail+) for anyone else: Subscribe · comment count. The Daily Mail+ landing uses the Mail+ bar and logo; Article (Daily Mail+) looks like Article (General) apart from the right side.
 - The demo page itself never slides the Sticky Navbar in at the top of the browser (Live); the viewport previews of the masthead still do when you scroll inside them. SM-XS has no Sticky Navbar.
 
 ## 9. Behaviour (script)
@@ -131,7 +150,7 @@ Figma: Navbar - L2 (2841:11409 — MD+ variants: Type L2 - SubChannel / Topic Pa
 - **Part of the page, not the masthead:** the **first child of `<main>`**, under the masthead. **Full width, as the masthead**; its content sits in the same container (`.navbar-l2__inner` — the masthead's `container` mixin: full width below MD, then 960 · 996 · 1224 with a 16px inset). So `<main>` holds the bar first and the page container after it. It changes with the page (subchannels, a topic package, or nothing) and has no sticky state, so it stays out of `header.masthead` and `masthead.js`.
 - **Optional:** a page without L2 leaves it out of the HTML.
 - Its channel is set on the bar itself (`.navbar-l2--{section}`), the same section as the page's `.masthead--{section}`.
-- The Sticky Navbar may later show L2 in its centre (§ 12) — that would be a Sticky Navbar variant sharing the links, not this element.
+- The Sticky Navbar can show L2 in its centre (§ 8-A): an option of its own, not this element.
 
 ### 11-B. Structure
 
@@ -180,8 +199,8 @@ The Live link is optional (only while there is live coverage).
 ### 11-D. Demo
 
 - **Index:** **Live** — the module itself (HTML, no frame) in its own **Navbar L2** section between the masthead and the Sticky Navbar. **A viewport chosen** — the section goes and the bar shows in the masthead preview frame, as the first item of the page's first `.layout-full`. The one toolbar drives the masthead and L2 together (Viewport, Location, Channel, User type); **L2** switches Subchannels / Topic package. The subchannels come from the current channel's L1 panel (Crime Desk: none — a note instead). Clicking an item makes it current.
-- **Anatomy:** 4. Navbar L2 (subchannels that fit / overflow, topic package, item states) and 7. Mweb Navbar L2.
+- **Anatomy:** 4. Navbar L2 (subchannels that fit / overflow, topic package, item states) and 8. Mweb Navbar L2.
 
 ## 12. Not yet
 
-- Sticky Navbar centre content other than L1 (L2 subchannels, topic package, article headline) and the Mweb row variants.
+- The Mweb rows L2 and Topic Package, and the Mweb row of a Daily Mail+ article for a reader who is not subscribed.

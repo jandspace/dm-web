@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="../../styles/css/main.css" />
     <script src="../../scripts/scaffolding/demo-nav.js" defer></script>
     <script src="../../scripts/modules/scroll-row.js" defer></script>
+    <script src="../../scripts/modules/share-sheet.js" defer></script>
     <script src="../../scripts/scaffolding/demo-drag-swipe.js" defer></script>
   </head>
   <body class="demo-page-body demo-nav-page">
@@ -303,7 +304,7 @@
         Every part on its own: <a href="anatomy.html">Navigation Anatomy</a>.
       </p>
 
-      <div class="demo-vp-toolbar">
+      <div class="demo-vp-toolbar demo-vp-toolbar--sticky">
         <div class="demo-vp-toolbar__row">
           <span id="demo-vp-switch-label">Viewport</span>
           <div class="demo-vp-toggle" role="group" aria-labelledby="demo-vp-switch-label" id="demo-vp-switch">
@@ -353,6 +354,22 @@
             <option value="topic">Topic package</option>
           </select>
           <span class="demo-vp-status" id="demo-vp-status"></span>
+        </div>
+        <div class="demo-vp-toolbar__row">
+          <label for="demo-sticky-center">Sticky Navbar centre</label>
+          <select class="demo-vp-select" id="demo-sticky-center">
+            <option value="l1">L1 channels</option>
+            <option value="sub">L2 subchannels</option>
+            <option value="topic">Topic package</option>
+          </select>
+          <span class="demo-vp-toolbar__divider"></span>
+          <!-- Location and User type set it to what the page uses; then it can be switched -->
+          <label for="demo-sticky-right">Sticky Navbar right</label>
+          <select class="demo-vp-select" id="demo-sticky-right">
+            <option value="default">Subscribe + Edition + Profile</option>
+            <option value="article">Share + Comments</option>
+            <option value="mplus-article">Subscribe + Comment count</option>
+          </select>
         </div>
       </div>
 
@@ -609,14 +626,19 @@
                 </li>
               </ul>
             </div>
+            <div class="masthead-nav__actions" hidden>
+              <button type="button" class="masthead-sticky__round" aria-label="Share" popovertarget="share-sheet"><span class="icon icon--sharing-general" aria-hidden="true"></span></button>
+              <a class="masthead-sticky__btn masthead-sticky__btn--light" href="#comments"><span class="icon icon--speechbubble-ellipsis-line" aria-hidden="true"></span>999 comments</a>
+            </div>
           </nav>
         </div>
       </header>
 
       <!-- ── Sticky Navbar (MD+) — slides down once the masthead has scrolled away ──
            .masthead-sticky.masthead--{section}   48px bar in the channel colour (--mplus: Mail+ gradient)
-             __left    256px — Daily Mail logo (Daily Mail+ logo on Mail+ pages)
-             __center  L1 channels: centred; left-aligned and scrollable (chevrons) when they don't fit
+             __left    256px — Daily Mail logo (Daily Mail+ logo on Mail+ pages). Other options: Anatomy
+             __center  L1 channels, L2 subchannels or a topic package: centred; left-aligned and
+                       scrollable (chevrons) when they don't fit. Article headline: Anatomy
              __right   256px — by page and user (see the demo toolbar):
                        channel page: Subscribe · Edition · Login (person / initials / Mail+ initials)
                        article: Share · Comments  ·  Mail+ article, not subscribed: Subscribe · Comment count -->
@@ -648,7 +670,7 @@
         </nav>
         <div class="masthead-sticky__right">
           <a class="masthead-sticky__btn masthead-sticky__btn--light masthead-sticky__btn--subscribe" href="#subscribe" data-pages="default mplus-article"><span class="icon icon--ch-mailplus" aria-hidden="true"></span>Subscribe</a>
-          <a class="masthead-sticky__btn masthead-sticky__btn--outline" href="#share" data-pages="article"><span class="icon icon--sharing-general" aria-hidden="true"></span>Share</a>
+          <button type="button" class="masthead-sticky__btn masthead-sticky__btn--outline" popovertarget="share-sheet" data-pages="article"><span class="icon icon--sharing-general" aria-hidden="true"></span>Share</button>
           <a class="masthead-sticky__btn masthead-sticky__btn--light" href="#comments" data-pages="article"><span class="icon icon--speechbubble-ellipsis-line" aria-hidden="true"></span>999 comments</a>
           <a class="masthead-sticky__btn masthead-sticky__btn--light" href="#comments" data-pages="mplus-article" aria-label="999 comments"><span class="icon icon--speechbubble-ellipsis-line" aria-hidden="true"></span>999</a>
           <div class="masthead-sticky__edition-wrap" data-pages="default">
@@ -757,6 +779,8 @@
       //   ?location=…         home · channel · article · mplus-landing · mplus-article
       //   ?user=…             guest · member · subscriber
       //   ?l2=sub|topic       Navbar L2: the channel's subchannels, or a topic package
+      //   ?center=…           Sticky Navbar centre: l1 · sub · topic
+      //   ?right=…            Sticky Navbar right, when not the page's own: default · article · mplus-article
       //   ?frame              masthead only (rendered inside the viewport stage)
       //   ?frame&sheet        same, with the Nav Sheet open (the Nav Sheet preview)
       //   ?vp=xl|lg|md|xs     preview at a fixed viewport width
@@ -767,6 +791,8 @@
         const LOCATIONS = ['home', 'channel', 'article', 'mplus-landing', 'mplus-article'];
         const USERS = ['guest', 'member', 'subscriber'];
         const L2_TYPES = ['sub', 'topic'];
+        const STICKY_CENTER = ['l1', 'sub', 'topic'];
+        const STICKY_RIGHT = ['default', 'article', 'mplus-article'];
         const pick = (value, list) => (list.includes(value) ? value : list[0]);
 
         // Channel shown for a location: Home and Daily Mail+ landing are their own
@@ -781,7 +807,8 @@
           if (!item) return;
           masthead.className = masthead.className.replace(/masthead--[\w-]+/, `masthead--${item.dataset.channel}`);
           sticky.className = sticky.className.replace(/masthead--[\w-]+/, `masthead--${item.dataset.channel}`);
-          sticky.querySelectorAll('.masthead-sticky__link').forEach((a) => {
+          stickyL1.forEach((li) => {
+            const a = li.firstElementChild;
             const name = a.getAttribute('aria-label') || a.textContent;
             if (name === label) a.setAttribute('aria-current', 'page');
             else a.removeAttribute('aria-current');
@@ -817,19 +844,54 @@
           l2Topic.hidden = l2Type !== 'topic';
         };
 
+        // Sticky Navbar centre. Subchannels: L1 for a channel without any (Crime Desk)
+        const stickyList = sticky.querySelector('.masthead-sticky__list');
+        const stickyL1 = [...stickyList.children];
+        const setCenter = (center) => {
+          const item = masthead.querySelector('.masthead-nav__link[aria-current]').closest('.masthead-nav__item');
+          const links =
+            center === 'sub' ? item.querySelectorAll('.masthead-nav__panel-topic') : center === 'topic' ? l2Topic.querySelectorAll('a') : [];
+          stickyList.classList.toggle('masthead-sticky__list--sub', links.length > 0);
+          stickyList.replaceChildren(
+            ...(links.length
+              ? [...links].map((link) => {
+                  const li = document.createElement('li');
+                  const type = link.className.match(/navbar-l2__(topic|live)/)?.[1];
+                  li.innerHTML = `<a class="masthead-sticky__link${type ? ` masthead-sticky__${type}` : ''}" href="#">${link.innerHTML}</a>`;
+                  return li;
+                })
+              : stickyL1),
+          );
+          stickyList.scrollLeft = 0;
+          stickyList.dispatchEvent(new Event('scroll')); // Scroll Row: edges for the new items
+        };
+
         // Demo: a clicked L2 item becomes the current one
         document.addEventListener('click', (e) => {
-          const link = e.target.closest('.navbar-l2__link');
+          const link = e.target.closest('.navbar-l2__link, .masthead-sticky__list--sub .masthead-sticky__link');
           if (!link) return;
           e.preventDefault();
-          link.closest('.navbar-l2').querySelectorAll('.navbar-l2__link').forEach((a) => a.removeAttribute('aria-current'));
+          link.closest('ul').querySelectorAll('[aria-current]').forEach((a) => a.removeAttribute('aria-current'));
           link.setAttribute('aria-current', 'page');
         });
+
+        // Sticky Navbar right side of a page — a Daily Mail+ article is the general
+        // article template except here
+        const rightFor = (place, user) =>
+          place === 'article' || (place === 'mplus-article' && user === 'subscriber')
+            ? 'article'
+            : place === 'mplus-article'
+              ? 'mplus-article'
+              : 'default';
+        // Share + Comments and Subscribe + Comment count only exist on article pages:
+        // unless the page already has that side, they bring Article (General)
+        const placeFor = (right, place, user) =>
+          right === 'default' || right === rightFor(place, user) ? place : 'article';
 
         // Page type and user — a real page renders only what it needs; the demo
         // shows / hides. Landing pages (Home, Daily Mail+) carry Subscribe in the
         // Branding slot; Mail+ subscribers see no Subscribe anywhere.
-        const setPage = (place, user) => {
+        const setPage = (place, user, right) => {
           masthead.classList.toggle('masthead--landing', place === 'home' || place === 'mplus-landing');
           masthead.classList.toggle('masthead--mplus', place === 'mplus-landing'); // Daily Mail+ logo; Mweb: Mail+ gradient
           masthead.querySelectorAll('[data-user]').forEach((el) => (el.hidden = el.dataset.user !== user));
@@ -837,28 +899,26 @@
             .querySelectorAll('.masthead-topbar__subscribe, .masthead-branding__slot .masthead-subscribe, .masthead-subscribe-pill')
             .forEach((el) => (el.hidden = user === 'subscriber'));
 
-          // Sticky Navbar: Mail+ bar on the Daily Mail+ landing; right side by page and
-          // user — a Daily Mail+ article is the general article template except here
+          // Sticky Navbar: Mail+ bar on the Daily Mail+ landing; the chosen right
+          // side, for the user
           sticky.classList.toggle('masthead-sticky--mplus', place === 'mplus-landing');
-          const right =
-            place === 'article' || (place === 'mplus-article' && user === 'subscriber')
-              ? 'article'
-              : place === 'mplus-article'
-                ? 'mplus-article'
-                : 'default';
           sticky.querySelectorAll('[data-pages]').forEach((el) => {
             const onPage = el.dataset.pages.split(' ').includes(right);
             const forUser = !el.dataset.user || el.dataset.user === user;
             const subscribed = user === 'subscriber' && el.classList.contains('masthead-sticky__btn--subscribe');
             el.hidden = !onPage || !forUser || subscribed;
           });
+          masthead.querySelector('.masthead-nav__actions').hidden = rightFor(place, user) !== 'article'; // Mweb: Share · Comments when scrolled
           sticky.querySelector('.masthead-sticky__right').classList.toggle('masthead-sticky__right--actions', right !== 'default');
         };
 
-        const place = pick(params.get('location'), LOCATIONS);
         const user = pick(params.get('user'), USERS);
+        const place = placeFor(pick(params.get('right'), STICKY_RIGHT), pick(params.get('location'), LOCATIONS), user);
         setChannel(channelFor(place, params.get('channel') || 'News'));
-        setPage(place, user);
+        const stickyRight = STICKY_RIGHT.includes(params.get('right')) ? params.get('right') : rightFor(place, user);
+        setPage(place, user, stickyRight);
+        const stickyCenter = pick(params.get('center'), STICKY_CENTER);
+        setCenter(stickyCenter);
         document.fonts.ready.then(window.mastheadRevealCurrent);
 
         if (params.has('frame')) {
@@ -874,6 +934,10 @@
         const userSelect = document.getElementById('demo-user');
         const l2Select = document.getElementById('demo-l2');
         l2Select.value = l2Type;
+        const centerSelect = document.getElementById('demo-sticky-center');
+        const rightSelect = document.getElementById('demo-sticky-right');
+        rightSelect.value = stickyRight;
+        centerSelect.value = stickyCenter;
         select.value = params.get('channel') || 'News';
         placeSelect.value = place;
         userSelect.value = user;
@@ -884,7 +948,7 @@
         syncChannelSelect();
 
         const frameQuery = (placeValue, userValue) =>
-          `channel=${encodeURIComponent(select.value)}&location=${placeValue}&user=${userValue}&l2=${l2Select.value}`;
+          `channel=${encodeURIComponent(select.value)}&location=${placeValue}&user=${userValue}&l2=${l2Select.value}&center=${centerSelect.value}&right=${rightSelect.value}`;
 
         const VIEWPORTS = {
           xl: { label: 'XL ≥1580', width: 1600, height: 900 }, // 16:9 // XL-ON-HOLD
@@ -981,6 +1045,8 @@
           setParam('location', placeSelect.value, 'home');
           setParam('user', userSelect.value, 'guest');
           setParam('l2', l2Select.value, 'sub');
+          setParam('center', centerSelect.value, 'l1');
+          setParam('right', rightSelect.value, rightFor(placeSelect.value, userSelect.value));
           history.replaceState(null, '', url);
         };
 
@@ -1020,11 +1086,20 @@
           l2Type = l2Select.value;
           syncChannelSelect();
           setChannel(channelFor(placeSelect.value, select.value));
-          setPage(placeSelect.value, userSelect.value);
+          setPage(placeSelect.value, userSelect.value, rightSelect.value);
+          setCenter(centerSelect.value);
           window.mastheadRevealCurrent();
           show(vpKey);
         };
-        [select, placeSelect, userSelect, l2Select].forEach((el) => el.addEventListener('change', applyMasthead));
+        // A new page or user brings its own right side
+        [placeSelect, userSelect].forEach((el) =>
+          el.addEventListener('change', () => (rightSelect.value = rightFor(placeSelect.value, userSelect.value))),
+        );
+        rightSelect.addEventListener(
+          'change',
+          () => (placeSelect.value = placeFor(rightSelect.value, placeSelect.value, userSelect.value)),
+        );
+        [select, placeSelect, userSelect, l2Select, centerSelect, rightSelect].forEach((el) => el.addEventListener('change', applyMasthead));
 
         toggle.addEventListener('click', (e) => {
           const b = e.target.closest('button[data-vp]');

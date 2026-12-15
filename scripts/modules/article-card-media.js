@@ -11,7 +11,12 @@
 //                           Pauses when less than half on screen; plays again
 //                           on return only if scrolling paused it. Seek: press
 //                           or drag on the progress track (role="slider"),
-//                           or arrow keys (±5s) / Home / End when it has focus
+//                           or arrow keys (±5s) / Home / End when it has focus.
+//                           Share: the platform's own icon (Android, iOS /
+//                           iPadOS, else the curved arrow); the phone's share
+//                           dialog, else the link is copied and the button
+//                           shows a tick for 2s. With popovertarget="share-sheet"
+//                           the Share Sheet takes the click (share-sheet.js)
 //   .article-card-carousel  a click on a slide opens the article. Arrows,
 //                           dots and autoplay: scripts/modules/carousel.js
 //
@@ -21,6 +26,11 @@
 (() => {
   const IDLE_MS = 3000;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const COPIED_MS = 2000;
+
+  // Share icon: iPadOS calls itself a Mac, so a Mac with touch is an iPad
+  const { userAgent: ua, maxTouchPoints } = navigator;
+  const shareIcon = `icon icon--sharing-${/android/i.test(ua) ? 'android' : /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && maxTouchPoints > 1) ? 'ios' : 'general'}`;
   const ready = new WeakSet(); // elements already set up
 
   const clock = (s) => {
@@ -200,12 +210,23 @@
       wake();
     });
 
-    player.querySelector('[data-action="share"]')?.addEventListener('click', () => {
-      const url = player.closest('.article-card')?.querySelector('.article-card__link')?.href || location.href;
-      if (navigator.share) navigator.share({ url }).catch(() => {});
-      else navigator.clipboard?.writeText(url).catch(() => {});
-      wake();
-    });
+    const share = player.querySelector('[data-action="share"]');
+    if (share) share.querySelector('.icon').className = shareIcon;
+    if (share && !share.hasAttribute('popovertarget')) {
+      share.addEventListener('click', () => {
+        const url = player.closest('.article-card')?.querySelector('.article-card__link')?.href || location.href;
+        wake();
+        if (navigator.share) return navigator.share({ url }).catch(() => {});
+        navigator.clipboard?.writeText(url).then(() => {
+          share.querySelector('.icon').className = 'icon icon--tick';
+          share.setAttribute('aria-label', 'Link copied');
+          setTimeout(() => {
+            share.querySelector('.icon').className = shareIcon;
+            share.setAttribute('aria-label', 'Share');
+          }, COPIED_MS);
+        }, () => {});
+      });
+    }
 
     player.addEventListener('focusin', wake);
     setState('ready');

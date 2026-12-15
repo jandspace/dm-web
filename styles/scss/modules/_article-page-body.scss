@@ -222,6 +222,17 @@
   color: var(--color-text-neutral-darker);
 }
 
+// ── Podcast Widget ──
+// The body's inset stands in for its own 16 left and right, so the box and the
+// keyline line up with the text
+.article-page-body > .podcast-widget {
+  padding-inline: 0;
+
+  &:not(:last-child)::after {
+    inset-inline: 0;
+  }
+}
+
 // ── Two Columns: text left, one Single (Vertical) insert right ──
 // SM-XS: stacked, the insert under the text. MD+: two equal columns, 32 apart.
 // The insert keeps its 16 on top (Figma Side Module inset), beside the text too.
@@ -267,7 +278,7 @@
   margin-inline: calc(var(--spacing-16) * -1);
   background-color: var(--color-background-neutral-lighter);
 
-  &::after {
+  &:not(:last-child)::after {
     content: none; // no keyline under the band
   }
 
